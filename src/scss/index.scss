@@ -1,0 +1,5 @@
+// Public kit stylesheet. All component classes use the `ak-` prefix so the kit
+// can live next to legacy Ace/Bootstrap 3 CSS on the same page during migration.
+@use 'tokens';
+@use 'components/button';
+@use 'components/alert';

@@ -1,0 +1,61 @@
+name: Publish to npm
+
+# Runs when a GitHub Release is published (tag vX.Y.Z must match package.json "version").
+# A release marked "pre-release" (or a version like 1.2.0-beta.1) goes to the `next` dist-tag.
+#
+# Auth: npm Trusted Publishing (OIDC), no long-lived token.
+#   npmjs.com -> @apo100l/ace-ui-kit -> Settings -> Trusted publishing ->
+#   GitHub Actions: user `apo100l`, repo `ace-ui-kit`, workflow `publish.yml`.
+# The very first publish happens before the package exists on npm, so it can't have a
+# trusted publisher yet: add an NPM_TOKEN repo secret for that one run, then delete it.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write # OIDC for trusted publishing + provenance
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false # never cache in release builds
+
+      - name: Ensure npm supports trusted publishing (>= 11.5.1)
+        run: npm install -g npm@^11.5.1 && npm --version
+
+      - name: Check tag matches package.json version
+        run: |
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          TAG="${GITHUB_REF_NAME#v}"
+          if [ "$PKG_VERSION" != "$TAG" ]; then
+            echo "::error::Release tag ${GITHUB_REF_NAME} does not match package.json version ${PKG_VERSION}"
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+      - name: Publish
+        env:
+          # Empty once trusted publishing is configured; npm then authenticates via OIDC.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          DIST_TAG=latest
+          if [ "$PRERELEASE" = "true" ] || [[ "$VERSION" == *-* ]]; then DIST_TAG=next; fi
+          npm publish --provenance --access public --tag "$DIST_TAG"

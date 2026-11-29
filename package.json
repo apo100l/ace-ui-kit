@@ -1,0 +1,49 @@
+{
+  "name": "@apo100l/ace-ui-kit",
+  "version": "0.0.1",
+  "description": "Framework-agnostic admin UI kit (CSS + vanilla TS) with a compatibility layer for legacy Ace/Bootstrap 3 markup",
+  "license": "MIT",
+  "author": "Aleksandr Apostol <dev@apo100l.ru>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apo100l/ace-ui-kit.git"
+  },
+  "homepage": "https://github.com/apo100l/ace-ui-kit#readme",
+  "bugs": "https://github.com/apo100l/ace-ui-kit/issues",
+  "keywords": ["admin", "ui-kit", "css", "design-tokens", "ace", "bootstrap3"],
+  "type": "module",
+  "main": "./dist/ace-ui-kit.js",
+  "module": "./dist/ace-ui-kit.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/ace-ui-kit.js"
+    },
+    "./css": "./dist/ace-ui-kit.css",
+    "./compat.css": "./dist/ace-compat.css",
+    "./scss/*": "./src/scss/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "!dist/ace-compat.js*", "src/scss"],
+  "sideEffects": ["*.css", "*.scss"],
+  "engines": {
+    "node": ">=22.14"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --mode compat && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "pack:check": "npm pack --dry-run",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "sass": "1.97.3",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

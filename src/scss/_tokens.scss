@@ -1,0 +1,41 @@
+// Design tokens. Everything themable is a CSS custom property on :root,
+// so a host admin re-skins the kit by overriding variables, not by recompiling.
+// Values start from the classic Ace palette (blue skin) to keep the migration visually calm.
+
+:root {
+  // Palette
+  --ak-color-primary: #428bca;
+  --ak-color-primary-hover: #2a6496;
+  --ak-color-success: #87b87f;
+  --ak-color-info: #6fb3e0;
+  --ak-color-warning: #ffb752;
+  --ak-color-danger: #d15b47;
+  --ak-color-on-accent: #fff;
+
+  // Surfaces & text
+  --ak-color-bg: #e4e6e9;
+  --ak-color-surface: #fff;
+  --ak-color-surface-muted: #f5f5f5;
+  --ak-color-border: #ddd;
+  --ak-color-text: #393939;
+  --ak-color-text-muted: #777;
+
+  // Typography
+  --ak-font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ak-font-size: 13px;
+  --ak-font-size-sm: 12px;
+  --ak-font-size-lg: 15px;
+  --ak-line-height: 1.5;
+
+  // Spacing scale (4px base)
+  --ak-space-1: 4px;
+  --ak-space-2: 8px;
+  --ak-space-3: 12px;
+  --ak-space-4: 16px;
+  --ak-space-6: 24px;
+
+  // Shape & motion
+  --ak-radius: 2px;
+  --ak-focus-ring: 0 0 0 2px rgb(66 139 202 / 40%);
+  --ak-transition: 150ms ease-out;
+}
