@@ -1,12 +1,12 @@
+@use '../mixins/card';
+
 // Ace widget-box → a flat card: 1px border, no shadow, a header row with title and toolbar.
 //   .widget-box > .widget-header(.header-color-*) > h4|h5 + .widget-toolbar
 //               > .widget-body > .widget-main(.no-padding)
 
 .widget-box {
+  @include card.frame;
   margin: 0 0 var(--ak-space-4);
-  border: 1px solid var(--ak-color-border);
-  border-radius: var(--ak-radius-card);
-  background: var(--ak-color-surface);
 
   &.no-border {
     border: 0;
@@ -18,14 +18,10 @@
 }
 
 .widget-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  @include card.header;
   justify-content: space-between;
-  gap: var(--ak-space-2) var(--ak-space-3);
-  min-height: 52px;
-  padding: var(--ak-space-2) var(--ak-space-4);
-  border-bottom: 1px solid var(--ak-color-border);
+  padding-right: var(--ak-space-4);
+  padding-left: var(--ak-space-4);
   border-radius: var(--ak-radius-card) var(--ak-radius-card) 0 0;
   background: none; // header-color-* carried Ace's blue bar: chrome stays neutral
   color: var(--ak-color-text);
@@ -33,13 +29,7 @@
   > h4,
   > h5,
   > .widget-title {
-    display: flex;
-    align-items: center;
-    gap: var(--ak-space-2);
-    margin: 0;
-    font-size: var(--ak-font-size-lg);
-    font-weight: var(--ak-font-weight-semibold);
-    line-height: var(--ak-line-height-tight);
+    @include card.title;
 
     > .fa,
     > [class^='icon-'] {
@@ -80,7 +70,7 @@
   border-radius: 0 0 var(--ak-radius-card) var(--ak-radius-card);
 }
 .widget-main {
-  padding: var(--ak-space-5);
+  @include card.body;
 
   &.no-padding {
     padding: 0;

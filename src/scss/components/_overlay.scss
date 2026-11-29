@@ -1,3 +1,5 @@
+@use '../mixins/menu';
+
 // Floating layers: dialog (native <dialog>), menu (Popover API). The only things with shadows.
 
 // ---------------------------------------------------------------- dialog
@@ -108,17 +110,10 @@
 // .ak-menu--end aligns the menu's right edge with the trigger.
 
 .ak-menu {
-  min-width: 200px;
+  @include menu.panel;
   max-width: 320px;
   max-height: min(400px, 70vh);
-  margin: 0;
-  padding: var(--ak-space-1);
   overflow-y: auto;
-  border: 1px solid var(--ak-color-border);
-  border-radius: var(--ak-radius-card);
-  background: var(--ak-color-surface);
-  color: var(--ak-color-text);
-  box-shadow: var(--ak-shadow-float);
 
   // popover UA styles centre it in the viewport: undo, then anchor to the trigger
   &[popover] {
@@ -135,37 +130,14 @@
   }
 }
 .ak-menu__item {
-  display: flex;
-  align-items: center;
-  gap: var(--ak-space-2);
-  width: 100%;
-  min-height: var(--ak-control-height);
-  margin: 0;
-  padding: 0 var(--ak-space-3);
-  border: 0;
-  border-radius: var(--ak-radius-control);
-  background: none;
-  color: var(--ak-color-text);
-  font: inherit;
-  font-size: var(--ak-font-size-md);
-  text-align: left;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
+  @include menu.item;
 
   > .ak-icon {
     color: var(--ak-color-muted);
   }
-  &:hover,
-  &:focus-visible {
-    background: var(--ak-color-raised);
-    outline: none;
-    text-decoration: none;
-  }
   &[aria-current='true'],
   &[aria-checked='true'] {
-    background: var(--ak-color-active);
-    font-weight: var(--ak-font-weight-medium);
+    @include menu.item-current;
   }
   &--danger,
   &--danger > .ak-icon {
@@ -178,10 +150,7 @@
   }
 }
 .ak-menu__divider {
-  height: 1px;
-  margin: var(--ak-space-1) calc(-1 * var(--ak-space-1));
-  border: 0;
-  background: var(--ak-color-border);
+  @include menu.divider;
 }
 .ak-menu__label {
   padding: var(--ak-space-2) var(--ak-space-3) var(--ak-space-1);

@@ -1,7 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-11-30
 
+- Toast: `toast(message, { tone, duration, action })` and server flash messages via `[data-ak-toast]`
+  (shown by `init()`); timers pause on hover, focus and hidden tab; negative toasts stay until closed.
+- Tooltip: `data-ak-tooltip` for icon-only controls — 500 ms delay, instant for neighbours, on keyboard
+  focus at once, Escape hides, `aria-describedby` while shown.
+- File drop zone `.ak-file` on a native `<input type="file">`: drag-over state, file list with sizes,
+  `data-max-size` flags and blocks oversized files.
+- Shared mixins (`scss/mixins/form|table|card|badge|menu`); the compat layer now renders `.form-control`,
+  `.table`, `.widget-*`, `.label`/`.badge` and `.dropdown-menu` with the same rules as the kit components.
 - Components: `ak-card`, `ak-badge`, form controls (`ak-field`, `ak-input`, `ak-textarea`, `ak-select`,
   `ak-input-group`, `ak-check`, `ak-switch`, `ak-stepper`, `ak-form`), `ak-table` with toolbar, footer,
   pagination, empty and loading states, `ak-dialog` (native `<dialog>`), `ak-menu` (Popover API), `ak-tabs`

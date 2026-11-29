@@ -1,0 +1,23 @@
+// Mixins for table cells — shared by .ak-table and the compat layer (.table). No CSS output.
+
+@mixin header-cell {
+  height: 40px;
+  padding: var(--ak-space-2) var(--ak-space-4);
+  border-bottom: 1px solid var(--ak-color-border);
+  background: none;
+  color: var(--ak-color-muted);
+  font-size: var(--ak-font-size-sm);
+  font-weight: var(--ak-font-weight-regular);
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+@mixin body-cell {
+  height: var(--ak-row-height);
+  padding: var(--ak-space-2) var(--ak-space-4);
+  border-top: 1px solid var(--ak-color-rule);
+  vertical-align: middle;
+}

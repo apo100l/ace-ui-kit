@@ -5,14 +5,13 @@
 
 ## Статус и следующие шаги
 
-_Обновлено 2026-11-30, выпущена **0.1.0**._
+_Обновлено 2026-11-30, выпущена **0.2.0**._
 
-Готово: этапы 0, 1, 3 (в kit) и основная часть этапа 2 (компоненты `ak-*`, примеры экранов — после
-0.1.0, в `main`). Kit: токены и темы (`dark`, `ace`), компоненты (кнопки, бейджи, alert, карточка, формы,
+Готово: этапы 0, 1, 2 и 3 (в kit), выпуск 0.2.0. Kit: токены и темы (`dark`, `ace`), компоненты (кнопки, бейджи, alert, карточка, формы,
 таблица, модалка, меню, вкладки, каркас), иконки Lucide, compat-слой CSS + JS вместо Ace/Bootstrap 3,
-Storybook на GitHub Pages, публикация в npm через trusted publishing.
+toast, tooltip, загрузка файла, Storybook на GitHub Pages, публикация в npm через trusted publishing.
 
-С чего продолжать — выбрать одно:
+Следующий шаг:
 
 1. **Этап 5 — подключить kit в smart-ek на compat-слое** (быстрее всего даёт результат на проде):
    ветка в smart-ek → `npm i @apo100l/ace-ui-kit` в `@frontend_admin` → импорт `css` + `compat.css` +
@@ -20,8 +19,8 @@ Storybook на GitHub Pages, публикация в npm через trusted publ
    `app/@modules/assets/hooks.php` `ace*.css`, `bootstrap.min.css/js`, `typeahead-bs2`, `custom.css`
    (перенести нужное из него) → смоук всех экранов из `docs/admin-ui-inventory/baseline/` → деплой
    `scripts/deploy.sh --frontend-admin`.
-2. **Доделать этап 2:** toast / tooltip / загрузка файла, перевод compat на миксины компонентов,
-   выпуск 0.2.0.
+2. Затем переписать партиалы `app/@views/admin/common/*` smart-ek на компоненты `ak-*` по примерам
+   *Examples/Screens* в Storybook.
 
 Открытые вопросы к владельцу:
 - Папка `docs/admin-ui-inventory/` в smart-ek остаётся локальной (решение владельца), исключена через
@@ -130,10 +129,13 @@ Storybook на GitHub Pages, публикация в npm через trusted publ
 - [x] Истории на каждый компонент и состояния + примеры экранов «Список» и «Редактирование» в каркасе
       (целевой вид партиалов smart-ek). Проверено в браузере: поведение меню/модалки/вкладок/степпера,
       мобильная ширина 390px без горизонтальной прокрутки.
-- [ ] Toast, tooltip, загрузка файла / выбор из файлового менеджера, date-picker (если нативного мало).
-- [ ] Перевести compat (`.btn`, `.form-control`, `.table`, `.widget-*`) на миксины компонентов, чтобы
-      старая и новая разметка выглядели одинаково и не расходились.
-- [ ] JS-фолбэк позиционирования меню не проверен в браузере без CSS anchor positioning.
+- [x] Toast (`toast()` + flash из разметки `[data-ak-toast]`), tooltip (`data-ak-tooltip`), зона загрузки
+      файлов `ak-file`.
+- [x] Compat на общих миксинах (`scss/mixins/*`): `.form-control`, `.table`, `.widget-*`, `.label`,
+      `.dropdown-menu` выглядят так же, как компоненты kit.
+- [x] JS-фолбэк позиционирования меню проверен с отключённым CSS anchor positioning.
+- [ ] Позже, по необходимости: выбор из файлового менеджера, date-picker (если нативного мало),
+      сворачиваемый в иконки сайдбар.
 
 ### 3. Compat-слой и отказ от Ace CSS
 - [x] `compat.css` на токенах kit без Tailwind (перенос `admin-components.scss` / `admin-layout.scss` из

@@ -1,5 +1,6 @@
 // Alerts, labels/badges, close buttons and modals.
 @use '../mixins/alert' as alert;
+@use '../mixins/badge';
 
 // ---- alerts → kit alert tones
 .alert {
@@ -28,67 +29,43 @@
   }
 }
 
-// ---- labels and badges → status pills (pale tint + dark ink), never squeezed
+// ---- labels and badges → kit badges (pale tint + dark ink), never squeezed
 .label,
 .badge {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  height: 20px;
-  padding: 0 var(--ak-space-2);
-  border-radius: var(--ak-radius-chip);
-  background: var(--ak-color-raised);
-  color: var(--ak-color-text);
-  font-size: var(--ak-font-size-sm);
-  font-weight: var(--ak-font-weight-medium);
-  line-height: 1;
-  white-space: nowrap;
-  vertical-align: middle;
+  @include badge.base;
 }
 .badge {
-  min-width: 20px;
-  justify-content: center;
-  border-radius: var(--ak-radius-full);
-  font-variant-numeric: tabular-nums;
+  @include badge.count;
 }
 .label-success,
 .badge-success {
-  background: var(--ak-color-positive-bg);
-  color: var(--ak-color-positive-ink);
+  @include badge.tone(positive);
 }
 .label-danger,
 .label-important,
 .badge-danger,
 .badge-important {
-  background: var(--ak-color-negative-bg);
-  color: var(--ak-color-negative-ink);
+  @include badge.tone(negative);
 }
 .label-warning,
 .badge-warning {
-  background: var(--ak-color-warning-bg);
-  color: var(--ak-color-warning-ink);
+  @include badge.tone(warning);
 }
 .label-info,
 .label-primary,
 .badge-info,
 .badge-primary {
-  background: var(--ak-color-info-bg);
-  color: var(--ak-color-info-ink);
+  @include badge.tone(info);
 }
-// Ace inverse labels hold codes and tags (`@block[…]`) — a neutral chip in the mono face
+// Ace inverse labels hold codes and tags (`@block[…]`) — the kit's code badge
 .label-inverse,
 .badge-inverse {
-  border: 1px solid var(--ak-color-border);
-  background: var(--ak-color-raised);
-  color: var(--ak-color-text);
-  font-family: var(--ak-font-mono);
-  font-weight: var(--ak-font-weight-regular);
+  @include badge.code;
 }
 .label-grey,
 .label-default,
 .label-light {
-  background: var(--ak-color-raised);
-  color: var(--ak-color-muted);
+  @include badge.tone(muted);
 }
 
 // ---- close (×)

@@ -1,3 +1,5 @@
+@use '../mixins/badge';
+
 // .ak-badge — a status pill: pale tint + dark ink of the same hue, 20px, never squeezed.
 //   --positive | --negative | --warning | --info   (default: neutral)
 //   --dot      a 6px dot before an ink label — for statuses that repeat on many rows
@@ -6,44 +8,19 @@
 // One status mark per row (docs/PRINCIPLES.md §5).
 
 .ak-badge {
-  --_bg: var(--ak-color-raised);
-  --_fg: var(--ak-color-text);
-  --_dot: var(--ak-color-faint);
-
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 6px;
-  height: 20px;
-  padding: 0 var(--ak-space-2);
-  border-radius: var(--ak-radius-chip);
-  background: var(--_bg);
-  color: var(--_fg);
-  font-size: var(--ak-font-size-sm);
-  font-weight: var(--ak-font-weight-medium);
-  line-height: 1;
-  white-space: nowrap;
-  vertical-align: middle;
+  @include badge.base;
 
   &--positive {
-    --_bg: var(--ak-color-positive-bg);
-    --_fg: var(--ak-color-positive-ink);
-    --_dot: var(--ak-color-positive);
+    @include badge.tone(positive);
   }
   &--negative {
-    --_bg: var(--ak-color-negative-bg);
-    --_fg: var(--ak-color-negative-ink);
-    --_dot: var(--ak-color-negative);
+    @include badge.tone(negative);
   }
   &--warning {
-    --_bg: var(--ak-color-warning-bg);
-    --_fg: var(--ak-color-warning-ink);
-    --_dot: var(--ak-color-warning);
+    @include badge.tone(warning);
   }
   &--info {
-    --_bg: var(--ak-color-info-bg);
-    --_fg: var(--ak-color-info-ink);
-    --_dot: var(--ak-color-accent);
+    @include badge.tone(info);
   }
 
   &--dot {
@@ -62,16 +39,10 @@
   }
 
   &--code {
-    border: 1px solid var(--ak-color-border);
-    font-family: var(--ak-font-mono);
-    font-weight: var(--ak-font-weight-regular);
+    @include badge.code;
   }
 
   &--count {
-    justify-content: center;
-    min-width: 20px;
-    padding: 0 6px;
-    border-radius: var(--ak-radius-full);
-    font-variant-numeric: tabular-nums;
+    @include badge.count;
   }
 }

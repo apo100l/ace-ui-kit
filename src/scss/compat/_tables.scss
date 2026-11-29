@@ -1,3 +1,5 @@
+@use '../mixins/table';
+
 // Tables: 12px grey sentence-case header with no band, rules between rows, no zebra
 // (docs/PRINCIPLES.md §5). Legacy markup often uses <thead><td> instead of <th>.
 
@@ -15,27 +17,13 @@
 
   > thead > tr > th,
   > thead > tr > td {
-    height: 40px;
-    padding: var(--ak-space-2) var(--ak-space-4);
-    border-bottom: 1px solid var(--ak-color-border);
-    background: none;
-    color: var(--ak-color-muted);
-    font-size: var(--ak-font-size-sm);
-    font-weight: var(--ak-font-weight-regular);
-    text-align: left;
-    text-transform: none;
-    letter-spacing: 0;
-    white-space: nowrap;
-    vertical-align: bottom;
+    @include table.header-cell;
   }
 
   > tbody > tr > td,
   > tbody > tr > th,
   > tfoot > tr > td {
-    height: var(--ak-row-height);
-    padding: var(--ak-space-2) var(--ak-space-4);
-    border-top: 1px solid var(--ak-color-rule);
-    vertical-align: middle;
+    @include table.body-cell;
   }
   > tbody > tr:first-child > td,
   > tbody > tr:first-child > th {

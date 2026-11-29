@@ -1,0 +1,59 @@
+// Mixins for status badges — shared by .ak-badge and the compat layer (.label, .badge). No CSS output.
+
+@mixin base {
+  --_bg: var(--ak-color-raised);
+  --_fg: var(--ak-color-text);
+  --_dot: var(--ak-color-faint);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  padding: 0 var(--ak-space-2);
+  border-radius: var(--ak-radius-chip);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-size: var(--ak-font-size-sm);
+  font-weight: var(--ak-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+@mixin tone($name) {
+  @if $name == positive {
+    --_bg: var(--ak-color-positive-bg);
+    --_fg: var(--ak-color-positive-ink);
+    --_dot: var(--ak-color-positive);
+  } @else if $name == negative {
+    --_bg: var(--ak-color-negative-bg);
+    --_fg: var(--ak-color-negative-ink);
+    --_dot: var(--ak-color-negative);
+  } @else if $name == warning {
+    --_bg: var(--ak-color-warning-bg);
+    --_fg: var(--ak-color-warning-ink);
+    --_dot: var(--ak-color-warning);
+  } @else if $name == info {
+    --_bg: var(--ak-color-info-bg);
+    --_fg: var(--ak-color-info-ink);
+    --_dot: var(--ak-color-accent);
+  } @else if $name == muted {
+    --_bg: var(--ak-color-raised);
+    --_fg: var(--ak-color-muted);
+  }
+}
+
+@mixin code {
+  border: 1px solid var(--ak-color-border);
+  font-family: var(--ak-font-mono);
+  font-weight: var(--ak-font-weight-regular);
+}
+
+@mixin count {
+  justify-content: center;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--ak-radius-full);
+  font-variant-numeric: tabular-nums;
+}

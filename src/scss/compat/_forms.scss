@@ -1,6 +1,7 @@
 // Bootstrap 3 / Ace form classes: form-group, control-label, form-control, has-error, help-block,
 // input-group, checkbox/radio, Ace checkboxes (input.ace + .lbl), input-icon, ace-spinner.
 @use '../breakpoints' as bp;
+@use '../mixins/form';
 
 .form-group {
   margin-bottom: var(--ak-space-4);
@@ -8,11 +9,9 @@
 
 .control-label,
 .form-group > label {
+  @include form.label;
   display: block;
   margin-bottom: var(--ak-space-2);
-  color: var(--ak-color-text);
-  font-size: var(--ak-font-size-md);
-  font-weight: var(--ak-font-weight-medium);
 }
 .form-group > label:has(input[type='checkbox'], input[type='radio']) {
   display: inline-flex;
@@ -21,41 +20,16 @@
 }
 
 .form-control {
-  display: block;
-  width: 100%;
-  height: var(--ak-control-height-lg);
-  padding: 0 var(--ak-space-3);
-  border: 1px solid var(--ak-color-control);
-  border-radius: var(--ak-radius-control);
-  background: var(--ak-color-surface);
-  color: var(--ak-color-text);
-  font-size: var(--ak-font-size-md);
-  line-height: var(--ak-line-height);
-  box-shadow: none;
-  transition:
-    border-color var(--ak-duration-fast) ease,
-    box-shadow var(--ak-duration-fast) ease;
+  @include form.input;
 
-  &:focus {
-    border-color: var(--ak-color-accent);
-    outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ak-color-accent) 22%, transparent);
-  }
-  &[disabled],
   &[readonly],
   fieldset[disabled] & {
     background: var(--ak-color-raised);
     color: var(--ak-color-muted);
   }
-  &[disabled] {
-    cursor: not-allowed;
-  }
 }
 textarea.form-control {
-  height: auto;
-  min-height: 96px;
-  padding: var(--ak-space-2) var(--ak-space-3);
-  resize: vertical;
+  @include form.textarea;
 }
 select.form-control {
   padding-right: var(--ak-space-8);
@@ -78,11 +52,17 @@ select[multiple].form-control {
 .has-error {
   .form-control {
     border-color: var(--ak-color-negative);
+
+    &:focus {
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ak-color-negative) 20%, transparent);
+    }
   }
   .control-label,
   .help-block {
-    color: var(--ak-color-negative);
-  }
+  @include form.hint;
+  display: block;
+  margin-top: var(--ak-space-1);
+}
 }
 .has-success .form-control {
   border-color: var(--ak-color-positive);

@@ -1,3 +1,5 @@
+@use '../mixins/form';
+
 // Form controls (docs/PRINCIPLES.md §6).
 //
 // <div class="ak-field">
@@ -12,50 +14,6 @@
 // .ak-check (checkbox / radio row) · .ak-switch (input[type=checkbox][role=switch])
 // .ak-stepper > button[data-ak-step="-1"] + input[type=number] + button[data-ak-step="1"]
 // .ak-form — vertical rhythm: 16px between fields, 24px between sections
-
-@mixin control-frame {
-  width: 100%;
-  min-width: 0;
-  border: 1px solid var(--ak-color-control);
-  border-radius: var(--ak-radius-control);
-  background: var(--ak-color-surface);
-  color: var(--ak-color-text);
-  font: inherit;
-  font-size: var(--ak-font-size-md);
-  line-height: var(--ak-line-height);
-  transition:
-    border-color var(--ak-duration-fast) ease,
-    box-shadow var(--ak-duration-fast) ease;
-
-  &::placeholder {
-    color: var(--ak-color-faint);
-    opacity: 1;
-  }
-  &:focus,
-  &:focus-within {
-    border-color: var(--ak-color-accent);
-    outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ak-color-accent) 22%, transparent);
-  }
-  &[aria-invalid='true'],
-  &:has([aria-invalid='true']) {
-    border-color: var(--ak-color-negative);
-  }
-  &[aria-invalid='true']:focus,
-  &:has([aria-invalid='true']:focus) {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ak-color-negative) 20%, transparent);
-  }
-  &:disabled,
-  &:has(:disabled),
-  &[readonly] {
-    background: var(--ak-color-raised);
-    color: var(--ak-color-muted);
-  }
-  &:disabled,
-  &:has(:disabled) {
-    cursor: not-allowed;
-  }
-}
 
 .ak-form {
   display: grid;
@@ -121,7 +79,7 @@
 
 // ---- text inputs
 .ak-input {
-  @include control-frame;
+  @include form.control-frame;
   display: block;
   height: var(--ak-control-height-lg);
   padding: 0 var(--ak-space-3);
@@ -140,7 +98,7 @@
 }
 
 .ak-textarea {
-  @include control-frame;
+  @include form.control-frame;
   display: block;
   min-height: 96px;
   padding: var(--ak-space-2) var(--ak-space-3);
@@ -155,7 +113,7 @@
   display: block;
 
   > select {
-    @include control-frame;
+    @include form.control-frame;
     display: block;
     height: var(--ak-control-height-lg);
     padding: 0 var(--ak-space-8) 0 var(--ak-space-3);
@@ -341,7 +299,7 @@
   height: var(--ak-control-height);
 
   > input {
-    @include control-frame;
+    @include form.control-frame;
     width: 72px;
     height: 100%;
     margin: 0 -1px;
