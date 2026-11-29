@@ -61,7 +61,7 @@ const splitClasses = (s) => stripTemplating(s).split(/\s+/).filter((t) => TOKEN.
 
 const RE = {
   htmlClass: /\bclass\s*=\s*(["'])([\s\S]*?)\1/g,
-  phpClass: /['"]class['"]\s*=>\s*(["'])(.*?)\1/g,
+  phpClass: /['"](?:class|icon)['"]\s*=>\s*(["'])(.*?)\1/g, // incl. menu icons: 'icon' => 'fa fa-home'
   jsClassOp: /\.(?:addClass|removeClass|toggleClass|hasClass)\(\s*(["'`])(.*?)\1/g,
   jsSelector: /(?:\$|jQuery|querySelector(?:All)?|closest|find|is|not|filter|children|parents?)\(\s*(["'`])(.*?)\1/g,
   selectorClass: /\.(-?[a-zA-Z_][\w-]*)/g,

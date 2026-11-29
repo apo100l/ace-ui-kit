@@ -1,0 +1,32 @@
+// Breakpoints can't be CSS variables (media queries don't read them), so they live in SCSS.
+// Values match Bootstrap 3 so legacy col-sm/md/lg markup and kit layouts switch together.
+@use 'sass:map';
+
+$breakpoints: (
+  sm: 768px,
+  md: 992px,
+  lg: 1200px
+) !default;
+
+/// @include bp.up(md) { … }  — from the breakpoint and wider
+@mixin up($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+/// @include bp.down(md) { … } — narrower than the breakpoint
+@mixin down($name) {
+  @media (max-width: map.get($breakpoints, $name) - 0.02px) {
+    @content;
+  }
+}
+
+/// Hover styles only for real pointers (touch screens fire hover on tap)
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}

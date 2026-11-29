@@ -23,6 +23,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - name: Icon sprite is up to date
+        run: npm run icons -- --check
       - run: npm run build
       - name: Check package contents
         run: npm pack --dry-run

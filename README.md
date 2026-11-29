@@ -3,7 +3,8 @@
 Framework-agnostic admin UI kit: CSS design tokens + components (`ak-*`) and small vanilla TS
 behaviours, plus an optional compatibility stylesheet for legacy Ace Admin / Bootstrap 3 markup.
 
-> Early development (`0.x`). See [docs/ROADMAP.md](docs/ROADMAP.md).
+> Early development (`0.x`). See [docs/ROADMAP.md](docs/ROADMAP.md) and the design rules in
+> [docs/PRINCIPLES.md](docs/PRINCIPLES.md).
 >
 > **Storybook:** https://apo100l.github.io/ace-ui-kit/ (rebuilt on every push to `main`).
 
@@ -23,13 +24,24 @@ init(); // wires data-ak-* behaviours; call init({ root }) again after injecting
 ```
 
 ```html
-<button class="ak-btn ak-btn--primary">Save</button>
+<button class="ak-btn ak-btn--primary">
+  <svg class="ak-icon" aria-hidden="true"><use href="/assets/ace-ui-kit/icons.svg#save"></use></svg>
+  Save
+</button>
 <div class="ak-alert ak-alert--success">Saved <button data-ak-dismiss aria-label="Close">×</button></div>
 ```
 
+## Icons
+
+Lucide outline icons in one SVG sprite: copy `@apo100l/ace-ui-kit/icons.svg` to your public folder (or
+`import spriteUrl from '@apo100l/ace-ui-kit/icons.svg?url'` in Vite), then use `<use href="…#name">` or
+`setIconSprite(spriteUrl); icon('save')`. The list and the Font Awesome classes each icon replaces:
+`@apo100l/ace-ui-kit/icons.json`.
+
 ## Theming
 
-Override tokens in your own CSS:
+Built-in themes: `<html data-ak-theme="dark">` and `<html data-ak-theme="ace">` (the legacy Ace palette, for
+migrating an Ace admin without a visual jump). Override tokens in your own CSS:
 
 ```css
 :root {

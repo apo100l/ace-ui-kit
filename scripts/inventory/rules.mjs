@@ -2,7 +2,13 @@
 // First matching rule wins, so put exact names before broad patterns.
 // Planned kit names follow docs/ROADMAP.md; "—" means "drop, not needed".
 
+import { readFileSync } from 'node:fs';
+
 const R = (pattern, category, replacement) => ({ pattern, category, replacement });
+
+// Font Awesome class -> kit icon, from the sprite manifest (src/icons/icons.json)
+const ICONS = JSON.parse(readFileSync(new URL('../../src/icons/icons.json', import.meta.url), 'utf8')).icons;
+const FA_TO_ICON = new Map(Object.entries(ICONS).flatMap(([name, { fa }]) => fa.map((cls) => [cls, name])));
 
 export const RULES = [
   // ---- Ace layout shell
@@ -70,6 +76,8 @@ export const RULES = [
 ];
 
 export function classify(name) {
+  if (FA_TO_ICON.has(name)) return { category: 'icons', replacement: `\`ak-icon\` \`#${FA_TO_ICON.get(name)}\`` };
+  if (/^(fa|icon)-/.test(name) && !/^fa-(\dx|lg|fw|spin|on-right)$/.test(name)) return { category: 'icons', replacement: '⚠ нет в спрайте — добавить в src/icons/icons.json' };
   for (const rule of RULES) if (rule.pattern.test(name)) return { category: rule.category, replacement: rule.replacement };
   return { category: 'project', replacement: 'проверить вручную' };
 }

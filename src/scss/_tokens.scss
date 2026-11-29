@@ -1,41 +1,183 @@
-// Design tokens. Everything themable is a CSS custom property on :root,
-// so a host admin re-skins the kit by overriding variables, not by recompiling.
-// Values start from the classic Ace palette (blue skin) to keep the migration visually calm.
+// Design tokens — CSS custom properties on :root. Hosts re-skin the kit by overriding these,
+// never by recompiling. Rules behind the values: docs/PRINCIPLES.md.
+//
+// Themes: default (neutral, light) · [data-ak-theme="dark"] · [data-ak-theme="ace"] — the legacy
+// Ace blue, for migrating an existing Ace admin without a visual jump.
 
 :root {
-  // Palette
-  --ak-color-primary: #428bca;
-  --ak-color-primary-hover: #2a6496;
-  --ak-color-success: #87b87f;
-  --ak-color-info: #6fb3e0;
-  --ak-color-warning: #ffb752;
-  --ak-color-danger: #d15b47;
-  --ak-color-on-accent: #fff;
+  color-scheme: light;
 
-  // Surfaces & text
-  --ak-color-bg: #e4e6e9;
-  --ak-color-surface: #fff;
-  --ak-color-surface-muted: #f5f5f5;
-  --ak-color-border: #ddd;
-  --ak-color-text: #393939;
-  --ak-color-text-muted: #777;
+  // ---- Surfaces: colour goes on data, not chrome
+  --ak-color-ground: #f9fafb; // page
+  --ak-color-surface: #ffffff; // cards, panels, inputs
+  --ak-color-raised: #f5f6f7; // wells, hover fills, code
+  --ak-color-active: #eeeeee; // selected nav item / selected row
+  --ak-color-overlay: rgb(17 17 17 / 40%); // dialog backdrop
 
-  // Typography
-  --ak-font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --ak-font-size: 13px;
-  --ak-font-size-sm: 12px;
-  --ak-font-size-lg: 15px;
-  --ak-line-height: 1.5;
+  // ---- Lines in three steps
+  --ak-color-border: #e8e8e8; // card and panel edges
+  --ak-color-rule: #f0f0f0; // row rules inside tables and lists
+  --ak-color-control: #d1d5db; // input, select and secondary button borders
 
-  // Spacing scale (4px base)
+  // ---- Text in three tiers, every tier >= 4.5:1 on surface and ground
+  --ak-color-text: #111111;
+  --ak-color-muted: #5f6368;
+  --ak-color-faint: #6b6b6b; // meta, placeholders
+
+  // ---- Actions
+  --ak-color-primary: #1d1f20; // the one filled button per screen: near-black
+  --ak-color-primary-hover: #000000;
+  --ak-color-on-primary: #ffffff;
+  --ak-color-accent: #2f6fd6; // one hue: data, links, focus — never chrome fills
+  --ak-color-link: #1f5fc4;
+
+  // ---- Status: text colours pass 4.5:1; pills are pale tint + dark ink of the same hue
+  --ak-color-positive: #247b50;
+  --ak-color-positive-bg: #dcfae5;
+  --ak-color-positive-ink: #04250e;
+  --ak-color-negative: #c4242a;
+  --ak-color-negative-bg: #ffedea;
+  --ak-color-negative-ink: #831c1e;
+  --ak-color-warning: #92400e;
+  --ak-color-warning-bg: #fffbeb;
+  --ak-color-warning-ink: #92400e;
+  --ak-color-warning-border: #fde68a;
+  --ak-color-info-bg: #eef4fd;
+  --ak-color-info-ink: #173f7a;
+
+  --ak-focus-ring: 0 0 0 2px var(--ak-color-surface), 0 0 0 4px var(--ak-color-accent);
+
+  // ---- Type: one grotesk with tabular figures and Cyrillic (the host loads the face)
+  --ak-font-family: 'Golos Text Variable', 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ak-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; // IDs, keys and code only
+  --ak-font-size-xs: 11px; // floor: nothing smaller, ever
+  --ak-font-size-sm: 12px; // labels, meta, table headers
+  --ak-font-size-md: 14px; // body, nav, cells, controls
+  --ak-font-size-lg: 16px; // card / section titles
+  --ak-font-size-xl: 18px;
+  --ak-font-size-2xl: 24px; // page title, KPI values
+  --ak-font-size-3xl: 32px; // ceiling for app screens
+  --ak-font-weight-regular: 400;
+  --ak-font-weight-medium: 500;
+  --ak-font-weight-semibold: 600;
+  --ak-font-weight-bold: 700; // one job per screen
+  --ak-line-height-tight: 1.25;
+  --ak-line-height: 1.43; // 20px on 14px
+
+  // Back-compat aliases (0.0.x)
+  --ak-font-size: var(--ak-font-size-md);
+
+  // ---- Space: 4px base
+  --ak-space-0: 0;
   --ak-space-1: 4px;
   --ak-space-2: 8px;
   --ak-space-3: 12px;
-  --ak-space-4: 16px;
-  --ak-space-6: 24px;
+  --ak-space-4: 16px; // default gap between cards and fields
+  --ak-space-5: 20px; // card padding
+  --ak-space-6: 24px; // canvas gutter
+  --ak-space-8: 32px;
+  --ak-space-10: 40px;
+  --ak-space-12: 48px;
+  --ak-space-16: 64px;
 
-  // Shape & motion
-  --ak-radius: 2px;
-  --ak-focus-ring: 0 0 0 2px rgb(66 139 202 / 40%);
-  --ak-transition: 150ms ease-out;
+  // ---- Shape: tight radii, stepping down when nested
+  --ak-radius-chip: 4px;
+  --ak-radius-control: 6px;
+  --ak-radius-card: 8px;
+  --ak-radius-full: 999px;
+  --ak-radius: var(--ak-radius-control); // alias (0.0.x)
+
+  // ---- Sizes
+  --ak-control-height-sm: 28px;
+  --ak-control-height: 32px;
+  --ak-control-height-lg: 40px; // form inputs
+  --ak-row-height: 48px; // table rows
+  --ak-nav-row: 34px;
+  --ak-sidebar-width: 232px;
+  --ak-sidebar-width-collapsed: 56px;
+  --ak-topbar-height: 48px;
+  --ak-icon-size: 16px;
+  --ak-icon-stroke: 1.75;
+
+  // ---- Elevation: nothing at rest has a shadow; only what floats
+  --ak-shadow-float: 0 4px 16px rgb(0 0 0 / 10%), 0 1px 3px rgb(0 0 0 / 6%); // menu, popover, tooltip
+  --ak-shadow-dialog: 0 16px 48px rgb(0 0 0 / 18%), 0 2px 8px rgb(0 0 0 / 8%);
+
+  // ---- Layers (Bootstrap 3 compatible order)
+  --ak-z-dropdown: 1000;
+  --ak-z-sticky: 1020;
+  --ak-z-fixed: 1030;
+  --ak-z-backdrop: 1040;
+  --ak-z-dialog: 1050;
+  --ak-z-popover: 1060;
+  --ak-z-tooltip: 1070;
+  --ak-z-toast: 1080;
+
+  // ---- Motion: feedback only, under 300ms, ease-out, never on keyboard actions
+  --ak-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ak-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ak-duration-press: 120ms; // button press
+  --ak-duration-fast: 150ms; // hover colour, tooltip
+  --ak-duration-base: 200ms; // dropdown, popover
+  --ak-duration-slow: 250ms; // dialog, drawer
+  --ak-press-scale: 0.97;
+  --ak-transition: var(--ak-duration-fast) var(--ak-ease-out); // alias (0.0.x)
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ak-press-scale: 1;
+    --ak-duration-base: 0ms;
+    --ak-duration-slow: 0ms;
+  }
+}
+
+// ---- Dark: true neutral blacks, elevation by lightness, two greys that read apart
+:root[data-ak-theme='dark'] {
+  color-scheme: dark;
+  --ak-color-ground: #000000;
+  --ak-color-surface: #111111;
+  --ak-color-raised: #1c1c1c;
+  --ak-color-active: #222222;
+  --ak-color-overlay: rgb(0 0 0 / 60%);
+  --ak-color-border: #262626;
+  --ak-color-rule: #1a1a1a;
+  --ak-color-control: #444444;
+  --ak-color-text: #ffffff;
+  --ak-color-muted: #b4b4b4;
+  --ak-color-faint: #949494;
+  --ak-color-primary: #ffffff;
+  --ak-color-primary-hover: #e6e6e6;
+  --ak-color-on-primary: #000000;
+  --ak-color-accent: #6ea2f5;
+  --ak-color-link: #8db6f8;
+  --ak-color-positive: #3fc07a;
+  --ak-color-positive-bg: #172a1d;
+  --ak-color-positive-ink: #3fc07a;
+  --ak-color-negative: #e5566f;
+  --ak-color-negative-bg: #2c1a20;
+  --ak-color-negative-ink: #e5566f;
+  --ak-color-warning: #f0b341;
+  --ak-color-warning-bg: #2a2212;
+  --ak-color-warning-ink: #f0b341;
+  --ak-color-warning-border: #4a3a14;
+  --ak-color-info-bg: #13213a;
+  --ak-color-info-ink: #8db6f8;
+  --ak-shadow-float: 0 4px 16px rgb(0 0 0 / 50%);
+  --ak-shadow-dialog: 0 16px 48px rgb(0 0 0 / 70%);
+}
+
+// ---- Ace: the legacy palette, for migrating Ace admins step by step
+:root[data-ak-theme='ace'] {
+  --ak-color-ground: #e4e6e9;
+  --ak-color-border: #dddddd;
+  --ak-color-primary: #428bca;
+  --ak-color-primary-hover: #2a6496;
+  --ak-color-accent: #428bca;
+  --ak-color-link: #2a6496;
+  --ak-font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ak-font-size-md: 13px;
+  --ak-radius-control: 2px;
+  --ak-radius-card: 2px;
+  --ak-radius-chip: 2px;
 }

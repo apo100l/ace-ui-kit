@@ -1,0 +1,29 @@
+// <svg class="ak-icon" aria-hidden="true"><use href="/path/to/icons.svg#save"></use></svg>
+// Outline icons (Lucide), one set, inheriting the text colour. Decorative by default (aria-hidden);
+// an icon-only control carries aria-label on the control itself.
+// .ak-icon--sm (12px) | --lg (20px) · .ak-icon--end — after the label
+
+.ak-icon {
+  display: inline-block;
+  flex: none;
+  width: var(--ak-icon-size);
+  height: var(--ak-icon-size);
+  vertical-align: -0.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--ak-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  &--sm {
+    --ak-icon-size: 12px;
+    --ak-icon-stroke: 2;
+  }
+  &--lg {
+    --ak-icon-size: 20px;
+    --ak-icon-stroke: 1.5;
+  }
+  &--end {
+    order: 1;
+  }
+}

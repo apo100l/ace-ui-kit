@@ -30,12 +30,15 @@
     "./css": "./dist/ace-ui-kit.css",
     "./compat.css": "./dist/ace-compat.css",
     "./scss/*": "./src/scss/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./icons.svg": "./dist/icons.svg",
+    "./icons.json": "./src/icons/icons.json"
   },
   "files": [
     "dist",
     "!dist/ace-compat.js*",
-    "src/scss"
+    "src/scss",
+    "src/icons/icons.json"
   ],
   "sideEffects": [
     "*.css",
@@ -50,8 +53,9 @@
   },
   "scripts": {
     "dev": "storybook dev -p 6006",
-    "build": "vite build && vite build --mode compat && tsc -p tsconfig.build.json",
+    "build": "vite build && vite build --mode compat && tsc -p tsconfig.build.json && cp src/icons/sprite.svg dist/icons.svg",
     "build-storybook": "storybook build -o storybook-static",
+    "icons": "node scripts/icons/build-sprite.mjs",
     "typecheck": "tsc --noEmit",
     "pack:check": "npm pack --dry-run",
     "prepublishOnly": "npm run build",
@@ -60,6 +64,7 @@
   "devDependencies": {
     "@storybook/addon-docs": "10.6.9",
     "@storybook/html-vite": "10.6.9",
+    "lucide-static": "^1.84.0",
     "sass": "1.97.3",
     "storybook": "10.6.9",
     "typescript": "5.9.3",

@@ -20,12 +20,34 @@
   inline-стилей из JS.
 - `@frontend_admin` (Vite + TS + Tailwind 3) уже есть, но пока почти пустой — туда и подключим kit.
 
+## Что уже сделано в apo100l.cms (ветка `develop`) — берём за основу
+
+Та же CMS (smart-ek — её форк), админка уже частично мигрирована (`@frontend/admin`):
+
+- **Compat-слой готов на Tailwind:** классы Bootstrap/Ace оставлены как контракт Blade/PHP, а стили
+  для них сгенерированы в `src/styles/admin-components.scss` и `admin-layout.scss` (сетка `row/col-*`,
+  `btn*`, `form-*`, `input-group`, `table`, `nav-tabs`, `dropdown`, `modal`, `alert`, `label`, navbar,
+  sidebar с подменю, drawer фильтров, диалог подтверждения удаления).
+- **Bootstrap JS заменён** нативными контроллерами `src/admin/ui-controls.ts` (`data-toggle` dropdown /
+  modal / tab, `data-dismiss`, Escape, backdrop, событие `admin:modal-shown`).
+- **Плагины:** CKEditor 4 → **Jodit**; elFinder → **свой файловый менеджер** (TS + API на Laravel в
+  пределах `public_html/storage`); bootstrap-datepicker → **vanillajs-datepicker**; fuelux spinner →
+  нативный; Select2, CodeMirror 5, Font Awesome 4.7 — из npm. timepicker, daterangepicker, typeahead,
+  autosize, inputlimiter, knob, maskedinput, duallistbox, colorpicker, tags — удалены как
+  неиспользуемые.
+- Golos Text, тёмная тема (класс `admin-dark` + cookie), профиль пользователя в сайдбаре.
+
+Что kit делает иначе: без Tailwind (чистые SCSS на `--ak-*`, чтобы подключаться в любую админку), и
+по принципам из `docs/PRINCIPLES.md` — нейтральная шапка вместо `slate-900`, серая «пилюля» активного
+пункта вместо синей заливки, заголовок таблицы без серой полосы, одна залитая кнопка на экран.
+
 ## Принципы
 
 1. **Framework-agnostic**: CSS + ванильный TS, без jQuery и React. Поведение — декларативно через
    `data-ak-*` и `init({ root })`. React-обёртки при необходимости — отдельным subpath позже.
 2. **Токены = CSS custom properties** (`--ak-*`). Тема проекта — переопределение переменных, без
-   пересборки. Стартовая палитра повторяет Ace (blue skin), чтобы миграция была визуально тихой.
+   пересборки. Базовая тема нейтральная; тема `ace` повторяет палитру Ace, чтобы миграция была
+   визуально тихой. Подробно — `docs/PRINCIPLES.md`.
 3. **Префикс `ak-`** у всех классов: kit живёт на одной странице с legacy CSS во время перехода.
 4. **Два слоя**: `@apo100l/ace-ui-kit/css` — новые компоненты; `@apo100l/ace-ui-kit/compat.css` —
    стили для старой разметки Ace/BS3 на токенах kit, чтобы выкинуть `ace.min.css` до
@@ -49,11 +71,14 @@
       «класс → где используется → чем заменяем»). Отчёт по smart-ek лежит в репозитории smart-ek:
       `docs/admin-ui-inventory/report.md`. Итог первого прогона: 163 файла, 228 классов
       (BS3-компоненты — 506 употреблений, иконки — 194, Ace — 189, сетка — 125), 10 плагинов.
-- [ ] Эталонные скриншоты ключевых экранов админки (список, редактирование страницы, меню,
-      пользователи, формы, настройки, логин) — база для визуальной регрессии.
-- [ ] Полный набор токенов: цвета (+ состояния), типографика, отступы, радиусы, тени, z-index,
-      брейкпоинты; тёмная тема — опционально.
-- [ ] Решение по иконкам: оставить FA4 на время миграции, целевой вариант — SVG-спрайт.
+- [x] Эталонные скриншоты 12 экранов (локальный Docker, 1440px, персональные данные замаскированы) —
+      в репозитории smart-ek: `docs/admin-ui-inventory/baseline/`.
+- [x] Принципы из дизайн-скиллов → `docs/PRINCIPLES.md`.
+- [x] Полный набор токенов: поверхности, линии, текст, действия, статусы, типографика, отступы,
+      радиусы, размеры, тени, z-index, движение; брейкпоинты в SCSS; темы `dark` и `ace`.
+- [x] Иконки: Lucide, SVG-спрайт из `src/icons/icons.json` (53 иконки, карта замен Font Awesome),
+      `ak-icon` + `icon()`; инвентаризация подставляет замену для каждого `fa-*` — все 48 иконок
+      smart-ek покрыты.
 
 ### 2. Базовые компоненты `ak-*`
 - [ ] Каркас: navbar, sidebar (со сворачиванием и мобильным режимом), breadcrumbs, page header,
@@ -68,7 +93,10 @@
 - [ ] История Storybook на каждый компонент и каждое состояние.
 
 ### 3. Compat-слой и отказ от Ace CSS
-- [ ] Покрыть в `compat.css` классы из инвентаризации (этап 1).
+- [ ] Перенести `admin-components.scss` / `admin-layout.scss` из apo100l.cms на токены kit (без
+      Tailwind) и дополнить классами из инвентаризации smart-ek (`widget-*`, `ace-spinner`, `label-*`…).
+- [ ] Перенести `ui-controls.ts` (data-toggle dropdown/modal/tab) в отдельный entry
+      `@apo100l/ace-ui-kit/compat` (JS).
 - [ ] Убрать `ace.min.css`, `ace-skins.min.css`, `ace-ie.min.css` → сверка со скриншотами.
 - [ ] Заменить JS Bootstrap 3 (modal/dropdown/tab через `data-toggle`) на поведения kit.
 - [ ] Убрать `bootstrap.min.css/js` и `typeahead-bs2`.
@@ -76,19 +104,19 @@
 ### 4. Замена jQuery-плагинов
 | Сейчас | Замена |
 |---|---|
-| select2 | Tom Select (без jQuery) |
-| datepicker / daterangepicker / timepicker | нативные `input[type=date/time]` или лёгкий vanilla-календарь |
+| select2 | пока Select2 из npm (как в apo100l.cms) + стили на токенах; позже Tom Select (без jQuery) |
+| datepicker / daterangepicker / timepicker | vanillajs-datepicker (как в apo100l.cms); timepicker/daterangepicker — убрать |
 | colorpicker | `input[type=color]` |
 | duallistbox | компонент `ak-transfer` |
-| fuelux spinner | `ak-stepper` на `input[type=number]` |
+| fuelux spinner | `ak-stepper` на `input[type=number]` (нативный контроллер уже есть в apo100l.cms) |
 | maskedinput | imask |
 | autosize | CSS `field-sizing: content` + fallback |
 | inputlimiter | `maxlength` + счётчик `ak-field` |
 | knob, typeahead-bs2 | убрать |
 | jQuery UI (sortable и пр.) | SortableJS |
-| **CKEditor 4 (EOL, без патчей безопасности)** | CKEditor 5 или TipTap — отдельный трек, приоритетно |
-| CodeMirror 5 | CodeMirror 6 |
-| elFinder | оставить изолированно (тянет jQuery/jQuery UI), позже — свой файловый менеджер |
+| **CKEditor 4 (EOL, без патчей безопасности)** | **Jodit** (выбран и внедрён в apo100l.cms) — приоритетно |
+| CodeMirror 5 | CodeMirror 5 из npm сейчас, CodeMirror 6 позже |
+| elFinder | **свой файловый менеджер** из apo100l.cms (TS + API на Laravel) |
 
 Плагины — **не в ядре kit**: адаптеры подключаются отдельными entry (`@apo100l/ace-ui-kit/select`
 и т.п.), чтобы проекты без них не тащили лишнего.
