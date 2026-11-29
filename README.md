@@ -4,6 +4,8 @@ Framework-agnostic admin UI kit: CSS design tokens + components (`ak-*`) and sma
 behaviours, plus an optional compatibility stylesheet for legacy Ace Admin / Bootstrap 3 markup.
 
 > Early development (`0.x`). See [docs/ROADMAP.md](docs/ROADMAP.md).
+>
+> **Storybook:** https://apo100l.github.io/ace-ui-kit/ (rebuilt on every push to `main`).
 
 ## Install
 
@@ -42,8 +44,21 @@ SCSS sources are shipped too: `@use '@apo100l/ace-ui-kit/scss/tokens';`.
 
 ```bash
 npm ci
-npm run dev        # playground (demo/index.html)
-npm run build      # dist/: ace-ui-kit.js, ace-ui-kit.css, ace-compat.css, *.d.ts
+npm run dev              # Storybook on http://localhost:6006
+npm run build            # dist/: ace-ui-kit.js, ace-ui-kit.css, ace-compat.css, *.d.ts
+npm run build-storybook  # static Storybook in storybook-static/
+```
+
+Stories live next to the code in `src/**/*.stories.ts` (`@storybook/html-vite`, plain DOM — no framework).
+
+## Legacy inventory
+
+`scripts/inventory/inventory.mjs` scans a host project for Ace/Bootstrap 3 classes, `data-*` attributes,
+jQuery plugin calls and loaded legacy assets, and maps each to its planned kit replacement
+(`scripts/inventory/rules.mjs`). Copy `scripts/inventory/config.example.json` into the host project, then:
+
+```bash
+node ../ace-ui-kit/scripts/inventory/inventory.mjs --config docs/admin-ui-inventory/inventory.config.json --root .
 ```
 
 ## Releasing

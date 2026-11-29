@@ -49,14 +49,19 @@
     "provenance": true
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "storybook dev -p 6006",
     "build": "vite build && vite build --mode compat && tsc -p tsconfig.build.json",
+    "build-storybook": "storybook build -o storybook-static",
     "typecheck": "tsc --noEmit",
     "pack:check": "npm pack --dry-run",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "inventory": "node scripts/inventory/inventory.mjs"
   },
   "devDependencies": {
+    "@storybook/addon-docs": "10.6.9",
+    "@storybook/html-vite": "10.6.9",
     "sass": "1.97.3",
+    "storybook": "10.6.9",
     "typescript": "5.9.3",
     "vite": "7.3.8"
   }

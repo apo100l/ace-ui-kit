@@ -7,7 +7,6 @@ import { defineConfig } from 'vite';
 export default defineConfig(({ mode }) => {
   const compat = mode === 'compat';
   return {
-    root: compat ? undefined : 'demo',
     publicDir: false,
     build: {
       outDir: resolve(__dirname, 'dist'),

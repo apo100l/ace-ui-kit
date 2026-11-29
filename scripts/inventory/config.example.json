@@ -1,0 +1,25 @@
+{
+  "name": "my-project admin",
+  "out": "docs/admin-ui-inventory/report",
+  "include": [
+    "app/@views/admin",
+    "app/@modules",
+    "app/@cms",
+    "public_html/js/admin/app.js"
+  ],
+  "exclude": [
+    "/vendor/",
+    "/node_modules/",
+    "^app/@modules/[^/]+/views/front/",
+    "^app/@cms/utils/vendor",
+    "^app/@modules/fileManager/controllers/src/"
+  ],
+  "extensions": [".php", ".js"],
+  "assetLoaders": ["app/@modules/assets/hooks.php"],
+  "assetDirs": [
+    "public_html/css/admin",
+    "public_html/css/admin/plugins",
+    "public_html/js/admin/plugins",
+    "public_html/js/admin/bootstrap"
+  ]
+}
