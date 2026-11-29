@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 — 2026-11-30
 
 - **Compat layer** for legacy Ace 1.x / Bootstrap 3 markup, on kit tokens and without Tailwind:
   `@apo100l/ace-ui-kit/compat.css` (base, grid, buttons, forms, tables, navigation, alerts, labels, modals,

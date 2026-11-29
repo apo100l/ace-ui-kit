@@ -3,6 +3,36 @@
 Цель — свой UI-kit для админок вместо Ace Admin (jharrvis/ace-admin-template), пригодный для
 переиспользования в разных проектах. Первый потребитель — админка smart-ek.ru.
 
+## Статус и следующие шаги
+
+_Обновлено 2026-11-30, выпущена **0.1.0**._
+
+Готово: этапы 0, 1 и 3 (в kit). Kit: токены и темы (`dark`, `ace`), `ak-btn`, `ak-alert`, `ak-icon` +
+спрайт Lucide, compat-слой CSS + JS вместо Ace/Bootstrap 3, Storybook на GitHub Pages, публикация в npm
+через trusted publishing.
+
+С чего продолжать — выбрать одно:
+
+1. **Этап 5 — подключить kit в smart-ek на compat-слое** (быстрее всего даёт результат на проде):
+   ветка в smart-ek → `npm i @apo100l/ace-ui-kit` в `@frontend_admin` → импорт `css` + `compat.css` +
+   `initCompat()` в `app.tsx`, `--ak-sidebar-width: 300px`, `data-ak-theme` по решению → убрать из
+   `app/@modules/assets/hooks.php` `ace*.css`, `bootstrap.min.css/js`, `typeahead-bs2`, `custom.css`
+   (перенести нужное из него) → смоук всех экранов из `docs/admin-ui-inventory/baseline/` → деплой
+   `scripts/deploy.sh --frontend-admin`.
+2. **Этап 2 — компоненты `ak-*`** (таблица, поле формы, карточка, модалка на `<dialog>`, dropdown,
+   tabs, badge), с историями на каждое состояние; compat затем переводится на их миксины.
+
+Открытые вопросы к владельцу:
+- Папка `docs/admin-ui-inventory/` в smart-ek (отчёт, эталонные и compat-снимки, ~10 МБ) не
+  закоммичена: коммитить в ветку с PR, сжать снимки или держать локально.
+- Тема для smart-ek на время миграции: нейтральная по умолчанию или `ace`.
+
+Как проверять compat на живой админке без правки Blade: локальный Docker (`docker compose up -d`,
+`localhost:8092/admin/`), в DevTools отключить `link` на `ace*.css` / `bootstrap.min.css` /
+`css/admin/custom.css` и подключить `dist/ace-ui-kit.css` + `dist/ace-compat.css` через
+`new CSSStyleSheet()` → `document.adoptedStyleSheets` (CSP сайта это пропускает). Персональные данные в
+таблицах и значения в настройках маскировать перед снимками.
+
 ## Что есть сейчас (smart-ek.ru)
 
 - **Ace 1.x (2013) на Bootstrap 3.0.0**: `ace.min.css`, `ace-skins.min.css`, `ace-ie.min.css`,
