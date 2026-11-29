@@ -78,7 +78,16 @@ npm run build            # dist/: ace-ui-kit.js, ace-ui-kit.css, ace-compat.css,
 npm run build-storybook  # static Storybook in storybook-static/
 ```
 
-Stories live next to the code in `src/**/*.stories.ts` (`@storybook/html-vite`, plain DOM — no framework).
+Stories live in `src/stories` (`@storybook/html-vite`, plain DOM — no framework). *Examples/Screens* shows
+whole admin screens built from the kit.
+
+## Components
+
+Shell (`ak-app`, `ak-topbar`, `ak-sidebar` + `ak-nav`, `ak-breadcrumbs`, `ak-page-header`), layouts
+(`ak-stack`, `ak-split`), `ak-btn`, `ak-badge`, `ak-alert`, `ak-card`, form controls (`ak-field`,
+`ak-input`, `ak-textarea`, `ak-select`, `ak-input-group`, `ak-check`, `ak-switch`, `ak-stepper`), `ak-table`
+(toolbar, footer, pagination, empty, loading), `ak-dialog`, `ak-menu`, `ak-tabs`, `ak-icon`. Behaviour is
+declarative (`data-ak-*`, `popovertarget`, ARIA roles) and wired by one `init()` call.
 
 ## Legacy inventory
 

@@ -1,0 +1,77 @@
+// .ak-badge — a status pill: pale tint + dark ink of the same hue, 20px, never squeezed.
+//   --positive | --negative | --warning | --info   (default: neutral)
+//   --dot      a 6px dot before an ink label — for statuses that repeat on many rows
+//   --code     an identifier / shortcode in the mono face
+//   --count    a number on a queue that needs action (round, tabular)
+// One status mark per row (docs/PRINCIPLES.md §5).
+
+.ak-badge {
+  --_bg: var(--ak-color-raised);
+  --_fg: var(--ak-color-text);
+  --_dot: var(--ak-color-faint);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  padding: 0 var(--ak-space-2);
+  border-radius: var(--ak-radius-chip);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-size: var(--ak-font-size-sm);
+  font-weight: var(--ak-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+
+  &--positive {
+    --_bg: var(--ak-color-positive-bg);
+    --_fg: var(--ak-color-positive-ink);
+    --_dot: var(--ak-color-positive);
+  }
+  &--negative {
+    --_bg: var(--ak-color-negative-bg);
+    --_fg: var(--ak-color-negative-ink);
+    --_dot: var(--ak-color-negative);
+  }
+  &--warning {
+    --_bg: var(--ak-color-warning-bg);
+    --_fg: var(--ak-color-warning-ink);
+    --_dot: var(--ak-color-warning);
+  }
+  &--info {
+    --_bg: var(--ak-color-info-bg);
+    --_fg: var(--ak-color-info-ink);
+    --_dot: var(--ak-color-accent);
+  }
+
+  &--dot {
+    padding: 0;
+    background: none;
+    color: var(--ak-color-text);
+    font-weight: var(--ak-font-weight-regular);
+
+    &::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--_dot);
+      content: '';
+    }
+  }
+
+  &--code {
+    border: 1px solid var(--ak-color-border);
+    font-family: var(--ak-font-mono);
+    font-weight: var(--ak-font-weight-regular);
+  }
+
+  &--count {
+    justify-content: center;
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: var(--ak-radius-full);
+    font-variant-numeric: tabular-nums;
+  }
+}

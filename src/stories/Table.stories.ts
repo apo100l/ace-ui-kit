@@ -1,0 +1,75 @@
+import type { Meta, StoryObj } from '@storybook/html-vite';
+import { pagesTable, PAGES } from './fixtures';
+import { h, ic } from './sb';
+
+const meta: Meta = {
+  title: 'Components/Table',
+  parameters: {
+    docs: {
+      description: {
+        component: [
+          '`.ak-table` inside `.ak-table-wrap` (`--sticky` keeps the header in view). Header 12px grey, sentence case, no band; rules between rows; no zebra.',
+          '',
+          'Columns: `.ak-table__primary` (identity: widest, never cut, link + grey subline), `.ak-num` (right, tabular), `.ak-table__check`, `.ak-table__actions` (one menu per row). `th[aria-sort]` marks the sorted column; `tr[aria-selected]` a selected row.',
+          '',
+          'Around it: `.ak-table-toolbar` (total, search, filters), `.ak-table-footer` (range + `.ak-pagination`). States: `.ak-empty` (frame kept, one sentence, first action) and loading with `.ak-skeleton`. Zero prints as 0, missing as `.ak-dash`.'
+        ].join('\n')
+      }
+    }
+  }
+};
+export default meta;
+
+const toolbar = (total: number) => `
+  <div class="ak-table-toolbar">
+    <span class="ak-total">${total} страниц</span>
+    <input class="ak-input ak-input--sm" type="search" placeholder="Название или URL" aria-label="Поиск по страницам">
+    <div class="ak-select ak-select--sm"><select aria-label="Тип"><option>Все типы</option><option>Статические страницы</option><option>Новости</option></select></div>
+    <div class="ak-table-toolbar__end"><button class="ak-btn ak-btn--sm">${ic('download')} Экспорт</button></div>
+  </div>`;
+
+const footer = `
+  <div class="ak-table-footer">
+    <span class="ak-total">1–5 из 48</span>
+    <nav aria-label="Страницы"><ul class="ak-pagination">
+      <li><span aria-disabled="true">‹</span></li><li><a href="#" aria-current="page">1</a></li><li><a href="#">2</a></li><li><a href="#">3</a></li><li><span>…</span></li><li><a href="#">10</a></li><li><a href="#" aria-label="Следующая">›</a></li>
+    </ul></nav>
+  </div>`;
+
+export const InCard: StoryObj = {
+  name: 'In a card with toolbar and pagination',
+  render: () => h(`<section class="ak-card"><div class="ak-card__body ak-card__body--flush">${toolbar(48)}${pagesTable()}${footer}</div></section>`)
+};
+
+export const SelectedRow: StoryObj = {
+  name: 'Selected row',
+  render: () => h(`<section class="ak-card"><div class="ak-card__body ak-card__body--flush">${pagesTable(PAGES.slice(0, 3), { selected: 1 })}</div></section>`)
+};
+
+export const Empty: StoryObj = {
+  render: () =>
+    h(`<section class="ak-card"><div class="ak-card__body ak-card__body--flush">${toolbar(0)}
+      <div class="ak-empty">${ic('file')}<p>Под фильтр «Новости, черновики» страниц нет.</p><button class="ak-btn ak-btn--sm">Сбросить фильтры</button></div>
+    </div></section>`)
+};
+
+export const Loading: StoryObj = {
+  render: () => {
+    const row = (w: string) => `<tr><td class="ak-table__primary"><span class="ak-skeleton" style="--w:${w}"></span></td><td><span class="ak-skeleton" style="--w:9em"></span></td><td class="ak-num"><span class="ak-skeleton" style="--w:2em"></span></td><td><span class="ak-skeleton" style="--w:6em"></span></td></tr>`;
+    return h(`<section class="ak-card" aria-busy="true"><div class="ak-card__body ak-card__body--flush"><div class="ak-table-wrap"><table class="ak-table">
+      <thead><tr><th>Название</th><th>Тип</th><th class="ak-num">Порядок</th><th>Статус</th></tr></thead>
+      <tbody>${['14em', '10em', '16em', '8em'].map(row).join('')}</tbody></table></div></div></section>`);
+  }
+};
+
+export const NumbersAndMissing: StoryObj = {
+  name: 'Numbers, zero and missing values',
+  render: () =>
+    h(`<section class="ak-card" style="max-width:640px"><div class="ak-card__body ak-card__body--flush"><div class="ak-table-wrap"><table class="ak-table ak-table--compact">
+      <thead><tr><th>Форма</th><th class="ak-num">Заявок</th><th class="ak-num">Конверсия</th><th class="ak-num">Сумма, ₽</th></tr></thead>
+      <tbody>
+        <tr><td class="ak-table__primary">Запрос в компанию</td><td class="ak-num">1 284</td><td class="ak-num">3,40%</td><td class="ak-num">1 120 500,00</td></tr>
+        <tr><td class="ak-table__primary">Произвольная форма</td><td class="ak-num">36</td><td class="ak-num">0,85%</td><td class="ak-num">48 000,00</td></tr>
+        <tr><td class="ak-table__primary">Подписка</td><td class="ak-num">0</td><td class="ak-num">0,00%</td><td class="ak-num"><span class="ak-dash" aria-label="нет данных"></span></td></tr>
+      </tbody></table></div></div></section>`)
+};

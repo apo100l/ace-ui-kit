@@ -1,0 +1,378 @@
+// Form controls (docs/PRINCIPLES.md §6).
+//
+// <div class="ak-field">
+//   <label class="ak-label" for="url">URL <span class="ak-label__hint">необязательно</span></label>
+//   <input class="ak-input" id="url" aria-describedby="url-hint url-error" aria-invalid="true">
+//   <p class="ak-hint" id="url-hint">Латиница и дефис</p>
+//   <p class="ak-error" id="url-error">URL уже занят страницей «Контакты»</p>
+// </div>
+//
+// .ak-input | .ak-textarea | .ak-select > select   — 40px in forms; .ak-input--sm 32px in toolbars
+// .ak-input-group > .ak-input + .ak-input-group__addon | .ak-btn
+// .ak-check (checkbox / radio row) · .ak-switch (input[type=checkbox][role=switch])
+// .ak-stepper > button[data-ak-step="-1"] + input[type=number] + button[data-ak-step="1"]
+// .ak-form — vertical rhythm: 16px between fields, 24px between sections
+
+@mixin control-frame {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--ak-color-control);
+  border-radius: var(--ak-radius-control);
+  background: var(--ak-color-surface);
+  color: var(--ak-color-text);
+  font: inherit;
+  font-size: var(--ak-font-size-md);
+  line-height: var(--ak-line-height);
+  transition:
+    border-color var(--ak-duration-fast) ease,
+    box-shadow var(--ak-duration-fast) ease;
+
+  &::placeholder {
+    color: var(--ak-color-faint);
+    opacity: 1;
+  }
+  &:focus,
+  &:focus-within {
+    border-color: var(--ak-color-accent);
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ak-color-accent) 22%, transparent);
+  }
+  &[aria-invalid='true'],
+  &:has([aria-invalid='true']) {
+    border-color: var(--ak-color-negative);
+  }
+  &[aria-invalid='true']:focus,
+  &:has([aria-invalid='true']:focus) {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ak-color-negative) 20%, transparent);
+  }
+  &:disabled,
+  &:has(:disabled),
+  &[readonly] {
+    background: var(--ak-color-raised);
+    color: var(--ak-color-muted);
+  }
+  &:disabled,
+  &:has(:disabled) {
+    cursor: not-allowed;
+  }
+}
+
+.ak-form {
+  display: grid;
+  gap: var(--ak-space-4);
+
+  > fieldset {
+    display: grid;
+    gap: var(--ak-space-4);
+  }
+  > fieldset + fieldset {
+    margin-top: var(--ak-space-2);
+    padding-top: var(--ak-space-6);
+    border-top: 1px solid var(--ak-color-border);
+  }
+  legend {
+    margin-bottom: var(--ak-space-1);
+    padding: 0;
+    font-size: var(--ak-font-size-lg);
+    font-weight: var(--ak-font-weight-semibold);
+  }
+}
+
+.ak-field {
+  display: grid;
+  gap: var(--ak-space-2);
+  align-content: start;
+  min-width: 0;
+
+  > .ak-hint,
+  > .ak-error {
+    margin-top: calc(-1 * var(--ak-space-1));
+  }
+}
+
+.ak-label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ak-space-2);
+  margin: 0;
+  color: var(--ak-color-text);
+  font-size: var(--ak-font-size-md);
+  font-weight: var(--ak-font-weight-medium);
+
+  &__hint {
+    color: var(--ak-color-muted);
+    font-size: var(--ak-font-size-sm);
+    font-weight: var(--ak-font-weight-regular);
+  }
+}
+
+.ak-hint,
+.ak-error {
+  margin: 0;
+  font-size: var(--ak-font-size-sm);
+  line-height: var(--ak-line-height-tight);
+}
+.ak-hint {
+  color: var(--ak-color-muted);
+}
+.ak-error {
+  color: var(--ak-color-negative);
+}
+
+// ---- text inputs
+.ak-input {
+  @include control-frame;
+  display: block;
+  height: var(--ak-control-height-lg);
+  padding: 0 var(--ak-space-3);
+
+  &--sm {
+    height: var(--ak-control-height);
+    font-size: var(--ak-font-size-sm);
+  }
+  &[type='number'],
+  &--num {
+    font-variant-numeric: tabular-nums;
+  }
+  &[type='search'] {
+    -webkit-appearance: none;
+  }
+}
+
+.ak-textarea {
+  @include control-frame;
+  display: block;
+  min-height: 96px;
+  padding: var(--ak-space-2) var(--ak-space-3);
+  resize: vertical;
+  field-sizing: content; // grows with its content where supported
+  max-height: 480px;
+}
+
+// ---- select: native <select> inside a wrapper that draws the chevron (no data: URIs — CSP)
+.ak-select {
+  position: relative;
+  display: block;
+
+  > select {
+    @include control-frame;
+    display: block;
+    height: var(--ak-control-height-lg);
+    padding: 0 var(--ak-space-8) 0 var(--ak-space-3);
+    appearance: none;
+    cursor: pointer;
+  }
+  &::after {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    width: 7px;
+    height: 7px;
+    margin-top: -5px;
+    border-right: 1.5px solid var(--ak-color-muted);
+    border-bottom: 1.5px solid var(--ak-color-muted);
+    transform: rotate(45deg);
+    content: '';
+    pointer-events: none;
+  }
+  &--sm > select {
+    height: var(--ak-control-height);
+    font-size: var(--ak-font-size-sm);
+  }
+  > select[multiple] {
+    height: auto;
+    min-height: 96px;
+    padding: var(--ak-space-1);
+  }
+  &:has(select[multiple])::after {
+    display: none;
+  }
+}
+
+// ---- input group: input + addon / button sharing one border
+.ak-input-group {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+
+  > .ak-input,
+  > .ak-select {
+    flex: 1 1 auto;
+    width: 1%;
+  }
+  > * + * {
+    margin-left: -1px;
+  }
+  > :not(:first-child),
+  > :not(:first-child) > select {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  > :not(:last-child),
+  > :not(:last-child) > select {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  > .ak-btn {
+    height: auto;
+  }
+  > :focus,
+  > :focus-within {
+    z-index: 1;
+  }
+}
+.ak-input-group__addon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ak-space-1);
+  padding: 0 var(--ak-space-3);
+  border: 1px solid var(--ak-color-control);
+  border-radius: var(--ak-radius-control);
+  background: var(--ak-color-raised);
+  color: var(--ak-color-muted);
+  font-size: var(--ak-font-size-md);
+  white-space: nowrap;
+}
+
+// ---- checkbox / radio rows: native controls in the primary colour
+.ak-check {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--ak-space-2);
+  color: var(--ak-color-text);
+  font-size: var(--ak-font-size-md);
+  line-height: var(--ak-line-height);
+  cursor: pointer;
+
+  > input {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin: 2px 0 0;
+    accent-color: var(--ak-color-primary);
+    cursor: inherit;
+  }
+  &:has(input:disabled) {
+    color: var(--ak-color-faint);
+    cursor: not-allowed;
+  }
+  > span > small,
+  .ak-check__hint {
+    display: block;
+    color: var(--ak-color-muted);
+    font-size: var(--ak-font-size-sm);
+  }
+}
+.ak-check-group {
+  display: grid;
+  gap: var(--ak-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  &--inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ak-space-2) var(--ak-space-5);
+  }
+}
+
+// ---- switch: <label class="ak-switch"><input type="checkbox" role="switch"> Публиковать</label>
+// On is near-black (or the theme primary), not the accent (docs/PRINCIPLES.md §6).
+.ak-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ak-space-2);
+  color: var(--ak-color-text);
+  font-size: var(--ak-font-size-md);
+  cursor: pointer;
+
+  > input {
+    position: relative;
+    flex: none;
+    width: 32px;
+    height: 18px;
+    margin: 0;
+    border: 0;
+    border-radius: var(--ak-radius-full);
+    background: var(--ak-color-control);
+    appearance: none;
+    cursor: inherit;
+    transition: background-color var(--ak-duration-fast) ease;
+
+    &::before {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--ak-color-surface);
+      box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+      content: '';
+      transition: transform var(--ak-duration-fast) var(--ak-ease-out);
+    }
+    &:checked {
+      background: var(--ak-color-primary);
+    }
+    &:checked::before {
+      transform: translateX(14px);
+    }
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--ak-focus-ring);
+    }
+  }
+  &:has(input:disabled) {
+    color: var(--ak-color-faint);
+    cursor: not-allowed;
+
+    > input {
+      opacity: 0.5;
+    }
+  }
+}
+
+// ---- stepper: [−][ 0 ][+]
+.ak-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  height: var(--ak-control-height);
+
+  > input {
+    @include control-frame;
+    width: 72px;
+    height: 100%;
+    margin: 0 -1px;
+    padding: 0 var(--ak-space-2);
+    border-radius: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    -moz-appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      margin: 0;
+      -webkit-appearance: none;
+    }
+    &:focus {
+      position: relative;
+      z-index: 1;
+    }
+  }
+  > .ak-btn {
+    width: var(--ak-control-height);
+    height: 100%;
+    padding: 0;
+
+    &:first-child {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    &:last-child {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  }
+}

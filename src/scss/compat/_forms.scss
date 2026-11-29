@@ -174,8 +174,7 @@ select[multiple].form-control {
     font-weight: var(--ak-font-weight-regular);
   }
 }
-input[type='checkbox'],
-input[type='radio'] {
+:where(input[type='checkbox'], input[type='radio']) {
   width: 16px;
   height: 16px;
   margin: 0;

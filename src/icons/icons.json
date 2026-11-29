@@ -1,58 +1,311 @@
 {
   "$comment": "Icons bundled into the sprite. Key = Lucide name = symbol id (`#name`). `fa` lists the Font Awesome 3/4 classes it replaces (used by the inventory and the compat migration). Regenerate with `npm run icons`.",
   "icons": {
-    "chevron-down": { "fa": ["fa-angle-down", "fa-caret-down", "icon-angle-down"] },
-    "chevron-up": { "fa": ["fa-angle-up", "fa-caret-up", "icon-angle-up"] },
-    "chevrons-left": { "fa": ["fa-double-angle-left", "fa-angle-double-left", "icon-double-angle-left"] },
-    "chevrons-right": { "fa": ["fa-double-angle-right", "fa-angle-double-right", "icon-double-angle-right"] },
-    "square-pen": { "fa": ["fa-edit", "fa-pencil-square-o"] },
-    "pencil": { "fa": ["fa-pencil"] },
-    "table": { "fa": ["fa-table"] },
-    "save": { "fa": ["fa-save", "fa-floppy-o"] },
-    "calendar": { "fa": ["fa-calendar"] },
-    "calendar-x": { "fa": ["fa-calendar-times-o"] },
-    "lock": { "fa": ["fa-lock"] },
-    "key": { "fa": ["fa-key"] },
-    "plus": { "fa": ["fa-plus"] },
-    "minus": { "fa": ["fa-minus"] },
-    "copy": { "fa": ["fa-copy", "fa-files-o"] },
-    "file": { "fa": ["fa-file", "fa-file-o"] },
-    "file-text": { "fa": ["fa-file-pdf-o", "fa-file-text-o"] },
-    "file-spreadsheet": { "fa": ["fa-file-excel-o"] },
-    "file-image": { "fa": ["fa-file-image-o"] },
-    "image": { "fa": ["fa-picture-o", "fa-image"] },
-    "upload": { "fa": ["fa-upload"] },
-    "download": { "fa": ["fa-download"] },
-    "x": { "fa": ["fa-remove", "fa-times", "fa-close"] },
-    "circle-x": { "fa": ["fa-times-circle", "fa-times-circle-o"] },
-    "circle-check": { "fa": ["fa-check-circle", "fa-check-circle-o"] },
-    "check": { "fa": ["fa-check"] },
-    "trash-2": { "fa": ["fa-trash", "fa-trash-o"] },
-    "eraser": { "fa": ["fa-eraser"] },
-    "refresh-cw": { "fa": ["fa-repeat", "fa-refresh"] },
-    "russian-ruble": { "fa": ["fa-rub", "fa-ruble"] },
-    "user": { "fa": ["fa-user", "icon-user"] },
-    "users": { "fa": ["fa-group", "fa-users"] },
-    "building": { "fa": ["fa-building", "fa-building-o"] },
-    "settings": { "fa": ["fa-cogs", "fa-cog", "fa-gear"] },
-    "layout-dashboard": { "fa": ["fa-dashboard", "fa-tachometer"] },
-    "house": { "fa": ["fa-home"] },
-    "list": { "fa": ["fa-list"] },
-    "clipboard-list": { "fa": ["fa-list-alt"] },
-    "map-pin": { "fa": ["fa-map-marker"] },
-    "send": { "fa": ["fa-paper-plane", "fa-paper-plane-o"] },
-    "phone": { "fa": ["fa-phone"] },
-    "log-out": { "fa": ["fa-sign-out"] },
-    "menu": { "fa": ["fa-bars"] },
-    "search": { "fa": ["fa-search"] },
-    "filter": { "fa": ["fa-filter"] },
-    "eye": { "fa": ["fa-eye"] },
-    "eye-off": { "fa": ["fa-eye-slash"] },
-    "external-link": { "fa": ["fa-external-link"] },
-    "info": { "fa": ["fa-info-circle", "fa-info"] },
-    "circle-alert": { "fa": ["fa-exclamation-circle"] },
-    "triangle-alert": { "fa": ["fa-exclamation-triangle", "fa-warning"] },
-    "arrow-up-down": { "fa": ["fa-sort"] },
-    "grip-vertical": { "fa": ["fa-arrows-v", "fa-bars"] }
+    "chevron-down": {
+      "fa": [
+        "fa-angle-down",
+        "fa-caret-down",
+        "icon-angle-down"
+      ]
+    },
+    "chevron-up": {
+      "fa": [
+        "fa-angle-up",
+        "fa-caret-up",
+        "icon-angle-up"
+      ]
+    },
+    "chevrons-left": {
+      "fa": [
+        "fa-double-angle-left",
+        "fa-angle-double-left",
+        "icon-double-angle-left"
+      ]
+    },
+    "chevrons-right": {
+      "fa": [
+        "fa-double-angle-right",
+        "fa-angle-double-right",
+        "icon-double-angle-right"
+      ]
+    },
+    "square-pen": {
+      "fa": [
+        "fa-edit",
+        "fa-pencil-square-o"
+      ]
+    },
+    "pencil": {
+      "fa": [
+        "fa-pencil"
+      ]
+    },
+    "table": {
+      "fa": [
+        "fa-table"
+      ]
+    },
+    "save": {
+      "fa": [
+        "fa-save",
+        "fa-floppy-o"
+      ]
+    },
+    "calendar": {
+      "fa": [
+        "fa-calendar"
+      ]
+    },
+    "calendar-x": {
+      "fa": [
+        "fa-calendar-times-o"
+      ]
+    },
+    "lock": {
+      "fa": [
+        "fa-lock"
+      ]
+    },
+    "key": {
+      "fa": [
+        "fa-key"
+      ]
+    },
+    "plus": {
+      "fa": [
+        "fa-plus"
+      ]
+    },
+    "minus": {
+      "fa": [
+        "fa-minus"
+      ]
+    },
+    "copy": {
+      "fa": [
+        "fa-copy",
+        "fa-files-o"
+      ]
+    },
+    "file": {
+      "fa": [
+        "fa-file",
+        "fa-file-o"
+      ]
+    },
+    "file-text": {
+      "fa": [
+        "fa-file-pdf-o",
+        "fa-file-text-o"
+      ]
+    },
+    "file-spreadsheet": {
+      "fa": [
+        "fa-file-excel-o"
+      ]
+    },
+    "file-image": {
+      "fa": [
+        "fa-file-image-o"
+      ]
+    },
+    "image": {
+      "fa": [
+        "fa-picture-o",
+        "fa-image"
+      ]
+    },
+    "upload": {
+      "fa": [
+        "fa-upload"
+      ]
+    },
+    "download": {
+      "fa": [
+        "fa-download"
+      ]
+    },
+    "x": {
+      "fa": [
+        "fa-remove",
+        "fa-times",
+        "fa-close"
+      ]
+    },
+    "circle-x": {
+      "fa": [
+        "fa-times-circle",
+        "fa-times-circle-o"
+      ]
+    },
+    "circle-check": {
+      "fa": [
+        "fa-check-circle",
+        "fa-check-circle-o"
+      ]
+    },
+    "check": {
+      "fa": [
+        "fa-check"
+      ]
+    },
+    "trash-2": {
+      "fa": [
+        "fa-trash",
+        "fa-trash-o"
+      ]
+    },
+    "eraser": {
+      "fa": [
+        "fa-eraser"
+      ]
+    },
+    "refresh-cw": {
+      "fa": [
+        "fa-repeat",
+        "fa-refresh"
+      ]
+    },
+    "russian-ruble": {
+      "fa": [
+        "fa-rub",
+        "fa-ruble"
+      ]
+    },
+    "user": {
+      "fa": [
+        "fa-user",
+        "icon-user"
+      ]
+    },
+    "users": {
+      "fa": [
+        "fa-group",
+        "fa-users"
+      ]
+    },
+    "building": {
+      "fa": [
+        "fa-building",
+        "fa-building-o"
+      ]
+    },
+    "settings": {
+      "fa": [
+        "fa-cogs",
+        "fa-cog",
+        "fa-gear"
+      ]
+    },
+    "layout-dashboard": {
+      "fa": [
+        "fa-dashboard",
+        "fa-tachometer"
+      ]
+    },
+    "house": {
+      "fa": [
+        "fa-home"
+      ]
+    },
+    "list": {
+      "fa": [
+        "fa-list"
+      ]
+    },
+    "clipboard-list": {
+      "fa": [
+        "fa-list-alt"
+      ]
+    },
+    "map-pin": {
+      "fa": [
+        "fa-map-marker"
+      ]
+    },
+    "send": {
+      "fa": [
+        "fa-paper-plane",
+        "fa-paper-plane-o"
+      ]
+    },
+    "phone": {
+      "fa": [
+        "fa-phone"
+      ]
+    },
+    "log-out": {
+      "fa": [
+        "fa-sign-out"
+      ]
+    },
+    "menu": {
+      "fa": [
+        "fa-bars"
+      ]
+    },
+    "search": {
+      "fa": [
+        "fa-search"
+      ]
+    },
+    "filter": {
+      "fa": [
+        "fa-filter"
+      ]
+    },
+    "eye": {
+      "fa": [
+        "fa-eye"
+      ]
+    },
+    "eye-off": {
+      "fa": [
+        "fa-eye-slash"
+      ]
+    },
+    "external-link": {
+      "fa": [
+        "fa-external-link"
+      ]
+    },
+    "info": {
+      "fa": [
+        "fa-info-circle",
+        "fa-info"
+      ]
+    },
+    "circle-alert": {
+      "fa": [
+        "fa-exclamation-circle"
+      ]
+    },
+    "triangle-alert": {
+      "fa": [
+        "fa-exclamation-triangle",
+        "fa-warning"
+      ]
+    },
+    "arrow-up-down": {
+      "fa": [
+        "fa-sort"
+      ]
+    },
+    "grip-vertical": {
+      "fa": [
+        "fa-arrows-v",
+        "fa-bars"
+      ]
+    },
+    "ellipsis": {
+      "fa": [
+        "fa-ellipsis-h"
+      ]
+    },
+    "ellipsis-vertical": {
+      "fa": [
+        "fa-ellipsis-v"
+      ]
+    }
   }
 }

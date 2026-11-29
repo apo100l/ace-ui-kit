@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Components: `ak-card`, `ak-badge`, form controls (`ak-field`, `ak-input`, `ak-textarea`, `ak-select`,
+  `ak-input-group`, `ak-check`, `ak-switch`, `ak-stepper`, `ak-form`), `ak-table` with toolbar, footer,
+  pagination, empty and loading states, `ak-dialog` (native `<dialog>`), `ak-menu` (Popover API), `ak-tabs`
+  (WAI-ARIA), app shell (`ak-app`, `ak-topbar`, `ak-sidebar`/`ak-nav`, `ak-breadcrumbs`, `ak-page-header`),
+  layouts `ak-stack` and `ak-split`.
+- `init()` now wires dialogs, menus, tabs, steppers and the sidebar drawer; exports `openDialog`,
+  `closeDialog`, `selectTab`, `stepBy`.
+- Icons: `ellipsis`, `ellipsis-vertical`.
+- Compat: bare-element base rules use `:where()` so kit components always win when both are loaded.
+- `.ak-card + .ak-card` margin removed — spacing comes from layouts (`ak-stack`, `ak-split`).
+- Storybook: stories for every component and state; example screens (list, edit).
+
 ## 0.1.0 — 2026-11-30
 
 - **Compat layer** for legacy Ace 1.x / Bootstrap 3 markup, on kit tokens and without Tailwind:

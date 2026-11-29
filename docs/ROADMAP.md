@@ -7,9 +7,10 @@
 
 _Обновлено 2026-11-30, выпущена **0.1.0**._
 
-Готово: этапы 0, 1 и 3 (в kit). Kit: токены и темы (`dark`, `ace`), `ak-btn`, `ak-alert`, `ak-icon` +
-спрайт Lucide, compat-слой CSS + JS вместо Ace/Bootstrap 3, Storybook на GitHub Pages, публикация в npm
-через trusted publishing.
+Готово: этапы 0, 1, 3 (в kit) и основная часть этапа 2 (компоненты `ak-*`, примеры экранов — после
+0.1.0, в `main`). Kit: токены и темы (`dark`, `ace`), компоненты (кнопки, бейджи, alert, карточка, формы,
+таблица, модалка, меню, вкладки, каркас), иконки Lucide, compat-слой CSS + JS вместо Ace/Bootstrap 3,
+Storybook на GitHub Pages, публикация в npm через trusted publishing.
 
 С чего продолжать — выбрать одно:
 
@@ -19,12 +20,12 @@ _Обновлено 2026-11-30, выпущена **0.1.0**._
    `app/@modules/assets/hooks.php` `ace*.css`, `bootstrap.min.css/js`, `typeahead-bs2`, `custom.css`
    (перенести нужное из него) → смоук всех экранов из `docs/admin-ui-inventory/baseline/` → деплой
    `scripts/deploy.sh --frontend-admin`.
-2. **Этап 2 — компоненты `ak-*`** (таблица, поле формы, карточка, модалка на `<dialog>`, dropdown,
-   tabs, badge), с историями на каждое состояние; compat затем переводится на их миксины.
+2. **Доделать этап 2:** toast / tooltip / загрузка файла, перевод compat на миксины компонентов,
+   выпуск 0.2.0.
 
 Открытые вопросы к владельцу:
-- Папка `docs/admin-ui-inventory/` в smart-ek (отчёт, эталонные и compat-снимки, ~10 МБ) не
-  закоммичена: коммитить в ветку с PR, сжать снимки или держать локально.
+- Папка `docs/admin-ui-inventory/` в smart-ek остаётся локальной (решение владельца), исключена через
+  `.git/info/exclude`.
 - Тема для smart-ek на время миграции: нейтральная по умолчанию или `ace`.
 
 Как проверять compat на живой админке без правки Blade: локальный Docker (`docker compose up -d`,
@@ -111,16 +112,28 @@ _Обновлено 2026-11-30, выпущена **0.1.0**._
       smart-ek покрыты.
 
 ### 2. Базовые компоненты `ak-*`
-- [ ] Каркас: navbar, sidebar (со сворачиванием и мобильным режимом), breadcrumbs, page header,
-      content.
-- [ ] Минимальная сетка/утилиты (flex/grid, отступы) — только то, что реально нужно.
-- [ ] Кнопки и группы (заложены), dropdown, badge/label, alert (заложен), toast.
-- [ ] Формы: input, textarea, select, checkbox/radio, switch, input-group, field (label + error +
-      hint), number stepper.
-- [ ] Таблица: заголовок, пустое состояние, пагинация, per-page, действия в строке.
-- [ ] Widget/card: header, toolbar, body (замена `widget-box`).
-- [ ] Tabs, modal на `<dialog>` (замена `confirmDelete`), tooltip.
-- [ ] История Storybook на каждый компонент и каждое состояние.
+- [x] Каркас: `ak-app`, `ak-topbar`, `ak-sidebar` + `ak-nav` (группы на `<details>`, `aria-current`),
+      `ak-breadcrumbs`, `ak-page-header`, `ak-main`; на узких экранах сайдбар — выезжающая панель
+      (`data-ak-sidebar-toggle`, Escape, клик снаружи).
+- [x] Раскладка: `ak-stack`, `ak-split` (основная колонка + 320px, складывается < 992px).
+- [x] Кнопки (0.1.0), `ak-badge` (тона, dot, code, count), alert (0.1.0).
+- [x] Формы: `ak-field`/`ak-label`/`ak-hint`/`ak-error` (`aria-invalid`, `aria-describedby`), `ak-input`,
+      `ak-textarea`, `ak-select` (стрелка без data:-URI — CSP), `ak-input-group`, `ak-check`, `ak-switch`,
+      `ak-stepper`, `ak-form`.
+- [x] Таблица: `ak-table` (+ `--compact`, сортировка `aria-sort`, выбор строки, `ak-num`, primary,
+      check, actions), `ak-table-wrap--sticky`, `ak-table-toolbar`, `ak-table-footer`, `ak-pagination`,
+      `ak-empty`, загрузка `ak-skeleton`.
+- [x] `ak-card` (header / title / meta / actions / body `--flush` / footer `--end`, `--muted`).
+- [x] `ak-dialog` на `<dialog>` (`data-ak-dialog-open`, закрытие по подложке, блокировка прокрутки),
+      `ak-menu` на Popover API (якорное позиционирование + JS-фолбэк, стрелки/Home/End),
+      `ak-tabs` (WAI-ARIA, стрелки, roving tabindex).
+- [x] Истории на каждый компонент и состояния + примеры экранов «Список» и «Редактирование» в каркасе
+      (целевой вид партиалов smart-ek). Проверено в браузере: поведение меню/модалки/вкладок/степпера,
+      мобильная ширина 390px без горизонтальной прокрутки.
+- [ ] Toast, tooltip, загрузка файла / выбор из файлового менеджера, date-picker (если нативного мало).
+- [ ] Перевести compat (`.btn`, `.form-control`, `.table`, `.widget-*`) на миксины компонентов, чтобы
+      старая и новая разметка выглядели одинаково и не расходились.
+- [ ] JS-фолбэк позиционирования меню не проверен в браузере без CSS anchor positioning.
 
 ### 3. Compat-слой и отказ от Ace CSS
 - [x] `compat.css` на токенах kit без Tailwind (перенос `admin-components.scss` / `admin-layout.scss` из

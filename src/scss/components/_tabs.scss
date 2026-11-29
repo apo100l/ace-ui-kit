@@ -1,0 +1,56 @@
+// Tabs (WAI-ARIA tabs pattern, wired by init()):
+// <div class="ak-tabs">
+//   <div class="ak-tabs__list" role="tablist" aria-label="Страница">
+//     <button class="ak-tabs__tab" role="tab" id="tab-main" aria-controls="panel-main" aria-selected="true">Основное</button>
+//     <button class="ak-tabs__tab" role="tab" id="tab-seo" aria-controls="panel-seo" aria-selected="false">SEO <span class="ak-badge ak-badge--count">2</span></button>
+//   </div>
+//   <div class="ak-tabs__panel" role="tabpanel" id="panel-main" aria-labelledby="tab-main">…</div>
+//   <div class="ak-tabs__panel" role="tabpanel" id="panel-seo" aria-labelledby="tab-seo" hidden>…</div>
+// </div>
+// The selected tab is marked by an ink underline, not a coloured pill (colour stays on data).
+
+.ak-tabs__list {
+  display: flex;
+  gap: var(--ak-space-1);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--ak-color-border);
+  scrollbar-width: none;
+}
+.ak-tabs__tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ak-space-2);
+  height: 40px;
+  margin: 0 0 -1px;
+  padding: 0 var(--ak-space-3);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ak-color-muted);
+  font: inherit;
+  font-size: var(--ak-font-size-md);
+  font-weight: var(--ak-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ak-color-text);
+  }
+  &[aria-selected='true'] {
+    border-bottom-color: var(--ak-color-text);
+    color: var(--ak-color-text);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--ak-color-accent);
+    outline-offset: -2px;
+    border-radius: var(--ak-radius-control) var(--ak-radius-control) 0 0;
+  }
+}
+.ak-tabs__panel {
+  padding-top: var(--ak-space-5);
+
+  &:focus-visible {
+    outline: none;
+  }
+}

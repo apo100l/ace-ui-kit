@@ -4,6 +4,7 @@ import '../src/scss/index.scss';
 import '../src/scss/compat/index.scss';
 import spriteUrl from '../src/icons/sprite.svg?url';
 import { setIconSprite } from '../src/js/icon';
+import { init } from '../src/js/init';
 
 setIconSprite(spriteUrl);
 
@@ -31,7 +32,9 @@ const preview: Preview = {
       if (theme === 'light') delete document.documentElement.dataset.akTheme;
       else document.documentElement.dataset.akTheme = theme;
       document.body.style.background = 'var(--ak-color-ground)';
-      return story();
+      const el = story();
+      if (el instanceof HTMLElement) init({ root: el });
+      return el;
     }
   ],
   parameters: {

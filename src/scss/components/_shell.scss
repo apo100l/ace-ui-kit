@@ -1,0 +1,326 @@
+@use '../breakpoints' as bp;
+
+// App shell (docs/PRINCIPLES.md §1–2): a neutral top bar, a sidebar in the page's own tone, the active
+// item as a grey pill, the page title at 24px with its actions on the same row.
+//
+// <div class="ak-app">
+//   <header class="ak-topbar">
+//     <button class="ak-btn ak-btn--ghost ak-btn--icon ak-topbar__menu" data-ak-sidebar-toggle aria-label="Меню">…</button>
+//     <a class="ak-topbar__brand" href="/admin/"><span class="ak-topbar__mark">S</span> Smart-EK</a>
+//     <div class="ak-topbar__end">…</div>
+//   </header>
+//   <nav class="ak-sidebar" aria-label="Разделы">
+//     <ul class="ak-nav">
+//       <li><a class="ak-nav__item" href="…" aria-current="page"><svg class="ak-icon">…</svg> Главная</a></li>
+//       <li><details class="ak-nav__group" open><summary class="ak-nav__item">…Страницы</summary>
+//         <ul class="ak-nav"><li><a class="ak-nav__item" href="…">Новости</a></li></ul></details></li>
+//     </ul>
+//     <p class="ak-nav__label">Система</p> …
+//   </nav>
+//   <main class="ak-main">
+//     <nav class="ak-breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="…">Панель</a></li><li aria-current="page">Пользователи</li></ol></nav>
+//     <div class="ak-page-header"><h1 class="ak-page-header__title">Пользователи</h1><div class="ak-page-header__actions">…</div></div>
+//     …
+//   </main>
+// </div>
+
+.ak-app {
+  display: grid;
+  grid-template-areas:
+    'topbar topbar'
+    'sidebar main';
+  grid-template-rows: var(--ak-topbar-height) 1fr;
+  grid-template-columns: var(--ak-sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--ak-color-ground);
+  color: var(--ak-color-text);
+  font-family: var(--ak-font-family);
+  font-size: var(--ak-font-size-md);
+  line-height: var(--ak-line-height);
+}
+
+// ---- top bar
+.ak-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--ak-z-fixed);
+  display: flex;
+  grid-area: topbar;
+  align-items: center;
+  gap: var(--ak-space-3);
+  height: var(--ak-topbar-height);
+  padding: 0 var(--ak-space-4);
+  border-bottom: 1px solid var(--ak-color-border);
+  background: var(--ak-color-surface);
+}
+.ak-topbar__menu {
+  display: none;
+}
+.ak-topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--ak-space-2);
+  color: var(--ak-color-text);
+  font-weight: var(--ak-font-weight-semibold);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+.ak-topbar__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ak-radius-control);
+  background: var(--ak-color-primary);
+  color: var(--ak-color-on-primary);
+  font-size: var(--ak-font-size-sm);
+  font-weight: var(--ak-font-weight-bold);
+}
+.ak-topbar__scope {
+  color: var(--ak-color-muted);
+  font-size: var(--ak-font-size-md);
+
+  &::before {
+    margin-right: var(--ak-space-3);
+    color: var(--ak-color-control);
+    content: '/';
+  }
+}
+.ak-topbar__end {
+  display: flex;
+  align-items: center;
+  gap: var(--ak-space-2);
+  margin-left: auto;
+}
+
+// ---- sidebar
+.ak-sidebar {
+  position: sticky;
+  top: var(--ak-topbar-height);
+  grid-area: sidebar;
+  height: calc(100vh - var(--ak-topbar-height));
+  padding: var(--ak-space-3) var(--ak-space-2) var(--ak-space-6);
+  overflow-y: auto;
+  border-right: 1px solid var(--ak-color-border);
+  background: var(--ak-color-ground);
+  scrollbar-color: var(--ak-color-control) transparent;
+  scrollbar-width: thin;
+}
+
+.ak-nav {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .ak-nav {
+    margin: 1px 0 var(--ak-space-1);
+    padding-left: var(--ak-space-6);
+  }
+}
+.ak-nav__item {
+  display: flex;
+  align-items: center;
+  gap: var(--ak-space-2);
+  min-height: var(--ak-nav-row);
+  padding: var(--ak-space-1) var(--ak-space-3);
+  border-radius: var(--ak-radius-control);
+  color: var(--ak-color-text);
+  font-size: var(--ak-font-size-md);
+  line-height: var(--ak-line-height-tight);
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+  > .ak-icon {
+    color: var(--ak-color-muted);
+  }
+  > .ak-badge {
+    margin-left: auto;
+  }
+  &:hover {
+    background: var(--ak-color-raised);
+    text-decoration: none;
+  }
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ak-focus-ring);
+  }
+  &[aria-current='page'] {
+    background: var(--ak-color-active);
+    font-weight: var(--ak-font-weight-medium);
+  }
+  .ak-nav .ak-nav & {
+    color: var(--ak-color-muted);
+
+    &[aria-current='page'] {
+      color: var(--ak-color-text);
+    }
+  }
+}
+// a group is a <details>: native open/close, keyboard and state for free
+.ak-nav__group {
+  > summary::after {
+    width: 6px;
+    height: 6px;
+    margin-left: auto;
+    border-right: 1.5px solid var(--ak-color-faint);
+    border-bottom: 1.5px solid var(--ak-color-faint);
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform var(--ak-duration-fast) var(--ak-ease-out);
+    content: '';
+  }
+  &[open] > summary::after {
+    transform: translateY(1px) rotate(225deg);
+  }
+}
+.ak-nav__label {
+  margin: var(--ak-space-5) 0 var(--ak-space-1);
+  padding: 0 var(--ak-space-3);
+  color: var(--ak-color-muted);
+  font-size: var(--ak-font-size-sm);
+}
+
+// ---- main
+.ak-main {
+  grid-area: main;
+  min-width: 0;
+  padding: var(--ak-space-4) var(--ak-space-6) var(--ak-space-10);
+}
+
+.ak-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 0 var(--ak-space-2);
+  padding: 0;
+  list-style: none;
+  color: var(--ak-color-muted);
+  font-size: var(--ak-font-size-sm);
+
+  li + li::before {
+    padding: 0 var(--ak-space-2);
+    color: var(--ak-color-faint);
+    content: '/';
+  }
+  a {
+    color: var(--ak-color-muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--ak-color-text);
+      text-decoration: underline;
+    }
+  }
+  [aria-current='page'] {
+    color: var(--ak-color-text);
+  }
+}
+
+.ak-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ak-space-3);
+  margin: 0 0 var(--ak-space-5);
+}
+.ak-page-header__title {
+  margin: 0;
+  color: var(--ak-color-text);
+  font-size: var(--ak-font-size-2xl);
+  font-weight: var(--ak-font-weight-semibold);
+  line-height: var(--ak-line-height-tight);
+}
+.ak-page-header__lead {
+  flex-basis: 100%;
+  margin: calc(-1 * var(--ak-space-2)) 0 0;
+  color: var(--ak-color-muted);
+}
+.ak-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ak-space-2);
+  margin-left: auto;
+}
+
+// a stack of blocks with one gap
+.ak-stack {
+  display: grid;
+  gap: var(--ak-space-4);
+  align-content: start;
+}
+
+// ---- narrow screens: the sidebar becomes a drawer opened by [data-ak-sidebar-toggle]
+@include bp.down(md) {
+  .ak-app {
+    grid-template-areas:
+      'topbar'
+      'main';
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ak-topbar__menu {
+    display: inline-flex;
+  }
+  .ak-sidebar {
+    position: fixed;
+    top: var(--ak-topbar-height);
+    bottom: 0;
+    left: 0;
+    z-index: var(--ak-z-fixed);
+    width: min(var(--ak-sidebar-width), 85vw);
+    height: auto;
+    background: var(--ak-color-surface);
+    box-shadow: var(--ak-shadow-dialog);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform var(--ak-duration-slow) var(--ak-ease-out),
+      visibility var(--ak-duration-slow);
+  }
+  .ak-app[data-sidebar-open] .ak-sidebar {
+    transform: none;
+    visibility: visible;
+  }
+  .ak-main {
+    padding: var(--ak-space-3) var(--ak-space-4) var(--ak-space-8);
+  }
+  .ak-page-header__actions {
+    margin-left: 0;
+  }
+}
+
+// main column + 320px side column (edit screens); under 992px it stacks, main content first
+.ak-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--ak-split-aside, 320px);
+  gap: var(--ak-space-4);
+  align-items: start;
+
+  @include bp.down(md) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// a button label that gives way to the icon on narrow screens (top bar, toolbars)
+@include bp.down(sm) {
+  .ak-topbar .ak-btn__label,
+  .ak-btn__label--collapse {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .ak-topbar__scope {
+    display: none;
+  }
+}

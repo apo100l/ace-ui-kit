@@ -1,4 +1,9 @@
+import { dialogs } from './dialog';
 import { dismissible } from './dismissible';
+import { menus } from './menu';
+import { sidebar } from './sidebar';
+import { steppers } from './stepper';
+import { tabs } from './tabs';
 
 export interface InitOptions {
   /** Root to scan for `data-ak-*` behaviours. Defaults to `document`. */
@@ -6,9 +11,15 @@ export interface InitOptions {
 }
 
 /**
- * Wires every declarative `data-ak-*` behaviour inside `root`.
- * Safe to call repeatedly (e.g. after injecting HTML): each behaviour marks nodes it has bound.
+ * Wires every kit behaviour: dialogs, menus, tabs, steppers, the sidebar drawer, dismissible alerts.
+ * Handlers are delegated and bound once; calling again (e.g. after injecting HTML) only prepares the
+ * new markup inside `root` (roving tabindex, stepper bounds, close buttons).
  */
 export function init({ root = document }: InitOptions = {}): void {
+  dialogs();
+  menus();
+  sidebar();
+  tabs(root);
+  steppers(root);
   dismissible(root);
 }
