@@ -1,0 +1,210 @@
+// Alerts, labels/badges, close buttons and modals.
+@use '../mixins/alert' as alert;
+
+// ---- alerts → kit alert tones
+.alert {
+  @include alert.base;
+
+  &.alert-success {
+    @include alert.tone(positive);
+  }
+  &.alert-warning {
+    @include alert.tone(warning);
+  }
+  &.alert-danger,
+  &.alert-error {
+    @include alert.tone(negative);
+  }
+  &:has(> .close) {
+    padding-right: var(--ak-space-10);
+  }
+  > .close {
+    @include alert.close-button;
+  }
+  .alert-link {
+    color: inherit;
+    font-weight: var(--ak-font-weight-semibold);
+    text-decoration: underline;
+  }
+}
+
+// ---- labels and badges → status pills (pale tint + dark ink), never squeezed
+.label,
+.badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 20px;
+  padding: 0 var(--ak-space-2);
+  border-radius: var(--ak-radius-chip);
+  background: var(--ak-color-raised);
+  color: var(--ak-color-text);
+  font-size: var(--ak-font-size-sm);
+  font-weight: var(--ak-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.badge {
+  min-width: 20px;
+  justify-content: center;
+  border-radius: var(--ak-radius-full);
+  font-variant-numeric: tabular-nums;
+}
+.label-success,
+.badge-success {
+  background: var(--ak-color-positive-bg);
+  color: var(--ak-color-positive-ink);
+}
+.label-danger,
+.label-important,
+.badge-danger,
+.badge-important {
+  background: var(--ak-color-negative-bg);
+  color: var(--ak-color-negative-ink);
+}
+.label-warning,
+.badge-warning {
+  background: var(--ak-color-warning-bg);
+  color: var(--ak-color-warning-ink);
+}
+.label-info,
+.label-primary,
+.badge-info,
+.badge-primary {
+  background: var(--ak-color-info-bg);
+  color: var(--ak-color-info-ink);
+}
+// Ace inverse labels hold codes and tags (`@block[…]`) — a neutral chip in the mono face
+.label-inverse,
+.badge-inverse {
+  border: 1px solid var(--ak-color-border);
+  background: var(--ak-color-raised);
+  color: var(--ak-color-text);
+  font-family: var(--ak-font-mono);
+  font-weight: var(--ak-font-weight-regular);
+}
+.label-grey,
+.label-default,
+.label-light {
+  background: var(--ak-color-raised);
+  color: var(--ak-color-muted);
+}
+
+// ---- close (×)
+.close {
+  display: inline-grid;
+  place-items: center;
+  width: var(--ak-control-height-sm);
+  height: var(--ak-control-height-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ak-radius-control);
+  background: none;
+  color: var(--ak-color-muted);
+  font-size: var(--ak-font-size-xl);
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ak-color-raised);
+    color: var(--ak-color-text);
+  }
+}
+
+// ---- modals (Bootstrap 3 contract: .modal.in + .modal-backdrop, toggled by the compat JS)
+.modal-open {
+  overflow: hidden;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ak-z-dialog);
+  display: none;
+  overflow-y: auto;
+  padding: var(--ak-space-4);
+
+  &.in {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+}
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ak-z-backdrop);
+  background: var(--ak-color-overlay);
+
+  &.fade:not(.in) {
+    opacity: 0;
+  }
+}
+.modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 10vh auto var(--ak-space-8);
+
+  .modal.in & {
+    animation: ak-dialog-in var(--ak-duration-slow) var(--ak-ease-out);
+  }
+}
+.modal-lg {
+  max-width: 900px;
+}
+.modal-sm {
+  max-width: 360px;
+}
+.modal-content {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ak-color-border);
+  border-radius: var(--ak-radius-card);
+  background: var(--ak-color-surface);
+  box-shadow: var(--ak-shadow-dialog);
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ak-space-3);
+  padding: var(--ak-space-4) var(--ak-space-5);
+  border-bottom: 1px solid var(--ak-color-border);
+
+  .modal-title {
+    margin: 0;
+    font-size: var(--ak-font-size-lg);
+  }
+}
+.modal-body {
+  padding: var(--ak-space-5);
+}
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ak-space-2);
+  padding: var(--ak-space-3) var(--ak-space-5);
+  border-top: 1px solid var(--ak-color-border);
+}
+// Ace wraps dialog content in a widget-box inside .modal-body — drop the double frame
+.modal-body > .row > [class*='col-'] > .widget-box:only-child,
+.modal-body > .widget-box:only-child {
+  margin: 0;
+  border: 0;
+}
+.modal-body:has(> .row > [class*='col-'] > .widget-box:only-child) {
+  padding: 0;
+}
+
+@keyframes ak-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal.in .modal-dialog {
+    animation: none;
+  }
+}

@@ -93,13 +93,23 @@
 - [ ] История Storybook на каждый компонент и каждое состояние.
 
 ### 3. Compat-слой и отказ от Ace CSS
-- [ ] Перенести `admin-components.scss` / `admin-layout.scss` из apo100l.cms на токены kit (без
-      Tailwind) и дополнить классами из инвентаризации smart-ek (`widget-*`, `ace-spinner`, `label-*`…).
-- [ ] Перенести `ui-controls.ts` (data-toggle dropdown/modal/tab) в отдельный entry
-      `@apo100l/ace-ui-kit/compat` (JS).
-- [ ] Убрать `ace.min.css`, `ace-skins.min.css`, `ace-ie.min.css` → сверка со скриншотами.
-- [ ] Заменить JS Bootstrap 3 (modal/dropdown/tab через `data-toggle`) на поведения kit.
-- [ ] Убрать `bootstrap.min.css/js` и `typeahead-bs2`.
+- [x] `compat.css` на токенах kit без Tailwind (перенос `admin-components.scss` / `admin-layout.scss` из
+      apo100l.cms + классы из инвентаризации smart-ek): base (вместо normalize/типографики Bootstrap),
+      сетка, кнопки, формы (включая `input-icon`, `ace-spinner`, чекбоксы Ace), таблицы, пагинация,
+      dropdown, вкладки, хлебные крошки, alert, label/badge, модалки, `widget-*`, каркас (navbar, sidebar с
+      подменю и сворачиванием, page-header, login), утилиты Ace, скины Select2 / datepicker / CodeMirror.
+- [x] `@apo100l/ace-ui-kit/compat` (JS) вместо `bootstrap.js`: `data-toggle` dropdown / modal / tab / pill,
+      `data-dismiss` modal / alert, Escape, клик по подложке, фокус в модалку и обратно, стрелки в меню,
+      клавиатурный доступ к `<a data-toggle>` без `href`, события `*.bs.*` через jQuery и `$.fn.modal`
+      / `dropdown` / `tab`. Опция `ace: true` — сворачивание сайдбара, подменю, спиннер.
+- [x] Проверено на локальной smart-ek без `ace*.css`, `bootstrap.min.css` и `custom.css` (kit подключён
+      через constructable stylesheet, Blade не менялся): главная, список пользователей, меню с модалкой
+      удаления, редактирование страницы. Снимки — smart-ek `docs/admin-ui-inventory/compat/`.
+- [ ] Убрать из smart-ek `ace.min.css`, `ace-skins.min.css`, `ace-ie.min.css`, `bootstrap.min.css/js`,
+      `typeahead-bs2` — делается при подключении kit (этап 5), вместе с `--ak-sidebar-width: 300px`.
+- Известно и отложено до этапа 5 (правка партиалов, а не CSS): заголовки таблиц с `td.center` над
+      данными слева; номер строки как `<i class="text-info">`; инлайновые `style` в `actions.blade.php` и
+      `choose_language.blade.php`; `onclick` в `menu.blade.php` (CSP).
 
 ### 4. Замена jQuery-плагинов
 | Сейчас | Замена |

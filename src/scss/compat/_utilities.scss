@@ -1,0 +1,160 @@
+// Ace / Bootstrap 3 helper classes. Ace's colour words map onto status/text tokens; size words onto
+// the type scale. These exist only so legacy markup keeps working — new markup uses kit components.
+
+// text alignment
+.center,
+.text-center {
+  text-align: center !important;
+}
+.text-left,
+.left {
+  text-align: left !important;
+}
+.text-right,
+.right {
+  text-align: right !important;
+}
+.text-nowrap {
+  white-space: nowrap;
+}
+.align-middle,
+.middle {
+  vertical-align: middle !important;
+}
+.align-top {
+  vertical-align: top !important;
+}
+
+// text colours (Bootstrap)
+.text-muted {
+  color: var(--ak-color-muted) !important;
+}
+.text-primary,
+.text-info {
+  color: var(--ak-color-link) !important;
+}
+.text-success {
+  color: var(--ak-color-positive) !important;
+}
+.text-warning {
+  color: var(--ak-color-warning) !important;
+}
+.text-danger {
+  color: var(--ak-color-negative) !important;
+}
+
+// Ace colour words
+.green {
+  color: var(--ak-color-positive) !important;
+}
+.red {
+  color: var(--ak-color-negative) !important;
+}
+.orange {
+  color: var(--ak-color-warning) !important;
+}
+.blue,
+.light-blue {
+  color: var(--ak-color-link) !important;
+}
+.grey,
+.light-grey,
+.color-gray {
+  color: var(--ak-color-muted) !important;
+}
+.dark {
+  color: var(--ak-color-text) !important;
+}
+.white {
+  color: var(--ak-color-surface) !important;
+}
+
+// Ace size words
+.bigger {
+  font-size: var(--ak-font-size-lg) !important;
+}
+.smaller {
+  font-size: var(--ak-font-size-sm) !important;
+}
+@each $n in 110, 120, 125, 130, 140, 150 {
+  .bigger-#{$n} {
+    font-size: #{$n * 1%} !important;
+  }
+}
+@each $n in 50, 60, 70, 75, 80, 90 {
+  .smaller-#{$n} {
+    font-size: #{$n * 1%} !important;
+  }
+}
+.lighter {
+  font-weight: var(--ak-font-weight-semibold); // Ace's thin titles become regular card titles
+}
+.bolder {
+  font-weight: var(--ak-font-weight-semibold) !important;
+}
+.normal {
+  font-weight: var(--ak-font-weight-regular) !important;
+}
+
+// box helpers
+.no-border {
+  border: 0 !important;
+}
+.no-padding {
+  padding: 0 !important;
+}
+.no-margin {
+  margin: 0 !important;
+}
+@each $n in 4, 8, 12, 16 {
+  .padding-#{$n} {
+    padding: #{$n}px !important;
+  }
+}
+@each $n in 25, 50, 75, 80, 100 {
+  .width-#{$n} {
+    width: #{$n * 1%} !important;
+  }
+}
+.width-auto {
+  width: auto !important;
+}
+.block {
+  display: block !important;
+}
+.inline {
+  display: inline-block !important;
+}
+.position-relative {
+  position: relative !important;
+}
+
+// vertical spacers
+.space,
+.space-4,
+.space-6,
+.space-8,
+.space-12,
+.space-16 {
+  display: block;
+  max-height: 1px;
+  margin: var(--ak-space-1) 0 0;
+}
+.space-6 {
+  margin-top: var(--ak-space-2);
+}
+.space-8 {
+  margin-top: var(--ak-space-3);
+}
+.space,
+.space-12 {
+  margin-top: var(--ak-space-4);
+}
+.space-16 {
+  margin-top: var(--ak-space-5);
+}
+
+// Font Awesome helper used by Ace for icons after a label
+.fa-on-right {
+  margin-left: var(--ak-space-1);
+}

@@ -7,5 +7,5 @@
     "rootDir": "src"
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["src/compat.ts", "src/**/*.stories.ts", "src/stories"]
+  "exclude": ["src/**/*.stories.ts", "src/stories"]
 }

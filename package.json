@@ -32,11 +32,14 @@
     "./scss/*": "./src/scss/*",
     "./package.json": "./package.json",
     "./icons.svg": "./dist/icons.svg",
-    "./icons.json": "./src/icons/icons.json"
+    "./icons.json": "./src/icons/icons.json",
+    "./compat": {
+      "types": "./dist/compat.d.ts",
+      "import": "./dist/ace-compat.js"
+    }
   },
   "files": [
     "dist",
-    "!dist/ace-compat.js*",
     "src/scss",
     "src/icons/icons.json"
   ],

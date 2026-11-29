@@ -23,6 +23,23 @@ import { init } from '@apo100l/ace-ui-kit';
 init(); // wires data-ak-* behaviours; call init({ root }) again after injecting HTML
 ```
 
+### Migrating an Ace / Bootstrap 3 admin
+
+Load the compat layer **instead of** `ace*.css`, `bootstrap.min.css` and `bootstrap.js` — templates keep
+their classes:
+
+```ts
+import '@apo100l/ace-ui-kit/css';
+import '@apo100l/ace-ui-kit/compat.css';
+import { initCompat } from '@apo100l/ace-ui-kit/compat';
+
+initCompat(); // dropdown / modal / tab / dismiss; initCompat({ ace: true }) adds sidebar, submenus, spinners
+```
+
+`<html data-ak-theme="ace">` keeps the Ace palette while you migrate. See the *Compat* stories in Storybook.
+
+### Markup
+
 ```html
 <button class="ak-btn ak-btn--primary">
   <svg class="ak-icon" aria-hidden="true"><use href="/assets/ace-ui-kit/icons.svg#save"></use></svg>

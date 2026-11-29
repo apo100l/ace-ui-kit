@@ -1,0 +1,165 @@
+// Document base that Bootstrap 3 + Ace used to provide (normalize + typography), on kit tokens.
+// The compat stylesheet is meant for legacy admin pages only, so it styles bare elements.
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ak-color-ground);
+  color: var(--ak-color-text);
+  font-family: var(--ak-font-family);
+  font-size: var(--ak-font-size-md);
+  line-height: var(--ak-line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 var(--ak-space-3);
+  color: var(--ak-color-text);
+  font-family: inherit;
+  font-weight: var(--ak-font-weight-semibold);
+  line-height: var(--ak-line-height-tight);
+}
+h1 { font-size: var(--ak-font-size-2xl); }
+h2 { font-size: var(--ak-font-size-xl); }
+h3 { font-size: var(--ak-font-size-lg); }
+h4,
+h5,
+h6 { font-size: var(--ak-font-size-md); }
+
+p {
+  margin: 0 0 var(--ak-space-3);
+}
+
+a {
+  color: var(--ak-color-link);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--ak-color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+small,
+.small {
+  font-size: var(--ak-font-size-sm);
+}
+
+strong,
+b {
+  font-weight: var(--ak-font-weight-semibold);
+}
+
+hr {
+  height: 0;
+  margin: var(--ak-space-4) 0;
+  border: 0;
+  border-top: 1px solid var(--ak-color-border);
+}
+
+img,
+svg {
+  vertical-align: middle;
+}
+img {
+  max-width: 100%;
+  border: 0;
+}
+
+ul,
+ol {
+  margin: 0 0 var(--ak-space-3);
+  padding-left: var(--ak-space-6);
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+button,
+select {
+  text-transform: none;
+}
+button,
+[type='button'],
+[type='submit'] {
+  cursor: pointer;
+}
+
+label {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: var(--ak-space-1);
+  font-weight: var(--ak-font-weight-medium);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--ak-font-mono);
+  font-size: 0.92em;
+}
+code {
+  padding: 1px 4px;
+  border-radius: var(--ak-radius-chip);
+  background: var(--ak-color-raised);
+}
+
+::placeholder {
+  color: var(--ak-color-faint);
+  opacity: 1;
+}
+
+[hidden],
+.hidden,
+.hide {
+  display: none !important;
+}
+.show {
+  display: block !important;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}

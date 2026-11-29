@@ -1,0 +1,105 @@
+// Skins for the jQuery plugins legacy admins still load, so they sit with the kit's controls.
+// Plugin CSS files stay loaded; these rules only align heights, borders and colours.
+
+// ---- Select2 v4 (default theme)
+.select2-container {
+  width: 100% !important;
+  font-size: var(--ak-font-size-md);
+}
+.select2-container--default {
+  .select2-selection--single,
+  .select2-selection--multiple {
+    min-height: var(--ak-control-height-lg);
+    border: 1px solid var(--ak-color-control);
+    border-radius: var(--ak-radius-control);
+    background: var(--ak-color-surface);
+  }
+  .select2-selection--single {
+    height: var(--ak-control-height-lg);
+
+    .select2-selection__rendered {
+      padding: 0 var(--ak-space-8) 0 var(--ak-space-3);
+      color: var(--ak-color-text);
+      line-height: calc(var(--ak-control-height-lg) - 2px);
+    }
+    .select2-selection__arrow {
+      height: calc(var(--ak-control-height-lg) - 2px);
+      right: var(--ak-space-2);
+    }
+    .select2-selection__placeholder {
+      color: var(--ak-color-faint);
+    }
+  }
+  .select2-selection--multiple {
+    padding: 3px var(--ak-space-1);
+
+    .select2-selection__choice {
+      margin: 3px;
+      padding: 2px var(--ak-space-2);
+      border: 1px solid var(--ak-color-border);
+      border-radius: var(--ak-radius-chip);
+      background: var(--ak-color-raised);
+      color: var(--ak-color-text);
+    }
+  }
+  &.select2-container--focus,
+  &.select2-container--open {
+    .select2-selection--single,
+    .select2-selection--multiple {
+      border-color: var(--ak-color-accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ak-color-accent) 22%, transparent);
+    }
+  }
+  .select2-results__option--highlighted[aria-selected] {
+    background: var(--ak-color-active);
+    color: var(--ak-color-text);
+  }
+  .select2-results__option[aria-selected='true'] {
+    background: var(--ak-color-raised);
+    font-weight: var(--ak-font-weight-medium);
+  }
+  .select2-search--dropdown .select2-search__field {
+    border: 1px solid var(--ak-color-control);
+    border-radius: var(--ak-radius-control);
+  }
+}
+.select2-dropdown {
+  overflow: hidden;
+  border: 1px solid var(--ak-color-border);
+  border-radius: var(--ak-radius-card);
+  background: var(--ak-color-surface);
+  box-shadow: var(--ak-shadow-float);
+  z-index: var(--ak-z-popover);
+}
+
+// ---- bootstrap-datepicker / vanillajs-datepicker: above modals, kit colours
+.datepicker,
+.datepicker-dropdown {
+  z-index: var(--ak-z-popover) !important;
+  border: 1px solid var(--ak-color-border);
+  border-radius: var(--ak-radius-card);
+  background: var(--ak-color-surface);
+  box-shadow: var(--ak-shadow-float);
+  font-variant-numeric: tabular-nums;
+
+  td.active,
+  td.active:hover,
+  .datepicker-cell.selected {
+    background: var(--ak-color-primary) !important;
+    color: var(--ak-color-on-primary) !important;
+  }
+}
+
+// ---- CodeMirror 5: framed like an input
+.CodeMirror {
+  height: 240px; // fixed: the editor scrolls inside instead of stretching the page
+
+  border: 1px solid var(--ak-color-control);
+  border-radius: var(--ak-radius-control);
+  font-family: var(--ak-font-mono);
+  font-size: var(--ak-font-size-sm);
+}
+.CodeMirror-gutters {
+  border-right: 1px solid var(--ak-color-rule);
+  background: var(--ak-color-raised);
+}

@@ -1,66 +1,28 @@
+@use '../mixins/alert' as alert;
+
 // .ak-alert [.ak-alert--positive|info|warning|negative] — a pale tint with dark ink of the same hue.
 // Inline, inside the block it is about. role="status" (or role="alert" for errors).
 // Close button: [data-ak-dismiss] (wired by init()/dismissible()).
-// 0.0.x names --success / --danger are kept as aliases.
+// 0.0.x names --success / --danger are kept as aliases. Mixins are shared with compat (.alert).
 
 .ak-alert {
-  --_bg: var(--ak-color-info-bg);
-  --_fg: var(--ak-color-info-ink);
-  --_border: transparent;
-
-  position: relative;
-  padding: var(--ak-space-3) var(--ak-space-4);
-  border: 1px solid var(--_border);
-  border-radius: var(--ak-radius-card);
-  background: var(--_bg);
-  color: var(--_fg);
-  font-size: var(--ak-font-size-md);
-  line-height: var(--ak-line-height);
+  @include alert.base;
 
   &:has([data-ak-dismiss]) {
     padding-right: var(--ak-space-10);
   }
-
   &--positive,
   &--success {
-    --_bg: var(--ak-color-positive-bg);
-    --_fg: var(--ak-color-positive-ink);
+    @include alert.tone(positive);
   }
   &--warning {
-    --_bg: var(--ak-color-warning-bg);
-    --_fg: var(--ak-color-warning-ink);
-    --_border: var(--ak-color-warning-border);
+    @include alert.tone(warning);
   }
   &--negative,
   &--danger {
-    --_bg: var(--ak-color-negative-bg);
-    --_fg: var(--ak-color-negative-ink);
+    @include alert.tone(negative);
   }
-
   [data-ak-dismiss] {
-    position: absolute;
-    top: 50%;
-    right: var(--ak-space-2);
-    display: inline-grid;
-    place-items: center;
-    width: var(--ak-control-height-sm);
-    height: var(--ak-control-height-sm);
-    margin-top: calc(var(--ak-control-height-sm) / -2);
-    border: 0;
-    border-radius: var(--ak-radius-control);
-    background: none;
-    color: inherit;
-    font-size: var(--ak-font-size-lg);
-    line-height: 1;
-    cursor: pointer;
-    opacity: 0.75;
-
-    &:hover {
-      opacity: 1;
-    }
-    &:focus-visible {
-      outline: none;
-      box-shadow: var(--ak-focus-ring);
-    }
+    @include alert.close-button;
   }
 }

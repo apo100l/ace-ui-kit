@@ -1,0 +1,100 @@
+// Bootstrap 3 / Ace buttons mapped onto the kit button.
+// Colour is not decoration (docs/PRINCIPLES.md §2): success / info / warning / inverse / default
+// become secondary buttons; primary stays primary; danger is the destructive style — except on
+// dropdown toggles (Ace paints language / per-page pickers red although they destroy nothing).
+@use '../mixins/button' as btn;
+
+.btn {
+  @include btn.base;
+
+  &.btn-primary {
+    @include btn.variant(primary);
+  }
+  &.btn-danger {
+    @include btn.variant(danger);
+  }
+  &.btn-danger.dropdown-toggle {
+    @include btn.variant(secondary);
+  }
+  &.btn-link {
+    @include btn.variant(ghost);
+    color: var(--ak-color-link);
+  }
+
+  &.btn-xs,
+  &.btn-minier {
+    @include btn.size(sm);
+    --_h: 24px;
+  }
+  &.btn-sm {
+    @include btn.size(sm);
+  }
+  &.btn-lg {
+    @include btn.size(lg);
+  }
+  &.btn-block {
+    @include btn.block;
+  }
+  & + & {
+    margin-left: var(--ak-space-1);
+  }
+  &.btn-block + &.btn-block {
+    margin-left: 0;
+  }
+
+  // Ace sizes icons inside row actions with fa-2x; inside a button an icon is one line tall
+  .fa,
+  [class^='icon-'] {
+    font-size: 1.1em;
+    line-height: 1;
+  }
+  .fa-2x {
+    font-size: 15px;
+  }
+  .fa-on-right {
+    order: 1;
+  }
+
+  &.disabled {
+    --_bg: var(--ak-color-raised);
+    --_bg-hover: var(--ak-color-raised);
+    --_fg: var(--ak-color-faint);
+    --_border: var(--ak-color-border);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.btn-group,
+.btn-toolbar {
+  position: relative;
+  display: inline-flex;
+  gap: 0;
+  vertical-align: middle;
+}
+.btn-toolbar {
+  flex-wrap: wrap;
+  gap: var(--ak-space-2);
+}
+.btn-group > .btn {
+  margin-left: 0;
+}
+.btn-group > .btn + .btn {
+  margin-left: -1px;
+}
+.btn-group > .btn:not(:first-child):not(:last-child):not(.dropdown-toggle) {
+  border-radius: 0;
+}
+.btn-group > .btn:first-child:not(:last-child):not(.dropdown-toggle) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.btn-group > .btn:last-child:not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.btn-group + .btn-group,
+.btn-group + .btn,
+.btn + .btn-group {
+  margin-left: var(--ak-space-2);
+}

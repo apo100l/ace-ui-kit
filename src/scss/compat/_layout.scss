@@ -1,0 +1,427 @@
+// Ace page shell on kit tokens, following docs/PRINCIPLES.md §2–3: a neutral top bar and a sidebar in
+// the page's own tone (no dark or saturated chrome), the active item as a grey pill.
+//
+//   #navbar.navbar > .navbar-container > .navbar-header(.pull-left > .navbar-brand)(.pull-right > ul.ace-nav)
+//   #main-container.main-container > .main-container-inner
+//       > #sidebar.sidebar(.menu-min) > .sidebar-shortcuts + ul.nav-list(li > a + ul.submenu) + .sidebar-collapse
+//       > .main-content > #breadcrumbs.breadcrumbs + .page-content > .page-header + …
+//
+// Width of the sidebar: --ak-sidebar-width (hosts with long menu titles raise it).
+@use '../breakpoints' as bp;
+
+// ---- top bar
+.navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--ak-z-fixed);
+  height: var(--ak-topbar-height);
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ak-color-border);
+  border-radius: 0;
+  background: var(--ak-color-surface);
+  box-shadow: none;
+}
+body:has(> .navbar),
+body:has(> * > .navbar) {
+  padding-top: var(--ak-topbar-height);
+}
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 var(--ak-space-4) 0 var(--ak-space-4);
+}
+.navbar-header {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  float: none !important;
+}
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: var(--ak-color-text);
+  font-size: var(--ak-font-size-md);
+  font-weight: var(--ak-font-weight-semibold);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: none;
+  }
+  > small {
+    display: flex;
+    align-items: center;
+    gap: var(--ak-space-2);
+    font-size: inherit;
+  }
+  .fa {
+    color: var(--ak-color-muted);
+  }
+}
+
+.ace-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--ak-space-1);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+
+    > a {
+      display: flex;
+      align-items: center;
+      gap: var(--ak-space-2);
+      height: 36px;
+      padding: 0 var(--ak-space-3);
+      border-radius: var(--ak-radius-control);
+      background: none;
+      color: var(--ak-color-text);
+      text-decoration: none;
+
+      &:hover {
+        background: var(--ak-color-raised);
+      }
+      > .fa {
+        color: var(--ak-color-muted);
+      }
+    }
+    &.open > a {
+      background: var(--ak-color-active);
+    }
+  }
+  // Ace colour cells (light-green, light-blue, …) carried no meaning
+  > li[class*='light-'],
+  > li.green,
+  > li.purple,
+  > li.grey {
+    background: none;
+  }
+  .dropdown-menu {
+    top: calc(100% - 4px);
+  }
+}
+.user-info {
+  display: flex;
+  flex-direction: column;
+  max-width: 220px;
+  overflow: hidden;
+  font-size: var(--ak-font-size-md);
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  > small {
+    color: var(--ak-color-muted);
+    font-size: var(--ak-font-size-xs);
+  }
+}
+
+// ---- shell
+.main-container {
+  position: relative;
+  min-height: calc(100vh - var(--ak-topbar-height));
+}
+.main-container-inner {
+  min-height: inherit;
+}
+
+.sidebar {
+  position: fixed;
+  top: var(--ak-topbar-height);
+  bottom: 0;
+  left: 0;
+  z-index: calc(var(--ak-z-fixed) - 1);
+  width: var(--ak-sidebar-width);
+  height: auto !important;
+  padding: var(--ak-space-2) 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-right: 1px solid var(--ak-color-border);
+  background: var(--ak-color-ground);
+  scrollbar-color: var(--ak-color-control) transparent;
+  scrollbar-width: thin;
+
+  &::before {
+    display: none;
+  }
+}
+
+// shortcut buttons at the top of the sidebar: quiet icon buttons, not four colours
+.sidebar-shortcuts {
+  padding: var(--ak-space-1) var(--ak-space-3) var(--ak-space-2);
+}
+.sidebar-shortcuts-large {
+  display: flex;
+  gap: var(--ak-space-1);
+
+  > .btn {
+    --_bg: transparent;
+    --_bg-hover: var(--ak-color-active);
+    --_fg: var(--ak-color-muted);
+    --_border: transparent;
+    width: var(--ak-control-height);
+    padding: 0;
+  }
+}
+.sidebar-shortcuts-mini {
+  display: none;
+}
+
+.nav-list {
+  margin: 0;
+  padding: 0 var(--ak-space-2);
+  list-style: none;
+
+  > li {
+    margin: 1px 0;
+  }
+  > li > a,
+  .submenu > li > a {
+    display: flex;
+    align-items: center;
+    gap: var(--ak-space-2);
+    min-height: var(--ak-nav-row);
+    padding: var(--ak-space-1) var(--ak-space-3);
+    border-radius: var(--ak-radius-control);
+    color: var(--ak-color-text);
+    font-size: var(--ak-font-size-md);
+    line-height: var(--ak-line-height-tight);
+    text-decoration: none;
+
+    &:hover {
+      background: var(--ak-color-raised);
+      text-decoration: none;
+    }
+    > .fa:first-child,
+    > [class^='icon-']:first-child {
+      flex: none;
+      width: 16px;
+      color: var(--ak-color-muted);
+      font-size: 14px;
+      text-align: center;
+    }
+  }
+  > li.active > a,
+  .submenu > li.active > a {
+    background: var(--ak-color-active);
+    font-weight: var(--ak-font-weight-medium);
+
+    &::after {
+      display: none; // Ace's blue arrow on the active item
+    }
+  }
+  // a group whose child is active is open, but not highlighted itself
+  > li.active.open > a:has(+ .submenu) {
+    background: none;
+    font-weight: var(--ak-font-weight-regular);
+  }
+  .menu-text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .arrow {
+    margin-left: auto;
+    color: var(--ak-color-faint);
+    font-size: 13px;
+    transition: transform var(--ak-duration-fast) var(--ak-ease-out);
+  }
+  > li.open > a > .arrow {
+    transform: rotate(180deg);
+  }
+}
+.submenu {
+  display: none;
+  margin: 1px 0 var(--ak-space-1);
+  padding: 0 0 0 var(--ak-space-6);
+  list-style: none;
+
+  .open > & {
+    display: block;
+  }
+  > li > a {
+    color: var(--ak-color-muted);
+
+    > .fa-double-angle-right,
+    > .fa-angle-double-right {
+      display: none; // Ace's chevron before every child item
+    }
+  }
+  > li.active > a {
+    color: var(--ak-color-text);
+  }
+}
+
+.sidebar-collapse {
+  margin: var(--ak-space-2) var(--ak-space-2) 0;
+  padding: var(--ak-space-2);
+  border-top: 1px solid var(--ak-color-border);
+  color: var(--ak-color-faint);
+  text-align: center;
+  cursor: pointer;
+}
+
+// collapsed sidebar: icons only
+.sidebar.menu-min {
+  width: var(--ak-sidebar-width-collapsed);
+
+  .menu-text,
+  .arrow,
+  .submenu,
+  .sidebar-shortcuts-large {
+    display: none;
+  }
+  .nav-list > li > a {
+    justify-content: center;
+    padding: 0;
+  }
+}
+.sidebar.menu-min ~ .main-content,
+.sidebar.menu-min + .main-content {
+  margin-left: var(--ak-sidebar-width-collapsed);
+}
+
+// ---- content
+.main-content {
+  min-height: calc(100vh - var(--ak-topbar-height));
+  margin-left: var(--ak-sidebar-width);
+  padding: 0;
+}
+.breadcrumbs {
+  position: static !important;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: var(--ak-space-3) var(--ak-space-6) 0;
+  border: 0;
+  background: none;
+}
+.page-content {
+  padding: var(--ak-space-3) var(--ak-space-6) var(--ak-space-8);
+  background: none;
+}
+.page-header {
+  margin: 0 0 var(--ak-space-4);
+  padding: 0;
+  border: 0;
+
+  h1 {
+    margin: 0;
+    color: var(--ak-color-text);
+    font-size: var(--ak-font-size-2xl);
+    font-weight: var(--ak-font-weight-semibold);
+    line-height: var(--ak-line-height-tight);
+
+    small {
+      color: var(--ak-color-muted);
+      font-size: var(--ak-font-size-md);
+      font-weight: var(--ak-font-weight-regular);
+    }
+  }
+}
+
+// ---- narrow screens: the sidebar folds above the content
+@include bp.down(md) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--ak-color-border);
+  }
+  .main-content,
+  .sidebar.menu-min ~ .main-content {
+    margin-left: 0;
+  }
+  .sidebar-collapse {
+    display: none;
+  }
+  .breadcrumbs,
+  .page-content {
+    padding-right: var(--ak-space-4);
+    padding-left: var(--ak-space-4);
+  }
+}
+@include bp.down(sm) {
+  .user-info > small {
+    display: none;
+  }
+}
+
+// ---- login page
+.login-layout {
+  background: var(--ak-color-ground);
+
+  .main-container,
+  .main-content {
+    min-height: 100vh;
+    margin: 0;
+  }
+  .main-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--ak-space-8) var(--ak-space-4);
+
+    > .row {
+      flex: 1;
+      max-width: 1100px;
+    }
+  }
+  .login-container h1 {
+    margin: 0 0 var(--ak-space-6);
+    font-size: var(--ak-font-size-2xl);
+    text-align: center;
+
+    span,
+    .fa {
+      color: var(--ak-color-text);
+    }
+  }
+  .login-box {
+    max-width: 400px;
+    margin: 0 auto;
+    border: 1px solid var(--ak-color-border);
+
+    .widget-main {
+      padding: var(--ak-space-6);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: var(--ak-space-2);
+      margin: 0 0 var(--ak-space-4);
+      color: var(--ak-color-text);
+      font-size: var(--ak-font-size-lg);
+      font-weight: var(--ak-font-weight-semibold);
+
+      .fa {
+        color: var(--ak-color-muted);
+      }
+    }
+    label.block {
+      margin-bottom: var(--ak-space-3);
+    }
+    .btn {
+      @include bp.up(sm) {
+        min-width: 120px;
+      }
+    }
+  }
+  // the login box's own Bootstrap column is narrower than the box: let the box decide
+  .login-box,
+  .position-relative {
+    width: 100%;
+  }
+}
