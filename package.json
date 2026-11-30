@@ -1,6 +1,6 @@
 {
   "name": "@apo100l/ace-ui-kit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Framework-agnostic admin UI kit (CSS + vanilla TS) with a compatibility layer for legacy Ace/Bootstrap 3 markup",
   "license": "MIT",
   "author": "Aleksandr Apostol <dev@apo100l.ru>",

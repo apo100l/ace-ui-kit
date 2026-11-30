@@ -379,6 +379,8 @@ body:has(> * > .navbar) {
       max-width: 1100px;
     }
   }
+  // Ace colours the title words with .red / .white / .green — utilities with !important,
+  // so the login overrides need !important too.
   .login-container h1 {
     margin: 0 0 var(--ak-space-6);
     font-size: var(--ak-font-size-2xl);
@@ -386,13 +388,13 @@ body:has(> * > .navbar) {
 
     span,
     .fa {
-      color: var(--ak-color-text);
+      color: var(--ak-color-text) !important;
     }
   }
   .login-box {
     max-width: 400px;
     margin: 0 auto;
-    border: 1px solid var(--ak-color-border);
+    border: 1px solid var(--ak-color-border) !important; // the box carries .no-border
 
     .widget-main {
       padding: var(--ak-space-6);
@@ -402,12 +404,12 @@ body:has(> * > .navbar) {
       align-items: center;
       gap: var(--ak-space-2);
       margin: 0 0 var(--ak-space-4);
-      color: var(--ak-color-text);
-      font-size: var(--ak-font-size-lg);
+      color: var(--ak-color-text) !important; // carries .blue
+      font-size: var(--ak-font-size-lg) !important; // carries .bigger
       font-weight: var(--ak-font-weight-semibold);
 
       .fa {
-        color: var(--ak-color-muted);
+        color: var(--ak-color-muted) !important; // carries .green
       }
     }
     label.block {

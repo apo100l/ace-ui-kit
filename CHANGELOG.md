@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1 — 2026-12-01
+
+Fixes found while wiring the kit into a real Ace admin (smart-ek):
+
+- Compat login page: title and form header colours and the login box border now win over Ace's
+  `!important` colour / `no-border` utilities.
+- Compat `.label` wraps long text (Ace uses it for whole sentences) instead of clipping it or
+  stretching table columns; `.ak-badge` and `.badge` stay one line.
+- Compat: a modal holding elFinder is 900px wide so the file manager's toolbar stays on one row.
+
 ## 0.2.0 — 2026-11-30
 
 - Toast: `toast(message, { tone, duration, action })` and server flash messages via `[data-ak-toast]`

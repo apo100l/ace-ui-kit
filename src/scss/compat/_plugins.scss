@@ -90,6 +90,11 @@
   }
 }
 
+// ---- elFinder in a modal: its toolbar needs ~900px to stay on one row (and keep its own height)
+.modal-dialog:has(.elfinder) {
+  max-width: 900px;
+}
+
 // ---- CodeMirror 5: framed like an input
 .CodeMirror {
   height: 240px; // fixed: the editor scrolls inside instead of stretching the page
