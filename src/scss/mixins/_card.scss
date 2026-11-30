@@ -4,6 +4,7 @@
   border: 1px solid var(--ak-color-border);
   border-radius: var(--ak-radius-card);
   background: var(--ak-color-surface);
+  box-shadow: var(--ak-card-shadow);
 }
 
 @mixin header {

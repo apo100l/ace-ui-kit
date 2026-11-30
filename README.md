@@ -57,8 +57,27 @@ Lucide outline icons in one SVG sprite: copy `@apo100l/ace-ui-kit/icons.svg` to 
 
 ## Theming
 
-Built-in themes: `<html data-ak-theme="dark">` and `<html data-ak-theme="ace">` (the legacy Ace palette, for
-migrating an Ace admin without a visual jump). Override tokens in your own CSS:
+Two switches on `<html>`:
+
+- `data-ak-theme` — palette: neutral (default) or `ace` (Ace Admin colours: blue top bar, coloured
+  buttons and labels);
+- `data-ak-mode="dark"` — dark mode, in either palette.
+
+A toggle button stores the mode in a cookie so the server can print the attribute on the next request:
+
+```html
+<button type="button" data-ak-mode-toggle aria-label="Тёмная тема"
+        data-ak-label-dark="Тёмная тема" data-ak-label-light="Светлая тема">
+  <svg class="ak-icon" data-ak-mode-icon="light"><use href="/icons.svg#moon"></use></svg>
+  <svg class="ak-icon" data-ak-mode-icon="dark"><use href="/icons.svg#sun"></use></svg>
+</button>
+```
+
+```php
+<html<?= ($_COOKIE['ak-mode'] ?? '') === 'dark' ? ' data-ak-mode="dark"' : '' ?>>
+```
+
+Override tokens in your own CSS:
 
 ```css
 :root {

@@ -1,8 +1,12 @@
 // Design tokens — CSS custom properties on :root. Hosts re-skin the kit by overriding these,
 // never by recompiling. Rules behind the values: docs/PRINCIPLES.md.
 //
-// Themes: default (neutral, light) · [data-ak-theme="dark"] · [data-ak-theme="ace"] — the legacy
-// Ace blue, for migrating an existing Ace admin without a visual jump.
+// Two independent switches on <html>:
+//   data-ak-theme — the palette: default (neutral) · "ace" (Ace Admin colours: blue top bar, coloured
+//                   buttons and labels — for Ace admins that keep their look)
+//   data-ak-mode  — light (default) · "dark". data-ak-theme="dark" still works as an alias.
+// Chrome tokens (--ak-topbar-*, --ak-sidebar-*, --ak-nav-active-*, --ak-main-bg, --ak-page-title-*)
+// default to the neutral surfaces, so a palette can recolour the shell without touching components.
 
 :root {
   color-scheme: light;
@@ -46,6 +50,29 @@
   --ak-color-info-ink: #173f7a;
 
   --ak-focus-ring: 0 0 0 2px var(--ak-color-surface), 0 0 0 4px var(--ak-color-accent);
+
+  // ---- Chrome: the shell around the content (neutral by default — colour stays on data)
+  --ak-topbar-bg: var(--ak-color-surface);
+  --ak-topbar-brand-bg: transparent;
+  --ak-topbar-fg: var(--ak-color-text);
+  --ak-topbar-muted: var(--ak-color-muted);
+  --ak-topbar-hover: var(--ak-color-raised);
+  --ak-topbar-border: var(--ak-color-border);
+  --ak-sidebar-bg: var(--ak-color-ground);
+  --ak-sidebar-fg: var(--ak-color-text);
+  --ak-sidebar-icon: var(--ak-color-muted);
+  --ak-sidebar-hover: var(--ak-color-raised);
+  --ak-sidebar-border: var(--ak-color-border);
+  --ak-nav-active-bg: var(--ak-color-active);
+  --ak-nav-active-fg: var(--ak-color-text);
+  --ak-nav-active-icon: var(--ak-color-muted);
+  --ak-nav-active-weight: 500;
+  --ak-nav-active-rule: transparent; // lines above/below the active item (Ace)
+  --ak-main-bg: var(--ak-color-ground);
+  --ak-page-title-color: var(--ak-color-text);
+  --ak-page-title-weight: 600;
+  --ak-card-shadow: none;
+  --ak-th-weight: 400;
 
   // ---- Type: one grotesk with tabular figures and Cyrillic (the host loads the face)
   --ak-font-family: 'Golos Text Variable', 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -133,7 +160,8 @@
 }
 
 // ---- Dark: true neutral blacks, elevation by lightness, two greys that read apart
-:root[data-ak-theme='dark'] {
+:root[data-ak-theme='dark'],
+:root[data-ak-mode='dark'] {
   color-scheme: dark;
   --ak-color-ground: #000000;
   --ak-color-surface: #111111;
@@ -168,16 +196,54 @@
 }
 
 // ---- Ace: the legacy palette, for migrating Ace admins step by step
+// ---- Ace: the colours of Ace Admin (v3 demo) — blue top bar, light grey sidebar with a white active
+// item, blue page titles, coloured buttons / labels / shortcuts (those live in compat/_theme-ace.scss).
 :root[data-ak-theme='ace'] {
+  --ak-color-primary: #2c86d1;
+  --ak-color-primary-hover: #2470bd;
+  --ak-color-on-primary: #ffffff;
+  --ak-color-accent: #2c86d1;
+  --ak-topbar-brand-bg: #2166ac;
+  --ak-topbar-bg: #2470bd;
+  --ak-topbar-fg: #ffffff;
+  --ak-topbar-muted: rgb(255 255 255 / 75%);
+  --ak-topbar-hover: rgb(255 255 255 / 12%);
+  --ak-topbar-border: transparent;
+  --ak-nav-active-weight: 600;
+  --ak-page-title-weight: 400;
+  --ak-th-weight: 600;
+}
+:root[data-ak-theme='ace']:not([data-ak-mode='dark']) {
   --ak-color-ground: #e4e6e9;
-  --ak-color-border: #dddddd;
-  --ak-color-primary: #428bca;
-  --ak-color-primary-hover: #2a6496;
-  --ak-color-accent: #428bca;
-  --ak-color-link: #2a6496;
-  --ak-font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --ak-font-size-md: 13px;
-  --ak-radius-control: 2px;
-  --ak-radius-card: 2px;
-  --ak-radius-chip: 2px;
+  --ak-color-border: #e0e5e8;
+  --ak-color-link: #2564a9;
+  --ak-sidebar-bg: #f1f3f6;
+  --ak-sidebar-fg: #4e4e4e;
+  --ak-sidebar-icon: #5c5c5c;
+  --ak-sidebar-hover: #e6e9ee;
+  --ak-sidebar-border: #e1e4e7;
+  --ak-nav-active-bg: #ffffff;
+  --ak-nav-active-fg: #2f73b2;
+  --ak-nav-active-icon: #427fb8;
+  --ak-nav-active-rule: #e1e4e7;
+  --ak-main-bg: #ffffff;
+  --ak-page-title-color: #2564a9;
+  --ak-card-shadow: 0 2px 4px rgb(0 0 0 / 7.5%);
+}
+:root[data-ak-theme='ace'][data-ak-mode='dark'] {
+  --ak-color-primary: #3b8fd9;
+  --ak-color-primary-hover: #2c86d1;
+  --ak-topbar-brand-bg: #143a61;
+  --ak-topbar-bg: #18487a;
+  --ak-sidebar-bg: #0d0d0d;
+  --ak-sidebar-fg: #d6d6d6;
+  --ak-sidebar-icon: #9a9a9a;
+  --ak-sidebar-hover: #1a1a1a;
+  --ak-sidebar-border: #222222;
+  --ak-nav-active-bg: #1c1c1c;
+  --ak-nav-active-fg: #8db6f8;
+  --ak-nav-active-icon: #8db6f8;
+  --ak-nav-active-rule: #262626;
+  --ak-main-bg: #000000;
+  --ak-page-title-color: #8db6f8;
 }

@@ -6,6 +6,8 @@ export { dismissible } from './js/dismissible';
 export { closeDialog, openDialog } from './js/dialog';
 export { selectTab } from './js/tabs';
 export { stepBy } from './js/stepper';
+export { getMode, setMode } from './js/mode';
+export type { Mode } from './js/mode';
 export { toast, toastsFromDom } from './js/toast';
 export type { ToastHandle, ToastOptions, ToastTone } from './js/toast';
 export { icon, setIconSprite } from './js/icon';

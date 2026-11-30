@@ -12,25 +12,39 @@ const preview: Preview = {
   tags: ['autodocs'],
   globalTypes: {
     theme: {
-      description: 'Kit theme (data-ak-theme on <html>)',
+      description: 'Palette (data-ak-theme on <html>)',
       toolbar: {
-        title: 'Theme',
+        title: 'Palette',
         icon: 'paintbrush',
         items: [
-          { value: 'light', title: 'Light (default)' },
-          { value: 'dark', title: 'Dark' },
-          { value: 'ace', title: 'Ace (legacy palette)' }
+          { value: 'neutral', title: 'Neutral (default)' },
+          { value: 'ace', title: 'Ace' }
+        ],
+        dynamicTitle: true
+      }
+    },
+    mode: {
+      description: 'Light / dark (data-ak-mode on <html>)',
+      toolbar: {
+        title: 'Mode',
+        icon: 'mirror',
+        items: [
+          { value: 'light', title: 'Light' },
+          { value: 'dark', title: 'Dark' }
         ],
         dynamicTitle: true
       }
     }
   },
-  initialGlobals: { theme: 'light' },
+  initialGlobals: { theme: 'neutral', mode: 'light' },
   decorators: [
     (story, context) => {
-      const theme = context.globals.theme as string;
-      if (theme === 'light') delete document.documentElement.dataset.akTheme;
-      else document.documentElement.dataset.akTheme = theme;
+      const { theme, mode } = context.globals as { theme: string; mode: string };
+      const root = document.documentElement;
+      if (theme === 'ace') root.dataset.akTheme = 'ace';
+      else delete root.dataset.akTheme;
+      if (mode === 'dark') root.dataset.akMode = 'dark';
+      else delete root.dataset.akMode;
       document.body.style.background = 'var(--ak-color-ground)';
       const el = story();
       if (el instanceof HTMLElement) init({ root: el });

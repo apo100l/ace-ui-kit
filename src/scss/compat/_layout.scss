@@ -18,9 +18,10 @@
   min-height: 0;
   margin: 0;
   border: 0;
-  border-bottom: 1px solid var(--ak-color-border);
+  border-bottom: 1px solid var(--ak-topbar-border);
   border-radius: 0;
-  background: var(--ak-color-surface);
+  background: var(--ak-topbar-bg);
+  color: var(--ak-topbar-fg);
   box-shadow: none;
 }
 body:has(> .navbar),
@@ -32,24 +33,33 @@ body:has(> * > .navbar) {
   align-items: center;
   justify-content: space-between;
   height: 100%;
-  padding: 0 var(--ak-space-4) 0 var(--ak-space-4);
+  padding: 0 var(--ak-space-4) 0 0;
 }
 .navbar-header {
   display: flex;
   align-items: center;
   height: 100%;
   float: none !important;
+
+  // the brand block sits on its own (darker in Ace) cell as wide as the sidebar
+  &:first-child {
+    min-width: var(--ak-sidebar-width);
+    padding: 0 var(--ak-space-4);
+    background: var(--ak-topbar-brand-bg);
+  }
 }
 .navbar-brand {
   display: flex;
   align-items: center;
   height: 100%;
-  color: var(--ak-color-text);
+  color: var(--ak-topbar-fg);
   font-size: var(--ak-font-size-md);
   font-weight: var(--ak-font-weight-semibold);
   text-decoration: none;
 
-  &:hover {
+  &:hover,
+  &:focus {
+    color: var(--ak-topbar-fg);
     text-decoration: none;
   }
   > small {
@@ -59,7 +69,7 @@ body:has(> * > .navbar) {
     font-size: inherit;
   }
   .fa {
-    color: var(--ak-color-muted);
+    color: var(--ak-topbar-muted);
   }
 }
 
@@ -86,18 +96,22 @@ body:has(> * > .navbar) {
       padding: 0 var(--ak-space-3);
       border-radius: var(--ak-radius-control);
       background: none;
-      color: var(--ak-color-text);
+      color: var(--ak-topbar-fg);
       text-decoration: none;
+      cursor: pointer;
 
-      &:hover {
-        background: var(--ak-color-raised);
+      &:hover,
+      &:focus-visible {
+        background: var(--ak-topbar-hover);
+        color: var(--ak-topbar-fg);
+        text-decoration: none;
       }
       > .fa {
-        color: var(--ak-color-muted);
+        color: var(--ak-topbar-muted);
       }
     }
     &.open > a {
-      background: var(--ak-color-active);
+      background: var(--ak-topbar-hover);
     }
   }
   // Ace colour cells (light-green, light-blue, …) carried no meaning
@@ -122,7 +136,7 @@ body:has(> * > .navbar) {
   white-space: nowrap;
 
   > small {
-    color: var(--ak-color-muted);
+    color: var(--ak-topbar-muted);
     font-size: var(--ak-font-size-xs);
   }
 }
@@ -147,8 +161,9 @@ body:has(> * > .navbar) {
   padding: var(--ak-space-2) 0;
   overflow-x: hidden;
   overflow-y: auto;
-  border-right: 1px solid var(--ak-color-border);
-  background: var(--ak-color-ground);
+  border-right: 1px solid var(--ak-sidebar-border);
+  background: var(--ak-sidebar-bg);
+  color: var(--ak-sidebar-fg);
   scrollbar-color: var(--ak-color-control) transparent;
   scrollbar-width: thin;
 
@@ -167,8 +182,8 @@ body:has(> * > .navbar) {
 
   > .btn {
     --_bg: transparent;
-    --_bg-hover: var(--ak-color-active);
-    --_fg: var(--ak-color-muted);
+    --_bg-hover: var(--ak-sidebar-hover);
+    --_fg: var(--ak-sidebar-icon);
     --_border: transparent;
     width: var(--ak-control-height);
     padding: 0;
@@ -194,29 +209,38 @@ body:has(> * > .navbar) {
     min-height: var(--ak-nav-row);
     padding: var(--ak-space-1) var(--ak-space-3);
     border-radius: var(--ak-radius-control);
-    color: var(--ak-color-text);
+    color: var(--ak-sidebar-fg);
     font-size: var(--ak-font-size-md);
     line-height: var(--ak-line-height-tight);
     text-decoration: none;
 
     &:hover {
-      background: var(--ak-color-raised);
+      background: var(--ak-sidebar-hover);
+      color: var(--ak-sidebar-fg);
       text-decoration: none;
     }
     > .fa:first-child,
     > [class^='icon-']:first-child {
       flex: none;
       width: 16px;
-      color: var(--ak-color-muted);
+      color: var(--ak-sidebar-icon);
       font-size: 14px;
       text-align: center;
     }
   }
   > li.active > a,
   .submenu > li.active > a {
-    background: var(--ak-color-active);
-    font-weight: var(--ak-font-weight-medium);
+    background: var(--ak-nav-active-bg);
+    color: var(--ak-nav-active-fg);
+    font-weight: var(--ak-nav-active-weight);
+    box-shadow:
+      inset 0 1px 0 var(--ak-nav-active-rule),
+      inset 0 -1px 0 var(--ak-nav-active-rule);
 
+    > .fa:first-child,
+    > [class^='icon-']:first-child {
+      color: var(--ak-nav-active-icon);
+    }
     &::after {
       display: none; // Ace's blue arrow on the active item
     }
@@ -224,7 +248,13 @@ body:has(> * > .navbar) {
   // a group whose child is active is open, but not highlighted itself
   > li.active.open > a:has(+ .submenu) {
     background: none;
+    color: var(--ak-sidebar-fg);
     font-weight: var(--ak-font-weight-regular);
+    box-shadow: none;
+
+    > .fa:first-child {
+      color: var(--ak-sidebar-icon);
+    }
   }
   .menu-text {
     flex: 1 1 auto;
@@ -250,7 +280,7 @@ body:has(> * > .navbar) {
     display: block;
   }
   > li > a {
-    color: var(--ak-color-muted);
+    color: color-mix(in srgb, var(--ak-sidebar-fg) 80%, var(--ak-sidebar-bg));
 
     > .fa-double-angle-right,
     > .fa-angle-double-right {
@@ -258,7 +288,7 @@ body:has(> * > .navbar) {
     }
   }
   > li.active > a {
-    color: var(--ak-color-text);
+    color: var(--ak-nav-active-fg);
   }
 }
 
@@ -296,6 +326,7 @@ body:has(> * > .navbar) {
   min-height: calc(100vh - var(--ak-topbar-height));
   margin-left: var(--ak-sidebar-width);
   padding: 0;
+  background: var(--ak-main-bg);
 }
 .breadcrumbs {
   position: static !important;
@@ -318,9 +349,9 @@ body:has(> * > .navbar) {
 
   h1 {
     margin: 0;
-    color: var(--ak-color-text);
+    color: var(--ak-page-title-color);
     font-size: var(--ak-font-size-2xl);
-    font-weight: var(--ak-font-weight-semibold);
+    font-weight: var(--ak-page-title-weight);
     line-height: var(--ak-line-height-tight);
 
     small {

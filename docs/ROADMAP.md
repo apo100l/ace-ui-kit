@@ -5,13 +5,17 @@
 
 ## Статус и следующие шаги
 
-_Обновлено 2026-11-30, выпущена **0.2.0**._
+_Обновлено 2026-12-01, выпущена **0.2.1**, готовится **0.3.0** (палитра Ace v3, тёмный режим с cookie)._
 
 Готово: этапы 0, 1, 2 и 3 (в kit), выпуск 0.2.0. Kit: токены и темы (`dark`, `ace`), компоненты (кнопки, бейджи, alert, карточка, формы,
 таблица, модалка, меню, вкладки, каркас), иконки Lucide, compat-слой CSS + JS вместо Ace/Bootstrap 3,
 toast, tooltip, загрузка файла, Storybook на GitHub Pages, публикация в npm через trusted publishing.
 
-Следующий шаг:
+Этап 5 в работе: ветка smart-ek `feature/admin-ace-ui-kit` — Ace/Bootstrap убраны, админка на compat-слое,
+палитра `ace`, переключатель тёмной темы в шапке (cookie `ak-mode`). Осталось: выпустить kit 0.3.0 и
+поднять его в smart-ek, PR в `main`, деплой `scripts/deploy.sh --frontend-admin`.
+
+Исходный план этапа 5:
 
 1. **Этап 5 — подключить kit в smart-ek на compat-слое** (быстрее всего даёт результат на проде):
    ветка в smart-ek → `npm i @apo100l/ace-ui-kit` в `@frontend_admin` → импорт `css` + `compat.css` +
@@ -25,7 +29,7 @@ toast, tooltip, загрузка файла, Storybook на GitHub Pages, пуб
 Открытые вопросы к владельцу:
 - Папка `docs/admin-ui-inventory/` в smart-ek остаётся локальной (решение владельца), исключена через
   `.git/info/exclude`.
-- Тема для smart-ek на время миграции: нейтральная по умолчанию или `ace`.
+- Тема smart-ek: палитра `ace` (решение владельца 2026-12-01, после пробы нейтральной).
 
 Как проверять compat на живой админке без правки Blade: локальный Docker (`docker compose up -d`,
 `localhost:8092/admin/`), в DevTools отключить `link` на `ace*.css` / `bootstrap.min.css` /

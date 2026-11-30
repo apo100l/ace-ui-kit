@@ -108,3 +108,47 @@
   border-right: 1px solid var(--ak-color-rule);
   background: var(--ak-color-raised);
 }
+
+// CodeMirror follows the kit surface; in dark mode the default syntax colours get readable variants
+.CodeMirror {
+  background: var(--ak-color-surface);
+  color: var(--ak-color-text);
+}
+.CodeMirror-cursor {
+  border-left-color: var(--ak-color-text);
+}
+.CodeMirror-scrollbar-filler,
+.CodeMirror-gutter-filler {
+  background: var(--ak-color-raised);
+}
+:root:is([data-ak-mode='dark'], [data-ak-theme='dark']) .cm-s-default {
+  .cm-tag {
+    color: #7fb4ff;
+  }
+  .cm-attribute {
+    color: #c3a6ff;
+  }
+  .cm-string {
+    color: #f0a7a1;
+  }
+  .cm-keyword {
+    color: #e6a0ff;
+  }
+  .cm-comment {
+    color: #8b949e;
+  }
+  .cm-number,
+  .cm-atom {
+    color: #79c0ff;
+  }
+  .cm-variable-2,
+  .cm-def {
+    color: #a5d6ff;
+  }
+  .CodeMirror-selected {
+    background: #264f78;
+  }
+  .CodeMirror-linenumber {
+    color: var(--ak-color-faint);
+  }
+}

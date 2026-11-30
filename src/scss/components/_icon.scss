@@ -27,3 +27,10 @@
     order: 1;
   }
 }
+
+// light/dark toggle: show the icon for the mode you'd switch to (moon in light, sun in dark)
+:root:not([data-ak-mode='dark']):not([data-ak-theme='dark']) [data-ak-mode-icon='dark'],
+:root[data-ak-mode='dark'] [data-ak-mode-icon='light'],
+:root[data-ak-theme='dark'] [data-ak-mode-icon='light'] {
+  display: none !important;
+}

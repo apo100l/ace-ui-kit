@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 — 2026-12-01
+
+- **Light / dark mode switch** independent of the palette: `<html data-ak-mode="dark">`
+  (`data-ak-theme="dark"` still works). `[data-ak-mode-toggle]` flips it and stores the choice in a cookie
+  (`ak-mode=dark|light`, name configurable) so the server can render the attribute — no flash; without a
+  server, `init()` applies the cookie. `[data-ak-mode-icon="light|dark"]` swaps the toggle's icon;
+  `getMode()` / `setMode()` exported; icons `moon`, `sun`.
+- **Chrome tokens**: `--ak-topbar-*`, `--ak-sidebar-*`, `--ak-nav-active-*`, `--ak-main-bg`,
+  `--ak-page-title-*`, `--ak-card-shadow`, `--ak-th-weight`. Neutral by default; the kit shell and the
+  compat layout use them.
+- **`ace` palette rebuilt on Ace Admin v3 colours**, light and dark: blue top bar with a darker brand
+  cell, light grey sidebar with a white active item, white work area, blue page titles; in compat — coloured
+  buttons, sidebar shortcuts and solid status labels. It no longer switches the font or the radii.
+- Compat: CodeMirror follows the kit surface, with readable syntax colours in dark mode.
+- Storybook: separate *Palette* and *Mode* toolbar switches; the example screens have the toggle.
+
 ## 0.2.1 — 2026-12-01
 
 Fixes found while wiring the kit into a real Ace admin (smart-ek):

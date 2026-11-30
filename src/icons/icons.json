@@ -306,6 +306,16 @@
       "fa": [
         "fa-ellipsis-v"
       ]
+    },
+    "moon": {
+      "fa": [
+        "fa-moon-o"
+      ]
+    },
+    "sun": {
+      "fa": [
+        "fa-sun-o"
+      ]
     }
   }
 }

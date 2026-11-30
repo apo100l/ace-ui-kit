@@ -50,6 +50,7 @@ const shell = (current: string, main: string) =>
       <a class="ak-topbar__brand" href="#"><span class="ak-topbar__mark" aria-hidden="true">S</span> Smart-EK</a>
       <span class="ak-topbar__scope">Панель управления</span>
       <div class="ak-topbar__end">
+        <button type="button" class="ak-btn ak-btn--ghost ak-btn--sm ak-btn--icon" data-ak-mode-toggle aria-label="Тёмная тема" data-ak-label-dark="Тёмная тема" data-ak-label-light="Светлая тема" data-ak-tooltip>${ic('moon').replace('class="ak-icon"', 'class="ak-icon" data-ak-mode-icon="light"')}${ic('sun').replace('class="ak-icon"', 'class="ak-icon" data-ak-mode-icon="dark"')}</button>
         <a class="ak-btn ak-btn--ghost ak-btn--sm" href="#">${ic('external-link')} <span class="ak-btn__label">Открыть сайт</span></a>
         <button class="ak-btn ak-btn--ghost ak-btn--sm" popovertarget="user-menu" aria-haspopup="menu">${ic('user')} <span class="ak-btn__label">Администратор</span> ${ic('chevron-down', 'ak-icon--sm')}</button>
         <div class="ak-menu ak-menu--end" id="user-menu" popover role="menu">
