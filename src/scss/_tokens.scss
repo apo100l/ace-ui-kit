@@ -201,14 +201,15 @@
 // ---- Ace: the colours of Ace Admin (v3 demo) — blue top bar, light grey sidebar with a white active
 // item, blue page titles, coloured buttons / labels / shortcuts (those live in compat/_theme-ace.scss).
 :root[data-ak-theme='ace'] {
-  --ak-color-primary: #2c86d1;
-  --ak-color-primary-hover: #2470bd;
+  // Ace blues, darkened just enough for white text at 4.5:1 (#2c86d1 was 3.86:1)
+  --ak-color-primary: #2878bc;
+  --ak-color-primary-hover: #1f66a6;
   --ak-color-on-primary: #ffffff;
-  --ak-color-accent: #2c86d1;
+  --ak-color-accent: #2878bc;
   --ak-topbar-brand-bg: #2166ac;
   --ak-topbar-bg: #2470bd;
   --ak-topbar-fg: #ffffff;
-  --ak-topbar-muted: rgb(255 255 255 / 75%);
+  --ak-topbar-muted: #f0f5fb; // 4.6:1 on the top bar, 5.4:1 on the brand cell (75% white was 3.6:1)
   --ak-topbar-hover: rgb(255 255 255 / 12%);
   --ak-topbar-border: transparent;
   --ak-nav-active-weight: 600;
@@ -235,8 +236,8 @@
 }
 :root[data-ak-theme='ace'][data-ak-mode='dark'] {
   --ak-auth-bg: linear-gradient(to bottom, #10243d 0%, #05080d 100%);
-  --ak-color-primary: #3b8fd9;
-  --ak-color-primary-hover: #2c86d1;
+  --ak-color-primary: #2878bc; // white text 4.66:1 (the old #3b8fd9 was 3.4:1)
+  --ak-color-primary-hover: #1f66a6;
   --ak-topbar-brand-bg: #143a61;
   --ak-topbar-bg: #18487a;
   --ak-sidebar-bg: #0d0d0d;

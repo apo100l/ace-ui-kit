@@ -121,6 +121,9 @@
 .CodeMirror-gutter-filler {
   background: var(--ak-color-raised);
 }
+.CodeMirror-linenumber {
+  color: var(--ak-color-faint); // #999 on the gutter was 2.6:1
+}
 :root:is([data-ak-mode='dark'], [data-ak-theme='dark']) .cm-s-default {
   .cm-tag {
     color: #7fb4ff;

@@ -44,7 +44,9 @@
   padding-bottom: 2px;
   line-height: 1.3;
   white-space: normal;
-  overflow-wrap: anywhere;
+  // break-word, not anywhere: with "anywhere" a table column may shrink to one letter and the label
+  // breaks letter by letter ("Ста/тич/еск/ие"); break-word keeps whole words as the minimum width
+  overflow-wrap: break-word;
 }
 .badge {
   @include badge.count;

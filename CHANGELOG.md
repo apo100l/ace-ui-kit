@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1 — 2026-11-30
+
+Fixes from a UI/UX audit of an admin running the kit (Lighthouse/axe, Web Interface Guidelines, WCAG 2.2):
+
+- Compat `.label` wraps with `overflow-wrap: break-word` instead of `anywhere` — in tables the column
+  shrank to one letter and labels broke letter by letter (regression from 0.2.1).
+- Ace palette meets WCAG 1.4.3: primary `#2878bc` (was `#2c86d1`, 3.86:1), coloured buttons and solid
+  labels darkened to 4.5:1 with white text, top bar captions `#f0f5fb`; icon-only sidebar shortcuts keep
+  the brighter Ace colours at ≥ 3:1 (orange `#dc7800`).
+- Compat: CodeMirror line numbers use `--ak-color-faint` (were 2.6:1).
+
 ## 0.3.0 — 2026-12-01
 
 - **Light / dark mode switch** independent of the palette: `<html data-ak-mode="dark">`

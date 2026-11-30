@@ -1,6 +1,8 @@
 // Ace palette for legacy markup — only under <html data-ak-theme="ace">. The neutral theme keeps colour
 // on data (docs/PRINCIPLES.md §2); the Ace theme brings back Ace Admin's coloured buttons, sidebar
 // shortcuts and solid status labels (values from the Ace v3 demo), in light and dark mode alike.
+// Fills that carry white text are darkened to 4.5:1 (WCAG 1.4.3); the icon-only sidebar shortcuts
+// need 3:1 (WCAG 1.4.11), so they keep the brighter Ace colours.
 
 @mixin fill($bg) {
   --_bg: #{$bg};
@@ -12,16 +14,16 @@
 :root[data-ak-theme='ace'] {
   // ---- buttons
   .btn.btn-success {
-    @include fill(#3f923f);
+    @include fill(#398439);
   }
   .btn.btn-info {
-    @include fill(#008bb2);
+    @include fill(#007fa3);
   }
   .btn.btn-warning {
-    @include fill(#e57f00);
+    @include fill(#af6100);
   }
   .btn.btn-danger:not(.dropdown-toggle) {
-    @include fill(#df4b30);
+    @include fill(#d53d21);
   }
   .btn.btn-inverse {
     @include fill(#41464d);
@@ -39,7 +41,7 @@
       @include fill(#008bb2);
     }
     &:nth-child(3) {
-      @include fill(#ff8d03);
+      @include fill(#dc7800);
     }
     &:nth-child(4) {
       @include fill(#df4b30);
@@ -48,24 +50,24 @@
 
   // ---- solid status labels (white text), as in Ace tables
   .label-info {
-    --_bg: #00a4d2;
+    --_bg: #007ea2;
     --_fg: #ffffff;
   }
   .label-primary {
-    --_bg: #2c86d1;
+    --_bg: #2878bc;
     --_fg: #ffffff;
   }
   .label-success {
-    --_bg: #4f9f4f;
+    --_bg: #418241;
     --_fg: #ffffff;
   }
   .label-danger,
   .label-important {
-    --_bg: #da4e35;
+    --_bg: #d24026;
     --_fg: #ffffff;
   }
   .label-warning {
-    --_bg: #e57f00;
+    --_bg: #af6100;
     --_fg: #ffffff;
   }
   .label-grey,
