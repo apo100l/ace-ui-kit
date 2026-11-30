@@ -13,8 +13,9 @@
 // th[aria-sort] shows the sort direction (active column only); the control inside th is a <button>
 // (sorted in the browser) or an <a> (?sort= on the server). tr[aria-selected="true"] = selected row.
 // --page-sticky: the header sticks under the page's fixed top bar (--ak-sticky-top) while the page
-// scrolls — no inner scroll box. From md up; narrower, the wrap scrolls sideways as usual. An ancestor
-// with overflow other than visible (a card with overflow: hidden) stops it from sticking.
+// scrolls — no inner scroll box. From md up; narrower, the wrap scrolls sideways as usual, and so does a
+// table wider than its wrap (init() sets [data-overflow]). An ancestor with overflow other than visible
+// (a card with overflow: hidden) stops it from sticking.
 // .ak-table--compact: 36px rows. .ak-muted / .ak-dash for secondary text and missing values.
 
 .ak-table-wrap {
@@ -42,6 +43,15 @@
   &--page-sticky {
     @include bp.up(md) {
       overflow: visible;
+
+      // wider than the wrap (set by init() / stickyTables()): scroll sideways, header not sticky
+      &[data-overflow] {
+        overflow-x: auto;
+
+        .ak-table thead th {
+          position: static;
+        }
+      }
 
       .ak-table thead th {
         position: sticky;

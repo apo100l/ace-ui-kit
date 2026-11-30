@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 — 2026-11-30
+
+- Fix: a `.ak-table-wrap--page-sticky` table wider than its wrap (a 1024–1280px window next to a wide
+  sidebar) spilled out of the page, because the wrap gives up its horizontal scroll from md up. `init()`
+  now watches these wraps (`stickyTables()`, ResizeObserver) and sets `[data-overflow]` on one that
+  doesn't fit — it scrolls sideways again and its header stops sticking.
+
 ## 0.6.0 — 2026-11-30
 
 The apo100l.cms sidebar look, opt-in:

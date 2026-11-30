@@ -5,6 +5,7 @@ export type { InitOptions } from './js/init';
 export { dismissible } from './js/dismissible';
 export { closeDialog, openDialog } from './js/dialog';
 export { selectTab } from './js/tabs';
+export { stickyTables } from './js/table';
 export { stepBy } from './js/stepper';
 export { getMode, setMode } from './js/mode';
 export type { Mode } from './js/mode';
