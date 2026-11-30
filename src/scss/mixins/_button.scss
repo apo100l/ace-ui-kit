@@ -77,6 +77,14 @@
     --_bg-hover: var(--ak-color-negative-bg);
     --_fg: var(--ak-color-negative);
     --_border: var(--ak-color-control);
+  } @else if $name == danger-quiet {
+    --_bg-hover: var(--ak-color-negative-bg);
+
+    &:hover,
+    &:focus-visible {
+      --_fg: var(--ak-color-negative);
+      --_border: var(--ak-color-negative);
+    }
   } @else if $name == secondary {
     --_bg: var(--ak-color-surface);
     --_bg-hover: var(--ak-color-raised);

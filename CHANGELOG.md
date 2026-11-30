@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.4.0 — 2026-11-30
+
+Table pieces for server-rendered lists, moved up from smart-ek's admin:
+
+- `.ak-table-wrap--page-sticky` — the header sticks under the page's fixed top bar (`--ak-sticky-top`,
+  default `--ak-topbar-height`) while the page scrolls, with no inner scroll box; from md up.
+- Sortable headers accept a link as well as a button: `th > a` (server-side `?sort=`) looks like `th > button`.
+- `.ak-per-page` (rows per page as links, current one marked) and `.ak-table-footer__end` for the right
+  side of the footer.
+- `.ak-btn--danger-quiet` — a delete icon repeated on every row: neutral until hover / focus.
+- `.ak-table__id`, `.ak-nowrap`, `.ak-tabular`, `.ak-truncate`, `.ak-tags` (badges under a title wrap
+  inside the badge instead of widening the column); `.ak-table__primary` sublines cap at 60ch;
+  `.ak-table__actions` lays out `> .btn-group` and `> form` inline.
+- Fix: the header of `.ak-table-wrap--sticky` was transparent — `.ak-table thead th { background: none }`
+  came later in the file and won, so rows showed through.
+
 ## 0.3.1 — 2026-11-30
 
 Fixes from a UI/UX audit of an admin running the kit (Lighthouse/axe, Web Interface Guidelines, WCAG 2.2):

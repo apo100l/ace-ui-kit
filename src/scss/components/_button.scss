@@ -4,6 +4,8 @@
 // .ak-btn--primary              the one filled action per screen (near-black, or the theme's)
 // .ak-btn--ghost                tertiary: text only
 // .ak-btn--danger               destructive: negative colour, outlined
+// .ak-btn--danger-quiet         destructive in a repeated place (a delete icon on every table row):
+//                               neutral until hover / focus, then negative — a column of red doesn't shout
 // .ak-btn--sm | --lg            28 / 32 / 40px; controls in one row share one height
 // .ak-btn--block                full width
 // .ak-btn--icon                 square, icon only — needs aria-label
@@ -22,6 +24,9 @@
   }
   &--danger {
     @include btn.variant(danger);
+  }
+  &--danger-quiet {
+    @include btn.variant(danger-quiet);
   }
   &--sm {
     @include btn.size(sm);

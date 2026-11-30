@@ -73,3 +73,61 @@ export const NumbersAndMissing: StoryObj = {
         <tr><td class="ak-table__primary">Подписка</td><td class="ak-num">0</td><td class="ak-num">0,00%</td><td class="ak-num"><span class="ak-dash" aria-label="нет данных"></span></td></tr>
       </tbody></table></div></div></section>`)
 };
+
+// Server-rendered list (smart-ek): sorting and paging by links, inline row actions, header sticking
+// under the page's top bar.
+const ROWS = [
+  { id: 2764, title: 'Промышленные клавиатуры', tags: [], order: 0, date: '07.09.2026 13:50', on: true },
+  { id: 1335, title: 'Почему системные дизайнеры выбирают NSP2340BA24E', tags: ['nuvoton news'], order: 0, date: '21.10.2026 15:31', on: true },
+  { id: 2749, title: 'Аксессуары для монтажа корпусов', tags: ['BAHAR', 'Корпуса'], order: 12, date: '20.08.2026 18:27', on: false }
+];
+const iconBtn = (icon: string, label: string, extra = '') =>
+  `<button type="button" class="ak-btn ak-btn--sm ak-btn--icon${extra}" aria-label="${label}" data-ak-tooltip>${ic(icon)}</button>`;
+
+export const ServerList: StoryObj = {
+  name: 'Server-rendered list (link sort, per page, inline actions)',
+  parameters: {
+    docs: {
+      description: {
+        story: [
+          'Sorting and paging are links (`?sort=&dir=`, `?per_page=`), so `th > a` gets the same look as `th > button`.',
+          '`.ak-table-wrap--page-sticky` keeps the header under the fixed top bar while the page scrolls (from md up; `--ak-sticky-top` moves it).',
+          'Row actions are icon buttons with `aria-label` + `data-ak-tooltip`; the delete one is `.ak-btn--danger-quiet` — neutral until hover or focus.',
+          'Also: `.ak-table__id`, `.ak-nowrap` + `.ak-tabular` for dates, `.ak-badge--code` for shortcodes, `.ak-tags` under a title, `.ak-per-page` and `.ak-table-footer__end` in the footer.'
+        ].join('\n\n')
+      }
+    }
+  },
+  render: () =>
+    h(`<section class="ak-card"><div class="ak-card__body ak-card__body--flush">
+      <div class="ak-table-wrap ak-table-wrap--page-sticky"><table class="ak-table">
+        <thead><tr>
+          <th class="ak-table__id ak-num"><a href="#">ID</a></th>
+          <th class="ak-table__primary">Название</th>
+          <th class="ak-num"><a href="#">Порядок</a></th>
+          <th>Код вставки</th>
+          <th class="ak-nowrap" aria-sort="descending"><a href="#">Изменено</a></th>
+          <th>Статус</th>
+          <th class="ak-table__actions"><span class="ak-sr-only">Действия</span></th>
+        </tr></thead>
+        <tbody>${ROWS.map(
+          (r) => `<tr>
+            <td class="ak-table__id ak-num">${r.id}</td>
+            <td class="ak-table__primary"><a href="#">${r.title}</a>${r.tags.length ? `<small class="ak-tags">${r.tags.map((t) => `<span class="ak-badge">${t}</span>`).join('')}</small>` : ''}</td>
+            <td class="ak-num">${r.order}</td>
+            <td><code class="ak-badge ak-badge--code">@block[list=${r.id}]</code></td>
+            <td class="ak-nowrap ak-tabular"><time title="Создано: ${r.date}">${r.date}</time></td>
+            <td>${r.on ? '<span class="ak-badge ak-badge--dot ak-badge--positive">Опубликовано</span>' : '<span class="ak-badge ak-badge--dot">Скрыто</span>'}</td>
+            <td class="ak-table__actions">${iconBtn('external-link', 'Открыть на сайте')}${iconBtn('pencil', 'Редактировать')}${iconBtn('copy', 'Копировать')}${iconBtn('trash-2', 'Удалить', ' ak-btn--danger-quiet')}</td>
+          </tr>`
+        ).join('')}</tbody>
+      </table></div>
+      <div class="ak-table-footer">
+        <span class="ak-total">1–3 из 230</span>
+        <div class="ak-table-footer__end">
+          <nav class="ak-per-page" aria-label="Строк на странице"><span>Показывать по</span><span aria-current="true">100</span><a href="#">200</a><a href="#">500</a></nav>
+          <nav aria-label="Страницы"><ul class="ak-pagination"><li><span aria-disabled="true">‹</span></li><li><span aria-current="page">1</span></li><li><a href="#">2</a></li><li><a href="#">3</a></li><li><a href="#" aria-label="Следующая страница">›</a></li></ul></nav>
+        </div>
+      </div>
+    </div></section>`)
+};
