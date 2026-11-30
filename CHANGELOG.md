@@ -13,6 +13,9 @@
 - **`ace` palette rebuilt on Ace Admin v3 colours**, light and dark: blue top bar with a darker brand
   cell, light grey sidebar with a white active item, white work area, blue page titles; in compat — coloured
   buttons, sidebar shortcuts and solid status labels. It no longer switches the font or the radii.
+- **Sign-in screen `ak-auth`**: a card split in two — a picture with brand, place and photo credit on the
+  left (fades in when loaded, hidden under 768px), the form on the right; page background
+  `--ak-auth-bg` (a blue gradient in the Ace palette).
 - Compat: CodeMirror follows the kit surface, with readable syntax colours in dark mode.
 - Storybook: separate *Palette* and *Mode* toolbar switches; the example screens have the toggle.
 

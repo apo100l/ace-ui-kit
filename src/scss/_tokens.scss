@@ -73,6 +73,8 @@
   --ak-page-title-weight: 600;
   --ak-card-shadow: none;
   --ak-th-weight: 400;
+  --ak-auth-bg: var(--ak-color-ground); // sign-in page background
+  --ak-auth-media-bg: #262c36; // picture half before / without a picture
 
   // ---- Type: one grotesk with tabular figures and Cyrillic (the host loads the face)
   --ak-font-family: 'Golos Text Variable', 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -214,6 +216,7 @@
   --ak-th-weight: 600;
 }
 :root[data-ak-theme='ace']:not([data-ak-mode='dark']) {
+  --ak-auth-bg: linear-gradient(to bottom, #6aa8ce 0%, #2c4e8c 100%);
   --ak-color-ground: #e4e6e9;
   --ak-color-border: #e0e5e8;
   --ak-color-link: #2564a9;
@@ -231,6 +234,7 @@
   --ak-card-shadow: 0 2px 4px rgb(0 0 0 / 7.5%);
 }
 :root[data-ak-theme='ace'][data-ak-mode='dark'] {
+  --ak-auth-bg: linear-gradient(to bottom, #10243d 0%, #05080d 100%);
   --ak-color-primary: #3b8fd9;
   --ak-color-primary-hover: #2c86d1;
   --ak-topbar-brand-bg: #143a61;
