@@ -1,0 +1,73 @@
+// The signed-in user at the top of the sidebar: initials avatar, name, an action line.
+//   <div class="ak-sidebar-profile">
+//     <a class="ak-sidebar-profile__link" href="/admin/users/1/edit/">
+//       <span class="ak-sidebar-profile__avatar" aria-hidden="true">АП</span>
+//       <span class="ak-sidebar-profile__text">
+//         <span class="ak-sidebar-profile__name">Александр Апостол</span>
+//         <span class="ak-sidebar-profile__hint">Редактировать профиль</span>
+//       </span>
+//     </a>
+//   </div>
+// Works in .ak-sidebar and in the legacy #sidebar.
+
+.ak-sidebar-profile {
+  padding: var(--ak-space-3);
+  border-bottom: 1px solid var(--ak-color-border);
+  background: var(--ak-color-ground);
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: var(--ak-space-3);
+    padding: var(--ak-space-2);
+    border-radius: var(--ak-radius-card);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      background-color var(--ak-duration-fast) ease,
+      box-shadow var(--ak-duration-fast) ease;
+
+    &:hover {
+      background: var(--ak-color-surface);
+      box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+      color: inherit;
+      text-decoration: none;
+    }
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--ak-focus-ring);
+    }
+  }
+  &__avatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ak-avatar-bg);
+    color: #fff;
+    font-size: var(--ak-font-size-md);
+    font-weight: var(--ak-font-weight-semibold);
+    letter-spacing: 0.02em;
+  }
+  &__text {
+    display: grid;
+    flex: 1;
+    gap: 2px;
+    min-width: 0;
+  }
+  &__name {
+    overflow: hidden;
+    color: var(--ak-color-text);
+    font-size: var(--ak-font-size-md);
+    font-weight: var(--ak-font-weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &__hint {
+    color: var(--ak-color-muted);
+    font-size: var(--ak-font-size-xs);
+  }
+}

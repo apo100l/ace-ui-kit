@@ -23,6 +23,18 @@ const preview: Preview = {
         dynamicTitle: true
       }
     },
+    nav: {
+      description: 'Legacy sidebar look (data-ak-nav on <html>)',
+      toolbar: {
+        title: 'Nav',
+        icon: 'sidebar',
+        items: [
+          { value: 'pills', title: 'Pills (default)' },
+          { value: 'rows', title: 'Rows (apo100l.cms)' }
+        ],
+        dynamicTitle: true
+      }
+    },
     mode: {
       description: 'Light / dark (data-ak-mode on <html>)',
       toolbar: {
@@ -36,11 +48,13 @@ const preview: Preview = {
       }
     }
   },
-  initialGlobals: { theme: 'neutral', mode: 'light' },
+  initialGlobals: { theme: 'neutral', mode: 'light', nav: 'pills' },
   decorators: [
     (story, context) => {
-      const { theme, mode } = context.globals as { theme: string; mode: string };
+      const { theme, mode, nav } = context.globals as { theme: string; mode: string; nav: string };
       const root = document.documentElement;
+      if (nav === 'rows') root.dataset.akNav = 'rows';
+      else delete root.dataset.akNav;
       if (theme === 'ace') root.dataset.akTheme = 'ace';
       else delete root.dataset.akTheme;
       if (mode === 'dark') root.dataset.akMode = 'dark';

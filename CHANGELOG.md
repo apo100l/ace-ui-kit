@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.0 — 2026-11-30
+
+The apo100l.cms sidebar look, opt-in:
+
+- Compat: `<html data-ak-nav="rows">` — legacy sidebar navigation as edge-to-edge rows with hairlines
+  between them, the current page as a pale blue band with link-blue semibold text
+  (`--ak-nav-rows-active-bg` / `-fg`), submenus on the ground tone indented under the parent's text,
+  the sidebar on the surface tone. Any palette and mode; the default stays the grey pills.
+- `.ak-sidebar-profile` — the signed-in user at the top of the sidebar: initials avatar
+  (`--ak-avatar-bg`, white text ≥ 4.5:1 in every palette and mode), name, an action line. Works in
+  `.ak-sidebar` and in the legacy `#sidebar`.
+- Storybook: a **Nav** toolbar switch and Legacy compat / Sidebar.
+
 ## 0.5.0 — 2026-11-30
 
 Phones and tablets for legacy Ace markup:

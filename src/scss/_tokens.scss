@@ -33,6 +33,7 @@
   --ak-color-primary-hover: #000000;
   --ak-color-on-primary: #ffffff;
   --ak-color-accent: #2f6fd6; // one hue: data, links, focus — never chrome fills
+  --ak-avatar-bg: #2563eb; // initials avatar fill: white text 5.2:1 in every mode
   --ak-color-link: #1f5fc4;
 
   // ---- Status: text colours pass 4.5:1; pills are pale tint + dark ink of the same hue
@@ -206,6 +207,7 @@
   --ak-color-primary-hover: #1f66a6;
   --ak-color-on-primary: #ffffff;
   --ak-color-accent: #2878bc;
+  --ak-avatar-bg: #2878bc;
   --ak-topbar-brand-bg: #2166ac;
   --ak-topbar-bg: #2470bd;
   --ak-topbar-fg: #ffffff;

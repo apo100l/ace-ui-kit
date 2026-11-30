@@ -17,4 +17,5 @@
 @use 'layout';
 @use 'utilities';
 @use 'theme-ace';
+@use 'nav-rows'; // after theme-ace: <html data-ak-nav="rows"> overrides the palette's nav look
 @use 'plugins';

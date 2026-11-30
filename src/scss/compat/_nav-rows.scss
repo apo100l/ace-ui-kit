@@ -1,0 +1,76 @@
+// Sidebar navigation as full-width rows (the apo100l.cms admin look), opt-in with
+// <html data-ak-nav="rows">. Works with any palette and mode:
+//   - rows edge to edge with a hairline between them, no rounded pills;
+//   - the current page: a pale blue band, link-blue semibold text (--ak-nav-rows-active-*);
+//   - submenus on the ground tone, indented under the parent's text;
+//   - the sidebar on the surface tone.
+// Pairs with .ak-sidebar-profile (components/_sidebar-profile.scss) in place of shortcut buttons.
+
+:root[data-ak-nav='rows'] {
+  --ak-nav-rows-active-bg: var(--ak-color-info-bg);
+  --ak-nav-rows-active-fg: var(--ak-color-link);
+
+  .sidebar {
+    padding: 0;
+    background: var(--ak-color-surface);
+  }
+
+  .nav-list {
+    padding: 0;
+
+    > li {
+      margin: 0;
+    }
+    > li > a,
+    .submenu > li > a {
+      gap: var(--ak-space-3);
+      min-height: 44px;
+      padding: var(--ak-space-3) var(--ak-space-4);
+      border-bottom: 1px solid var(--ak-color-rule);
+      border-radius: 0;
+
+      &:hover {
+        background: var(--ak-color-raised);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--ak-color-accent);
+        outline-offset: -2px;
+      }
+    }
+    > li.active > a,
+    .submenu > li.active > a {
+      background: var(--ak-nav-rows-active-bg);
+      color: var(--ak-nav-rows-active-fg);
+      font-weight: var(--ak-font-weight-semibold);
+      box-shadow: none;
+
+      > .fa:first-child,
+      > [class^='icon-']:first-child {
+        color: var(--ak-nav-rows-active-fg);
+      }
+    }
+    // child rows: shorter, indented under the parent's text (row padding + icon + gap)
+    .submenu > li > a {
+      min-height: 36px;
+      padding: var(--ak-space-2) var(--ak-space-4) var(--ak-space-2) calc(var(--ak-space-4) + 16px + var(--ak-space-3));
+      color: var(--ak-sidebar-fg);
+    }
+    // the open group of the current page stays a plain row
+    > li.active.open > a:has(+ .submenu) {
+      background: none;
+      color: var(--ak-sidebar-fg);
+      font-weight: var(--ak-font-weight-regular);
+    }
+  }
+
+  .submenu {
+    margin: 0;
+    padding: 0;
+    background: var(--ak-color-ground);
+
+  }
+
+  .sidebar-collapse {
+    margin: 0;
+  }
+}

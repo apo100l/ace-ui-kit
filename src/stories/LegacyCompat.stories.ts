@@ -150,3 +150,39 @@ export const TabsAndAlerts: StoryObj = {
       </div>
     </div>`)
 };
+
+export const Sidebar: StoryObj = {
+  name: 'Sidebar (pills / rows)',
+  parameters: {
+    docs: {
+      description: {
+        story: [
+          'The legacy `#sidebar` with `.ak-sidebar-profile` on top. Switch **Nav** in the toolbar: `pills` (default) or `rows` — `<html data-ak-nav="rows">`, the apo100l.cms look: edge-to-edge rows with hairlines, the current page as a pale blue band, submenus on the ground tone.',
+          'Under 992px the sidebar is a drawer opened by `.menu-toggler` (see the compat JS `bindDrawer`).'
+        ].join('\n\n')
+      }
+    }
+  },
+  render: () =>
+    h(`<div style="position:relative;height:560px;max-width:320px;border:1px solid var(--ak-color-border)">
+      <nav class="sidebar" style="position:absolute;inset:0;width:100%;transform:none;visibility:visible" aria-label="Разделы">
+        <div class="ak-sidebar-profile"><a class="ak-sidebar-profile__link" href="#">
+          <span class="ak-sidebar-profile__avatar" aria-hidden="true">АА</span>
+          <span class="ak-sidebar-profile__text"><span class="ak-sidebar-profile__name">Александр Апостол</span><span class="ak-sidebar-profile__hint">Редактировать профиль</span></span>
+        </a></div>
+        <ul class="nav nav-list">
+          <li><a href="#"><i class="fa fa-home"></i><span class="menu-text">Главная</span></a></li>
+          <li><a href="#"><i class="fa fa-send"></i><span class="menu-text">Запросы через формы</span></a></li>
+          <li class="active open"><a href="#" role="button" aria-expanded="true" class="dropdown-toggle"><i class="fa fa-list-alt"></i><span class="menu-text">Страницы</span><b class="arrow fa fa-angle-down"></b></a>
+            <ul class="submenu" style="display:block">
+              <li><a href="#">Новости</a></li>
+              <li><a href="#">Продукция</a></li>
+              <li class="active"><a href="#" aria-current="page">Статические страницы</a></li>
+            </ul>
+          </li>
+          <li><a href="#" role="button" aria-expanded="false" class="dropdown-toggle"><span class="menu-text">Витрины</span><b class="arrow fa fa-angle-down"></b></a></li>
+          <li><a href="#"><i class="fa fa-users"></i><span class="menu-text">Пользователи</span></a></li>
+        </ul>
+      </nav>
+    </div>`)
+};
