@@ -42,6 +42,8 @@ export function bindAce(root: ParentNode = document): void {
   root.querySelectorAll<HTMLElement>('.ace-spinner').forEach(initSpinner);
   if (bound) return;
   bound = true;
+  // tells compat.css that submenus follow the .open class (legacy Ace scripts slide them instead)
+  document.documentElement.setAttribute('data-ak-ace-nav', '');
 
   // open the group that contains the current page
   document.querySelectorAll<HTMLElement>('.nav-list > li').forEach((item) => {

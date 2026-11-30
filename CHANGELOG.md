@@ -16,6 +16,9 @@
 - **Sign-in screen `ak-auth`**: a card split in two — a picture with brand, place and photo credit on the
   left (fades in when loaded, hidden under 768px), the form on the right; page background
   `--ak-auth-bg` (a blue gradient in the Ace palette).
+- Compat: sidebar submenus no longer open via `.open` alone — legacy Ace scripts slide them with jQuery,
+  and the CSS rule made the first click close them. The kit's own `initCompat({ ace: true })` marks
+  `<html data-ak-ace-nav>` and keeps the class-driven behaviour.
 - Compat: CodeMirror follows the kit surface, with readable syntax colours in dark mode.
 - Storybook: separate *Palette* and *Mode* toolbar switches; the example screens have the toggle.
 

@@ -276,7 +276,10 @@ body:has(> * > .navbar) {
   padding: 0 0 0 var(--ak-space-6);
   list-style: none;
 
-  .open > & {
+  // Ace's own scripts open submenus with jQuery slideToggle() right after toggling .open — if CSS also
+  // showed .open > .submenu, the first click would slide it shut. Only the kit's Ace behaviour
+  // (initCompat({ ace: true }), which marks <html data-ak-ace-nav>) relies on the class.
+  :root[data-ak-ace-nav] .open > & {
     display: block;
   }
   > li > a {
