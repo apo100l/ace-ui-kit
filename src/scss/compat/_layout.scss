@@ -365,14 +365,98 @@ body:has(> * > .navbar) {
   }
 }
 
-// ---- narrow screens: the sidebar folds above the content
+// ---- the drawer toggle (js/compat/drawer.ts): only under md, first thing in the top bar
+//   <button type="button" class="menu-toggler" data-ak-sidebar-toggle aria-controls="sidebar"
+//           aria-expanded="false" aria-label="Меню"><i class="fa fa-bars" aria-hidden="true"></i></button>
+.menu-toggler {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 0 0 var(--ak-space-2);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ak-radius-control);
+  background: none;
+  color: var(--ak-topbar-fg);
+  font-size: 18px;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ak-topbar-hover);
+  }
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ak-focus-ring);
+  }
+  // Ace 1.x drew three bars with .menu-text::before; the kit uses the icon inside instead
+  > .menu-text {
+    display: none;
+  }
+}
+
+// ---- narrow screens: the sidebar is a drawer over the content, opened by .menu-toggler
 @include bp.down(md) {
+  .menu-toggler {
+    display: inline-flex;
+  }
+  .navbar-container {
+    padding-right: var(--ak-space-2);
+  }
+  .navbar-header:first-child {
+    min-width: 0;
+    padding: 0 var(--ak-space-2);
+  }
+  .navbar-header {
+    min-width: 0;
+  }
+  .ace-nav > li > a {
+    padding: 0 var(--ak-space-2);
+  }
+  .user-info {
+    max-width: 120px;
+  }
+
   .sidebar {
-    position: static;
-    width: 100%;
-    max-height: none;
+    z-index: var(--ak-z-fixed);
+    width: min(var(--ak-sidebar-width), 85vw);
     border-right: 0;
-    border-bottom: 1px solid var(--ak-color-border);
+    background: var(--ak-color-surface);
+    box-shadow: var(--ak-shadow-dialog);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform var(--ak-duration-slow) var(--ak-ease-out),
+      visibility var(--ak-duration-slow);
+  }
+  .sidebar.display {
+    transform: none;
+    visibility: visible;
+    // visible at once on open (focus moves inside right away), hidden only after the slide on close
+    transition:
+      transform var(--ak-duration-slow) var(--ak-ease-out),
+      visibility 0s;
+  }
+  // backdrop under the drawer; a click on it closes the drawer (handled in JS)
+  .main-container::before {
+    position: fixed;
+    inset: var(--ak-topbar-height) 0 0;
+    z-index: calc(var(--ak-z-fixed) - 1);
+    background: var(--ak-color-overlay);
+    opacity: 0;
+    pointer-events: none;
+    content: '';
+    transition: opacity var(--ak-duration-slow) ease;
+  }
+  :root[data-ak-sidebar-open] {
+    overflow: hidden;
+
+    .main-container::before {
+      opacity: 1;
+      pointer-events: auto;
+    }
   }
   .main-content,
   .sidebar.menu-min ~ .main-content {

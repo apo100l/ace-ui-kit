@@ -305,6 +305,9 @@
   .ak-app[data-sidebar-open] .ak-sidebar {
     transform: none;
     visibility: visible;
+    transition:
+      transform var(--ak-duration-slow) var(--ak-ease-out),
+      visibility 0s;
   }
   .ak-main {
     padding: var(--ak-space-3) var(--ak-space-4) var(--ak-space-8);

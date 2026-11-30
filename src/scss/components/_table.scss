@@ -18,6 +18,9 @@
 // .ak-table--compact: 36px rows. .ak-muted / .ak-dash for secondary text and missing values.
 
 .ak-table-wrap {
+  // positioned, so absolutely placed bits inside (.ak-sr-only headers) stay in the scroll box instead of
+  // widening the page — on phones that stretched the layout viewport and the fixed top bar with it
+  position: relative;
   width: 100%;
   overflow-x: auto;
 

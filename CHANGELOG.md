@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0 — 2026-11-30
+
+Phones and tablets for legacy Ace markup:
+
+- Compat: under md (992px) `#sidebar.sidebar` is a drawer over the content instead of a block above it.
+  A `.menu-toggler` / `[data-ak-sidebar-toggle]` button (shown only under md) opens it; a backdrop,
+  page scroll lock, focus moved into the drawer; Escape (focus back to the toggle), a click outside or
+  widening the window closes it. JS: `bindDrawer()`, on by default in `initCompat()` (`drawer: false`
+  to opt out).
+- Compat: the top bar fits a phone — the brand cell drops its sidebar width, tighter nav items,
+  `.user-info` up to 120px.
+- `.ak-table-wrap` is positioned: absolutely placed bits inside (`.ak-sr-only` headers) widened the
+  page on phones, and the fixed top bar stretched with it.
+- Drawers (`.ak-sidebar` and the compat one) become visible at once on open, so focus can move in.
+
 ## 0.4.0 — 2026-11-30
 
 Table pieces for server-rendered lists, moved up from smart-ek's admin:
