@@ -5,15 +5,19 @@
 
 ## Статус и следующие шаги
 
-_Обновлено 2026-12-01, выпущена **0.2.1**, готовится **0.3.0** (палитра Ace v3, тёмный режим с cookie)._
+_Обновлено 2026-11-30, выпущена **0.3.0**; smart-ek работает на kit в проде._
 
 Готово: этапы 0, 1, 2 и 3 (в kit), выпуск 0.2.0. Kit: токены и темы (`dark`, `ace`), компоненты (кнопки, бейджи, alert, карточка, формы,
 таблица, модалка, меню, вкладки, каркас), иконки Lucide, compat-слой CSS + JS вместо Ace/Bootstrap 3,
 toast, tooltip, загрузка файла, Storybook на GitHub Pages, публикация в npm через trusted publishing.
 
-Этап 5 в работе: ветка smart-ek `feature/admin-ace-ui-kit` — Ace/Bootstrap убраны, админка на compat-слое,
-палитра `ace`, переключатель тёмной темы в шапке (cookie `ak-mode`). Осталось: выпустить kit 0.3.0 и
-поднять его в smart-ek, PR в `main`, деплой `scripts/deploy.sh --frontend-admin`.
+Этап 5 выложен в прод 2026-11-30 (smart-ek PR #97, выкладка `20261130-212345-4ffe294`): Ace/Bootstrap
+убраны, админка на compat-слое, палитра `ace`, переключатель тёмной темы (cookie `ak-mode`), новая страница
+входа `ak-auth` со случайным фото России, бренд входа в `cms.admin.brand`. Откат:
+`bash scripts/deploy.sh --rollback` в smart-ek.
+
+Дальше: переписать партиалы `app/@views/admin/common/*` на компоненты `ak-*` (по примерам
+*Examples/Screens*), затем подключить kit в другие админки на этой CMS (inside-tv, vostok).
 
 Исходный план этапа 5:
 
