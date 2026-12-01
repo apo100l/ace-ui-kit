@@ -64,3 +64,65 @@ export const InputGroupAndStepper: StoryObj = {
       <div class="ak-field"><label class="ak-label" for="f-search">Поиск (тулбар)</label><input class="ak-input ak-input--sm" id="f-search" type="search" placeholder="Название или URL"></div>
     </div>`)
 };
+
+const vendors = ['Analog Devices', 'Espressif', 'Infineon', 'Microchip', 'Nexperia', 'Nuvoton', 'NXP', 'onsemi', 'Renesas', 'ROHM', 'STMicroelectronics', 'Texas Instruments', 'Toshiba', 'Vishay', 'Winbond'];
+const opts = (list: string[], selected: string[] = []) =>
+  list.map((v) => `<option value="${v}"${selected.includes(v) ? ' selected' : ''}>${v}</option>`).join('');
+
+export const Combobox: StoryObj = {
+  name: 'Combobox (select with search)',
+  parameters: {
+    docs: {
+      description: {
+        story: [
+          '`<select data-ak-combobox>` — a native select enhanced by `init()`: type to filter, ↓/↑ and Enter to choose, Escape to close. The select stays in the form and posts the value; its `id` moves to the text input, so `<label for>` keeps working.',
+          '',
+          '- `multiple` — chosen values become chips; Backspace in the empty input removes the last one.',
+          '- `data-ak-combobox="tags"` — the user can add their own value (Enter or «,»).',
+          '- `<optgroup>` — group headings; `data-ak-description` on an option — a muted second line.',
+          '- Changed the select from code? Dispatch `change` on it or call `refreshCombobox(select)`.'
+        ].join('\n')
+      }
+    }
+  },
+  render: () =>
+    h(`<div class="ak-form" style="max-width:480px">
+      <div class="ak-field"><label class="ak-label" for="cb-parent">Родительский пункт</label>
+        <select id="cb-parent" data-ak-combobox><option value="0">Нет</option><option value="1" selected>О компании</option><option value="2">Продукция</option><option value="3">Новости</option><option value="4">Контакты</option></select></div>
+      <div class="ak-field"><label class="ak-label" for="cb-type">Тип блока</label>
+        <select id="cb-type" data-ak-combobox>
+          <optgroup label="Витрины"><option value="showcase">Витрина</option><option value="list" data-ak-description="во всю длину с содержимым">Список</option></optgroup>
+          <optgroup label="Формы"><option value="form">Форма заявки</option><option value="custom" data-ak-description="тексты письма — из блока">Произвольная форма</option></optgroup>
+        </select></div>
+      <div class="ak-field"><label class="ak-label" for="cb-vendors">Производители</label>
+        <select id="cb-vendors" name="vendors[]" multiple data-ak-combobox aria-describedby="cb-vendors-hint">${opts(vendors, ['Nuvoton', 'Renesas'])}</select>
+        <p class="ak-hint" id="cb-vendors-hint">Начните вводить название</p></div>
+      <div class="ak-field"><label class="ak-label" for="cb-emails">E-mails для уведомлений</label>
+        <select id="cb-emails" name="emails[]" multiple data-ak-combobox="tags" data-placeholder="Введите адрес и нажмите Enter"><option selected>sales@example.ru</option></select></div>
+      <div class="ak-field"><label class="ak-label" for="cb-off">Шаблон</label>
+        <select id="cb-off" data-ak-combobox disabled aria-describedby="cb-off-hint"><option>Статические страницы</option></select>
+        <p class="ak-hint" id="cb-off-hint">Задаётся типом страницы</p></div>
+    </div>`)
+};
+
+export const DateField: StoryObj = {
+  name: 'Date',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`input[data-ak-date]` in an `.ak-input-group` with a `[data-ak-date-open]` button: the field keeps the site format (`dd.mm.yyyy` by default, or the format in `data-ak-date`), the button and Alt+↓ open the browser calendar. Typed «1.2.26» becomes «01.02.2026».'
+      }
+    }
+  },
+  render: () =>
+    h(`<div class="ak-form" style="max-width:320px">
+      <div class="ak-field"><label class="ak-label" for="d-start">Дата публикации</label>
+        <div class="ak-input-group"><input class="ak-input" id="d-start" value="16.10.2026" data-ak-date inputmode="numeric" autocomplete="off" aria-describedby="d-start-hint">
+          <button type="button" class="ak-btn ak-btn--icon" data-ak-date-open aria-label="Выбрать дату">${ic('calendar')}</button></div>
+        <p class="ak-hint" id="d-start-hint">дд.мм.гггг</p></div>
+      <div class="ak-field"><label class="ak-label" for="d-end">Дата окончания</label>
+        <div class="ak-input-group"><input class="ak-input" id="d-end" data-ak-date inputmode="numeric" autocomplete="off">
+          <button type="button" class="ak-btn ak-btn--icon" data-ak-date-open aria-label="Выбрать дату">${ic('calendar')}</button></div></div>
+    </div>`)
+};

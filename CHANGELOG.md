@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.9.0 — 2026-12-01
+
+Form controls that replace select2 and bootstrap-datepicker in smart-ek (no jQuery):
+
+- Combobox — `<select data-ak-combobox>`: the native select is enhanced by `init()` (or `comboboxes()`)
+  with a search field, a listbox popover in the top layer (not clipped by dialogs or scrolling cards,
+  flips up near the bottom of the screen), `<optgroup>` headings and a muted second line from
+  `data-ak-description` on an option. `multiple` shows the values as chips (Backspace removes the last
+  one), `data-ak-combobox="tags"` also lets the user add values (Enter or «,»). The select stays in the
+  form and posts the value; its `id` moves to the text input so `<label for>` keeps working;
+  `aria-describedby` / `aria-invalid` / `required` move with it. ARIA combobox pattern with
+  `aria-activedescendant`; ↓/↑, Enter, Escape (doesn't close a surrounding dialog), Alt+↓/↑.
+  After changing the select from code dispatch `change` or call `refreshCombobox(select)`.
+- Date — `input[data-ak-date]` in an `.ak-input-group` with a `[data-ak-date-open]` button: the field
+  keeps the site format (`dd.mm.yyyy` by default, or the format in `data-ak-date`) and opens the
+  browser's own calendar (a hidden `<input type="date">` under the field, so the picker appears right
+  below it); Alt+↓ opens it from the keyboard. Typed dates are tidied on change («1.2.26»,
+  «01022026» → «01.02.2026»). `dates()`, `openDatePicker()`, `parseDate()`, `formatDate()` are exported.
+- Storybook: Components / Form → Combobox, Date.
+
 ## 0.8.0 — 2026-12-01
 
 Overview numbers and trends, moved up from smart-ek's monitoring dashboard:

@@ -1,0 +1,237 @@
+@use '../mixins/form';
+@use '../mixins/menu';
+
+// Combobox over a native <select data-ak-combobox> (js/combobox.ts builds the markup):
+// .ak-combobox > select (hidden, posts the value) + .ak-combobox__control (chips + input) + .ak-combobox__list
+// Same frame and height as .ak-input; chips are 4px-radius (docs/PRINCIPLES.md §3), the list is a popover.
+
+.ak-combobox {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  // the native select stays focusable for constraint validation only
+  > select {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.ak-combobox__control {
+  @include form.control-frame;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ak-space-1);
+  min-height: var(--ak-control-height-lg);
+  padding: 3px var(--ak-space-8) 3px var(--ak-space-3);
+  cursor: text;
+
+  .ak-combobox--multiple & {
+    padding-left: var(--ak-space-1);
+  }
+  .is-disabled & {
+    background: var(--ak-color-raised);
+    color: var(--ak-color-muted);
+    cursor: not-allowed;
+  }
+  // the hidden select carries the server's invalid state too
+  .ak-combobox:has(> select[aria-invalid='true']) & {
+    border-color: var(--ak-color-negative);
+  }
+}
+
+.ak-combobox__input {
+  flex: 1 1 64px;
+  min-width: 64px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  text-overflow: ellipsis;
+
+  .ak-combobox--multiple & {
+    padding-left: var(--ak-space-2);
+  }
+  &::placeholder {
+    color: var(--ak-color-faint);
+    opacity: 1;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.ak-combobox__chevron {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 7px;
+  height: 7px;
+  margin-top: -5px;
+  border-right: 1.5px solid var(--ak-color-muted);
+  border-bottom: 1.5px solid var(--ak-color-muted);
+  transform: rotate(45deg);
+  transition: transform var(--ak-duration-fast) ease;
+  pointer-events: none;
+
+  .is-open & {
+    margin-top: -1px;
+    transform: rotate(-135deg);
+  }
+}
+
+.ak-combobox__chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 28px;
+  padding-left: var(--ak-space-2);
+  border-radius: var(--ak-radius-chip);
+  background: var(--ak-color-raised);
+  font-size: var(--ak-font-size-sm);
+  line-height: 1.3;
+}
+.ak-combobox__chip-label {
+  min-width: 0;
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+}
+.ak-combobox__chip-remove {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ak-radius-chip);
+  background: none;
+  color: var(--ak-color-muted);
+  font: inherit;
+  font-size: var(--ak-font-size-lg);
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ak-color-text);
+  }
+  &:disabled {
+    display: none;
+  }
+}
+
+// ---- list (popover; position and width from JS)
+.ak-combobox__list {
+  @include menu.panel;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &[popover] {
+    inset: auto;
+  }
+}
+.ak-combobox__option {
+  @include menu.item;
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  min-height: var(--ak-control-height);
+  padding-top: 6px;
+  padding-right: var(--ak-space-8);
+  padding-bottom: 6px;
+  white-space: normal;
+
+  &:hover {
+    background: none;
+  }
+  &.is-active {
+    background: var(--ak-color-raised);
+  }
+  &[aria-selected='true'] {
+    font-weight: var(--ak-font-weight-medium);
+
+    // tick on the right
+    &::after {
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      width: 5px;
+      height: 10px;
+      margin-top: -7px;
+      border-right: 2px solid var(--ak-color-text);
+      border-bottom: 2px solid var(--ak-color-text);
+      transform: rotate(45deg);
+      content: '';
+    }
+  }
+  &[aria-disabled='true'] {
+    color: var(--ak-color-faint);
+    cursor: default;
+  }
+  &--create {
+    color: var(--ak-color-link);
+  }
+  &[hidden] {
+    display: none;
+  }
+}
+.ak-combobox__option-description {
+  color: var(--ak-color-muted);
+  font-size: var(--ak-font-size-sm);
+  font-weight: var(--ak-font-weight-regular);
+}
+.ak-combobox__group {
+  &[hidden] {
+    display: none;
+  }
+  // a rule between visible groups only (filtering hides whole groups)
+  &:not([hidden]) ~ &:not([hidden]) {
+    margin-top: var(--ak-space-1);
+    padding-top: var(--ak-space-1);
+    border-top: 1px solid var(--ak-color-border);
+  }
+}
+.ak-combobox__group-label {
+  padding: var(--ak-space-2) var(--ak-space-3) var(--ak-space-1);
+  color: var(--ak-color-muted);
+  font-size: var(--ak-font-size-sm);
+}
+.ak-combobox__empty {
+  padding: var(--ak-space-2) var(--ak-space-3);
+  color: var(--ak-color-muted);
+  font-size: var(--ak-font-size-md);
+}
+
+// ---- date field (js/date.ts): the native date input sits under the text one, invisible,
+// so its picker opens right below the field
+.ak-date {
+  position: relative;
+}
+.ak-date__native {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
