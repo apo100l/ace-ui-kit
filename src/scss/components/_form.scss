@@ -13,6 +13,7 @@
 // .ak-input-group > .ak-input + .ak-input-group__addon | .ak-btn
 // .ak-check (checkbox / radio row) · .ak-switch (input[type=checkbox][role=switch])
 // .ak-stepper > button[data-ak-step="-1"] + input[type=number] + button[data-ak-step="1"]
+// select[data-ak-combobox] and input[data-ak-date] — components/_combobox.scss, js/combobox.ts, js/date.ts
 // .ak-form — vertical rhythm: 16px between fields, 24px between sections
 
 .ak-form {
