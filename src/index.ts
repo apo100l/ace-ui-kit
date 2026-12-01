@@ -3,6 +3,7 @@ import './scss/index.scss';
 export { init } from './js/init';
 export type { InitOptions } from './js/init';
 export { dismissible } from './js/dismissible';
+export { copyText } from './js/copy';
 export { closeDialog, openDialog } from './js/dialog';
 export { selectTab } from './js/tabs';
 export { stickyTables } from './js/table';

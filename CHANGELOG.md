@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.7.0 — 2026-12-01
+
+Moved up from smart-ek's edit forms:
+
+- `.ak-page-header--record` — the record header on edit screens, under the section's h1: the record's
+  name at 18px in the text colour, one line with an ellipsis (repeat the name in `title`), status badges
+  and actions never squeezed; from md up the row doesn't wrap, so a long name doesn't push them down.
+- Copy to clipboard: `[data-ak-copy="text"]` copies the attribute, `[data-ak-copy-from="id"]` copies a
+  field's value (or an element's text); a toast «Скопировано: …» confirms (`data-ak-copy-message` to
+  override). Falls back to a hidden textarea when the Clipboard API is refused, then to selecting the
+  field or a warning toast. Bound by `init()`; `copyText(text)` is exported.
+- `.ak-badge--copy` — a badge that is a `<button>`: `copy` cursor, hover tint, focus ring; with
+  `--code` it keeps the mono face. For shortcodes in table columns.
+- Storybook: Badge / Copy on click, Examples / Screens / Edit: block (record header).
+
 ## 0.6.1 — 2026-11-30
 
 - Fix: a `.ak-table-wrap--page-sticky` table wider than its wrap (a 1024–1280px window next to a wide

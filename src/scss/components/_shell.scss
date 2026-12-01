@@ -268,6 +268,34 @@
   margin-left: auto;
 }
 
+// Record header on edit screens — under the section's h1, the record's own name, its status and Save:
+//   <div class="ak-page-header ak-page-header--record">
+//     <h2 class="ak-page-header__title" title="Полное название">Полное название</h2>
+//     <span class="ak-badge ak-badge--dot ak-badge--positive">Опубликована</span>
+//     <div class="ak-page-header__actions"><button class="ak-btn ak-btn--primary">Сохранить</button></div>
+//   </div>
+// Quieter than the h1 (18px, text colour), one line with an ellipsis (repeat the name in `title`);
+// from md up the row never wraps, so a long name doesn't push the status and actions down.
+.ak-page-header--record {
+  .ak-page-header__title {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--ak-color-text);
+    font-size: var(--ak-font-size-xl);
+    font-weight: var(--ak-font-weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  > .ak-badge,
+  .ak-page-header__actions {
+    flex: none;
+  }
+
+  @include bp.up(md) {
+    flex-wrap: nowrap;
+  }
+}
+
 // a stack of blocks with one gap
 .ak-stack {
   display: grid;

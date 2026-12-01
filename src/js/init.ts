@@ -1,3 +1,4 @@
+import { copies } from './copy';
 import { dialogs } from './dialog';
 import { dismissible } from './dismissible';
 import { files } from './file';
@@ -17,12 +18,13 @@ export interface InitOptions {
 
 /**
  * Wires every kit behaviour: dialogs, menus, tabs, steppers, tooltips, file drop zones, the light/dark
- * toggle, the sidebar drawer, page-sticky tables that overflow, dismissible alerts, and shows server-rendered [data-ak-toast] messages.
+ * toggle, the sidebar drawer, copy-to-clipboard buttons, page-sticky tables that overflow, dismissible alerts, and shows server-rendered [data-ak-toast] messages.
  * Handlers are delegated and bound once; calling again (e.g. after injecting HTML) only prepares the
  * new markup inside `root` (roving tabindex, stepper bounds, close buttons).
  */
 export function init({ root = document }: InitOptions = {}): void {
   dialogs();
+  copies();
   menus();
   sidebar();
   tooltips();

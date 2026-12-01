@@ -5,6 +5,9 @@
 //   --dot      a 6px dot before an ink label — for statuses that repeat on many rows
 //   --code     an identifier / shortcode in the mono face
 //   --count    a number on a queue that needs action (round, tabular)
+//   --copy     on a <button>: click copies its code (data-ak-copy, init()) and confirms with a toast —
+//              <button type="button" class="ak-badge ak-badge--code ak-badge--copy" data-ak-copy="@block[slider=7]"
+//                      aria-label="Копировать @block[slider=7]" data-ak-tooltip="Копировать">@block[slider=7]</button>
 // One status mark per row (docs/PRINCIPLES.md §5).
 
 .ak-badge {
@@ -44,5 +47,26 @@
 
   &--count {
     @include badge.count;
+  }
+
+  &--copy {
+    margin: 0;
+    border: 1px solid var(--ak-color-border);
+    font-family: inherit;
+    cursor: copy;
+    transition: background-color var(--ak-transition);
+
+    &.ak-badge--code {
+      font-family: var(--ak-font-mono);
+    }
+    @media (hover: hover) {
+      &:hover {
+        background: color-mix(in srgb, var(--_bg) 88%, var(--ak-color-text));
+      }
+    }
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--ak-focus-ring);
+    }
   }
 }

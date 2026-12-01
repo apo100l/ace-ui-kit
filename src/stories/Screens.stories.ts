@@ -145,3 +145,34 @@ export const EditScreen: StoryObj = {
       </form></dialog>`
     )
 };
+
+export const EditRecordScreen: StoryObj = {
+  name: 'Edit: block (record header)',
+  render: () =>
+    shell(
+      'Слайдеры',
+      `<nav class="ak-breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="#">Панель управления</a></li><li><a href="#">Большой слайдер</a></li><li aria-current="page">Изменить</li></ol></nav>
+      <div class="ak-page-header"><h1 class="ak-page-header__title">Большой слайдер</h1></div>
+      <form onsubmit="return false">
+        <div class="ak-page-header ak-page-header--record">
+          <h2 class="ak-page-header__title" title="Помощь в разработке проектов. Подбор аналогов продукции западных производителей, ушедших с российского рынка.">Помощь в разработке проектов. Подбор аналогов продукции западных производителей, ушедших с российского рынка.</h2>
+          <span class="ak-badge ak-badge--dot ak-badge--positive">Опубликован</span>
+          <div class="ak-page-header__actions"><button class="ak-btn ak-btn--primary">${ic('save')} Сохранить</button></div>
+        </div>
+        <div class="ak-split">
+          <section class="ak-card"><div class="ak-card__body ak-form">
+            <div class="ak-field"><label class="ak-label" for="r-title">Название</label><input class="ak-input" id="r-title" value="Помощь в разработке проектов"></div>
+            <div class="ak-field"><label class="ak-label" for="r-link">Ссылка</label><input class="ak-input" id="r-link" value="/order-custom/"></div>
+          </div></section>
+          <aside class="ak-stack">
+            <section class="ak-card"><header class="ak-card__header"><h3 class="ak-card__title">Свойства</h3></header>
+              <div class="ak-card__body ak-form">
+                <div class="ak-field"><label class="ak-label" for="r-code">Код для вставки</label>
+                  <div class="ak-input-group"><input class="ak-input" id="r-code" value="@block[bigSlider=7]" readonly style="font-family:var(--ak-font-mono)"><button type="button" class="ak-btn ak-btn--icon" data-ak-copy-from="r-code" aria-label="Копировать код" data-ak-tooltip>${ic('copy')}</button></div>
+                  <p class="ak-hint">Вставьте в содержимое страницы — блок выведется на её месте.</p></div>
+              </div></section>
+          </aside>
+        </div>
+      </form>`
+    )
+};
