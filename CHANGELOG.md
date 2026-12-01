@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.0 — 2026-12-01
+
+Overview numbers and trends, moved up from smart-ek's monitoring dashboard:
+
+- `.ak-stats` > `.ak-stat` — stat tiles: label, value (24px semibold), a status badge with a word,
+  meta text, optional `.ak-stat__list`. The tile stays neutral: state is never a coloured tile or
+  stripe, and there is no sparkline inside a KPI tile (PRINCIPLES §3).
+- `.ak-trend` — one series over time in its own panel: a 2px line, the min · avg · max · now summary
+  as text. With `data-ak-trend` and JSON points (`.ak-trend__points`: `[x, y, "label"]` in viewBox
+  units) `init()` adds the hover/keyboard layer: a hairline snapped to the nearest point, a dot, and the
+  point's label in the title row; the plot is focusable (←/→, Home/End, Escape). `trends()` is exported.
+- Token `--ak-color-chart` — the line colour, checked against the chart rules (OKLCH lightness band,
+  ≥ 3:1 on the surface) in every palette and mode: the accent in light and `ace`, `#6399ef` in dark
+  (the dark accent `#6ea2f5` is too light for a data line).
+- Storybook: Components / Stat & Trend.
+
 ## 0.7.0 — 2026-12-01
 
 Moved up from smart-ek's edit forms:

@@ -33,6 +33,8 @@
   --ak-color-primary-hover: #000000;
   --ak-color-on-primary: #ffffff;
   --ak-color-accent: #2f6fd6; // one hue: data, links, focus — never chrome fills
+  // a chart line (.ak-trend): the accent where it passes the chart checks (OKLCH L band + 3:1 on the surface)
+  --ak-color-chart: var(--ak-color-accent);
   --ak-avatar-bg: #2563eb; // initials avatar fill: white text 5.2:1 in every mode
   --ak-color-link: #1f5fc4;
 
@@ -181,6 +183,7 @@
   --ak-color-primary-hover: #e6e6e6;
   --ak-color-on-primary: #000000;
   --ak-color-accent: #6ea2f5;
+  --ak-color-chart: #6399ef; // #6ea2f5 is above the dark L band (0.48–0.70) for a data line
   --ak-color-link: #8db6f8;
   --ak-color-positive: #3fc07a;
   --ak-color-positive-bg: #172a1d;
@@ -207,6 +210,7 @@
   --ak-color-primary-hover: #1f66a6;
   --ak-color-on-primary: #ffffff;
   --ak-color-accent: #2878bc;
+  --ak-color-chart: var(--ak-color-accent); // passes on light and dark surfaces
   --ak-avatar-bg: #2878bc;
   --ak-topbar-brand-bg: #2166ac;
   --ak-topbar-bg: #2470bd;

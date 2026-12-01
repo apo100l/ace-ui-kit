@@ -1,0 +1,78 @@
+// Stat tiles — a row of headline numbers on an overview screen (docs/PRINCIPLES.md §1–2):
+//
+// <div class="ak-stats">
+//   <section class="ak-stat" aria-labelledby="s1">
+//     <div class="ak-stat__head">
+//       <h3 class="ak-stat__label" id="s1">Доступность, 28 дн</h3>
+//       <span class="ak-badge ak-badge--dot ak-badge--positive">В норме</span>
+//     </div>
+//     <p class="ak-stat__value">99,972%</p>
+//     <p class="ak-stat__meta">цель 99,9%, остаток бюджета ошибок 72%</p>
+//   </section>
+// </div>
+//
+// The tile is neutral: state is the badge (pale tint + ink + a word), never a coloured tile, stripe or
+// value — colour alone never carries it. No sparkline inside a KPI tile (§3); a trend goes into its own
+// .ak-trend next to the row. Values are proportional figures (tabular only in table columns).
+// .ak-stat__list — a short list under the meta (e.g. active alerts).
+
+.ak-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--ak-space-4);
+}
+
+.ak-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ak-space-1);
+  min-width: 0;
+  margin: 0;
+  padding: var(--ak-space-4);
+  border: 1px solid var(--ak-color-border);
+  border-radius: var(--ak-radius-card);
+  background: var(--ak-color-surface);
+}
+
+.ak-stat__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ak-space-2);
+
+  > .ak-badge {
+    flex: none;
+  }
+}
+
+.ak-stat__label {
+  margin: 0;
+  color: var(--ak-color-muted);
+  font-size: var(--ak-font-size-sm);
+  font-weight: var(--ak-font-weight-medium);
+  line-height: var(--ak-line-height-tight);
+}
+
+.ak-stat__value {
+  margin: 0;
+  color: var(--ak-color-text);
+  font-size: var(--ak-font-size-2xl);
+  font-weight: var(--ak-font-weight-semibold);
+  line-height: var(--ak-line-height-tight);
+  overflow-wrap: anywhere;
+}
+
+.ak-stat__meta {
+  margin: 0;
+  color: var(--ak-color-muted);
+  font-size: var(--ak-font-size-sm);
+  line-height: var(--ak-line-height);
+}
+
+.ak-stat__list {
+  margin: var(--ak-space-1) 0 0;
+  padding-left: var(--ak-space-5);
+  color: var(--ak-color-text);
+  font-size: var(--ak-font-size-sm);
+  line-height: var(--ak-line-height);
+}

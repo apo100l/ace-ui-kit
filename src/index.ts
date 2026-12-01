@@ -7,6 +7,7 @@ export { copyText } from './js/copy';
 export { closeDialog, openDialog } from './js/dialog';
 export { selectTab } from './js/tabs';
 export { stickyTables } from './js/table';
+export { trends } from './js/trend';
 export { stepBy } from './js/stepper';
 export { getMode, setMode } from './js/mode';
 export type { Mode } from './js/mode';
