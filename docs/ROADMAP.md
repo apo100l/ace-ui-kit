@@ -25,7 +25,7 @@ compat-слой CSS + JS вместо Ace/Bootstrap 3, toast, tooltip, загр�
 - 0.8.0 — со сводки мониторинга smart-ek: плитки `.ak-stats` / `.ak-stat`, график тренда `.ak-trend` со слоем
   наведения и клавиатуры (`trends()`), токен `--ak-color-chart` (проверен по правилам графиков в каждой теме).
 
-smart-ek в проде (последняя выкладка `20261201-152314-be1e8ff`, PR #97–#130; kit 0.7.0 — PR #119, 0.8.0 — PR #129): все пять пакетов аудита,
+smart-ek в проде (последняя выкладка `20261201-162905-c06c3b1`, PR #97–#131; kit 0.7.0 — PR #119, 0.8.0 — PR #129): все пять пакетов аудита,
 списки на общем `admin/common/list_card` + `table` (поиск, сортировка, пагинация под таблицей), выезжающее
 меню на телефоне, сайдбар «строками» с карточкой пользователя, язык и «Очистить кэш» в шапке, успешные
 сообщения тостами, отметка «обработано» у заявок и её колонки в выгрузке Excel. Откат:
@@ -197,8 +197,8 @@ smart-ek в проде (последняя выкладка `20261201-152314-be1
 - [x] Проверено на локальной smart-ek без `ace*.css`, `bootstrap.min.css` и `custom.css` (kit подключён
       через constructable stylesheet, Blade не менялся): главная, список пользователей, меню с модалкой
       удаления, редактирование страницы. Снимки — smart-ek `docs/admin-ui-inventory/compat/`.
-- [ ] Убрать из smart-ek `ace.min.css`, `ace-skins.min.css`, `ace-ie.min.css`, `bootstrap.min.css/js`,
-      `typeahead-bs2` — делается при подключении kit (этап 5), вместе с `--ak-sidebar-width: 300px`.
+- [x] Убрать из smart-ek `ace.min.css`, `ace-skins.min.css`, `ace-ie.min.css`, `bootstrap.min.css/js`,
+      `typeahead-bs2` — сделано (smart-ek PR #131, 2026-12-01), `--ak-sidebar-width: 300px` в `admin.scss`.
 - Известно и отложено до этапа 5 (правка партиалов, а не CSS): заголовки таблиц с `td.center` над
       данными слева; номер строки как `<i class="text-info">`; инлайновые `style` в `actions.blade.php` и
       `choose_language.blade.php`; `onclick` в `menu.blade.php` (CSP).
@@ -227,9 +227,12 @@ smart-ek в проде (последняя выкладка `20261201-152314-be1
 - [x] `npm i @apo100l/ace-ui-kit` в `@frontend_admin`, импорт CSS/`init()` в `app.tsx`.
 - [x] Переписать партиалы `app/@views/admin/common/*` на `ak-*` (по одному, с ручным смоук-тестом
       затронутых роутов).
-- [ ] Убрать legacy-ассеты из `app/@modules/assets/hooks.php` и автоподключение всей папки плагинов.
+- [x] Убрать legacy-ассеты из `app/@modules/assets/hooks.php` и автоподключение всей папки плагинов
+      (PR #131: подключаются явно только select2 и bootstrap-datepicker, им стили даёт compat-слой).
 - [x] Деплой через `scripts/deploy.sh --frontend-admin`.
-- [ ] Удалить `public_html/css/admin/*` и `public_html/js/admin/*`, когда на них не останется ссылок.
+- [x] Удалить из `public_html/css/admin/*` и `public_html/js/admin/*` всё неиспользуемое (PR #131; на сервере —
+      в `.deploy-backups/removed-legacy-admin-assets-*`). Остались `app.js`, select2, bootstrap-datepicker,
+      CKEditor 4, CodeMirror, elFinder — их замена — отдельные задачи (см. «Риски»).
 
 ### 6. Переиспользование
 - [ ] Подключение в других админках (inside-tv, vostok и др.) с собственной темой через токены.
