@@ -1,15 +1,13 @@
 // Sidebar navigation as full-width rows (the apo100l.cms admin look), opt-in with
 // <html data-ak-nav="rows">. Works with any palette and mode:
 //   - rows edge to edge with a hairline between them, no rounded pills;
-//   - the current page: a pale blue band, link-blue semibold text (--ak-nav-rows-active-*);
+//   - the current page: a pale blue band, link-blue semibold text (--ak-nav-rows-active-*, set in
+//     components/_nav-rows.scss, the same look for .ak-nav);
 //   - submenus on the ground tone, indented under the parent's text;
 //   - the sidebar on the surface tone.
 // Pairs with .ak-sidebar-profile (components/_sidebar-profile.scss) in place of shortcut buttons.
 
 :root[data-ak-nav='rows'] {
-  --ak-nav-rows-active-bg: var(--ak-color-info-bg);
-  --ak-nav-rows-active-fg: var(--ak-color-link);
-
   .sidebar {
     padding: 0;
     background: var(--ak-color-surface);

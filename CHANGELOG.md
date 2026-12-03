@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.10.0 — 2026-12-03
+
+The «rows» navigation for the kit's own `.ak-nav`, so a sidebar menu can leave the legacy `.nav-list`:
+
+- `<html data-ak-nav="rows">` now also restyles `ul.ak-nav` / `a.ak-nav__item` / `details.ak-nav__group`
+  (`components/_nav-rows.scss`, in `ace-ui-kit/css`): edge-to-edge rows with hairlines, the current page
+  (`aria-current="page"`) as a pale blue band with semibold link-blue text, a group's children on the
+  ground tone indented under the parent's text, `.ak-nav__label` as a row, `.ak-sidebar` on the surface
+  tone. Same geometry and colours as the compat `.nav-list` rows; light, dark and `ace`.
+- `--ak-nav-rows-active-bg` / `--ak-nav-rows-active-fg` moved from `compat.css` to the main stylesheet.
+- Compat: a Font Awesome `<i class="fa …">` first in an `.ak-nav__item` is sized and toned like `.ak-icon`
+  (menus whose icons still come from config as FA classes).
+- Storybook: Components / Navigation → Pills, Rows.
+
 ## 0.9.0 — 2026-12-01
 
 Form controls that replace select2 and bootstrap-datepicker in smart-ek (no jQuery):

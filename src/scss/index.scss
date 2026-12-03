@@ -16,5 +16,6 @@
 @use 'components/overlay';
 @use 'components/shell';
 @use 'components/sidebar-profile';
+@use 'components/nav-rows'; // after shell: <html data-ak-nav="rows"> overrides the .ak-nav look
 @use 'components/feedback';
 @use 'components/auth';

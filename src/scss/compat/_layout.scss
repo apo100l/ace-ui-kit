@@ -295,6 +295,22 @@ body:has(> * > .navbar) {
   }
 }
 
+// Font Awesome icons in the kit's .ak-nav: menus moved to .ak-nav whose icons are still FA classes
+// (the icon names come from module configs). Same size and tone as .ak-icon in a nav row.
+.ak-nav__item > .fa:first-child {
+  flex: none;
+  width: 16px;
+  color: var(--ak-sidebar-icon);
+  font-size: 14px;
+  text-align: center;
+}
+.ak-nav__item[aria-current='page'] > .fa:first-child {
+  color: var(--ak-nav-active-icon);
+}
+:root[data-ak-nav='rows'] .ak-nav__item[aria-current='page'] > .fa:first-child {
+  color: var(--ak-nav-rows-active-fg);
+}
+
 .sidebar-collapse {
   margin: var(--ak-space-2) var(--ak-space-2) 0;
   padding: var(--ak-space-2);

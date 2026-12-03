@@ -24,7 +24,7 @@ const preview: Preview = {
       }
     },
     nav: {
-      description: 'Legacy sidebar look (data-ak-nav on <html>)',
+      description: 'Sidebar navigation look, .ak-nav and legacy .nav-list (data-ak-nav on <html>)',
       toolbar: {
         title: 'Nav',
         icon: 'sidebar',
