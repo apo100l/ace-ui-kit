@@ -26,6 +26,8 @@ compat-слой CSS + JS вместо Ace/Bootstrap 3, toast, tooltip, загр�
   `data-ak-copy-from` с тостом (`copyText()`), бейдж-кнопка `.ak-badge--copy`;
 - 0.9.0 — вместо select2 и bootstrap-datepicker в формах smart-ek: combobox `select[data-ak-combobox]` (поиск,
   группы, чипы, теги, подпись под пунктом) и дата `input[data-ak-date]` (формат сайта + календарь браузера);
+- 0.10.0 — вид «строками» для `.ak-nav` (`data-ak-nav="rows"`), чтобы меню сайдбара smart-ek ушло с `.nav-list`
+  (CMS-41); FA-иконки в `.ak-nav__item` через compat; история *Components/Navigation*;
 - 0.8.0 — со сводки мониторинга smart-ek: плитки `.ak-stats` / `.ak-stat`, график тренда `.ak-trend` со слоем
   наведения и клавиатуры (`trends()`), токен `--ak-color-chart` (проверен по правилам графиков в каждой теме).
 

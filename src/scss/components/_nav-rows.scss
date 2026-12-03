@@ -1,0 +1,88 @@
+// Sidebar navigation as full-width rows (the apo100l.cms admin look), opt-in with
+// <html data-ak-nav="rows">. Works with any palette and mode:
+//   - rows edge to edge with a hairline between them, no rounded pills;
+//   - the current page (aria-current="page"): a pale blue band, link-blue semibold text;
+//   - a group's children on the ground tone, indented under the parent's text;
+//   - the sidebar on the surface tone.
+// The same look for the legacy .nav-list lives in compat/_nav-rows.scss.
+// Pairs with .ak-sidebar-profile (components/_sidebar-profile.scss) in place of shortcut buttons.
+//
+//   <nav class="ak-sidebar" aria-label="Разделы">
+//     <ul class="ak-nav">
+//       <li><a class="ak-nav__item" href="…" aria-current="page"><svg class="ak-icon">…</svg> Главная</a></li>
+//       <li><details class="ak-nav__group" open>
+//         <summary class="ak-nav__item"><svg class="ak-icon">…</svg> Страницы</summary>
+//         <ul class="ak-nav"><li><a class="ak-nav__item" href="…">Новости</a></li></ul>
+//       </details></li>
+//     </ul>
+//   </nav>
+
+:root[data-ak-nav='rows'] {
+  --ak-nav-rows-active-bg: var(--ak-color-info-bg);
+  --ak-nav-rows-active-fg: var(--ak-color-link);
+  // child rows start under the parent's text: row padding + icon + gap
+  --ak-nav-rows-indent: calc(var(--ak-space-4) + 16px + var(--ak-space-3));
+
+  .ak-sidebar {
+    padding: 0;
+    background: var(--ak-color-surface);
+  }
+
+  .ak-nav {
+    gap: 0;
+
+    .ak-nav {
+      margin: 0;
+      padding: 0;
+      background: var(--ak-color-ground);
+    }
+  }
+
+  .ak-nav__item {
+    gap: var(--ak-space-3);
+    min-height: 44px;
+    padding: var(--ak-space-3) var(--ak-space-4);
+    border-bottom: 1px solid var(--ak-color-rule);
+    border-radius: 0;
+
+    &:hover {
+      background: var(--ak-color-raised);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--ak-color-accent);
+      outline-offset: -2px;
+      box-shadow: none;
+    }
+    &[aria-current='page'] {
+      background: var(--ak-nav-rows-active-bg);
+      color: var(--ak-nav-rows-active-fg);
+      font-weight: var(--ak-font-weight-semibold);
+      box-shadow: none;
+
+      > .ak-icon {
+        color: var(--ak-nav-rows-active-fg);
+      }
+    }
+  }
+
+  // child rows: shorter, indented, in the regular text colour
+  .ak-nav .ak-nav .ak-nav__item {
+    min-height: 36px;
+    padding: var(--ak-space-2) var(--ak-space-4) var(--ak-space-2) var(--ak-nav-rows-indent);
+    color: var(--ak-sidebar-fg);
+
+    &[aria-current='page'] {
+      color: var(--ak-nav-rows-active-fg);
+    }
+  }
+
+  .ak-nav__group > summary::after {
+    flex: none;
+  }
+
+  .ak-nav__label {
+    margin: 0;
+    padding: var(--ak-space-4) var(--ak-space-4) var(--ak-space-2);
+    border-bottom: 1px solid var(--ak-color-rule);
+  }
+}
