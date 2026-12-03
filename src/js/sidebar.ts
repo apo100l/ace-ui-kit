@@ -1,11 +1,20 @@
 // Narrow screens: [data-ak-sidebar-toggle] opens/closes the sidebar drawer (.ak-app[data-sidebar-open]).
-// Escape or a click outside closes it; the toggle carries aria-expanded.
+// Opening moves focus into the drawer; Escape, a click outside it (the backdrop) or widening the window
+// past md closes it, Escape returns focus to the toggle. The toggle carries aria-expanded.
+
+const NARROW = '(max-width: 991.98px)';
 
 let bound = false;
 
 function setOpen(app: HTMLElement, open: boolean): void {
   app.toggleAttribute('data-sidebar-open', open);
   app.querySelectorAll('[data-ak-sidebar-toggle]').forEach((t) => t.setAttribute('aria-expanded', String(open)));
+  if (open) {
+    app
+      .querySelector<HTMLElement>('.ak-sidebar')
+      ?.querySelector<HTMLElement>('a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')
+      ?.focus({ preventScroll: true });
+  }
 }
 
 export function sidebar(): void {
@@ -30,5 +39,10 @@ export function sidebar(): void {
     if (!app) return;
     setOpen(app, false);
     app.querySelector<HTMLElement>('[data-ak-sidebar-toggle]')?.focus();
+  });
+
+  window.matchMedia(NARROW).addEventListener('change', (event) => {
+    if (event.matches) return;
+    document.querySelectorAll<HTMLElement>('.ak-app[data-sidebar-open]').forEach((app) => setOpen(app, false));
   });
 }
