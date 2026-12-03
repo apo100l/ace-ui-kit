@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.11.0 — 2026-12-03
+
+What smart-ek's top bar needs to leave the legacy `.navbar` for the kit's `.ak-app` shell:
+
+- `.ak-topbar__start` — the brand cell (menu button + brand): as wide as the sidebar on wide screens, on
+  `--ak-topbar-brand-bg` (the darker cell of `ace`, transparent in the other palettes).
+- `.ak-topbar__label` > `.ak-topbar__caption` + value — two lines in a top-bar button («Ресурс» /
+  smart-ek.ru, «Вы вошли как» / name); the value is cut with an ellipsis, the caption is hidden under 768px.
+- Ghost buttons in `.ak-topbar` use the regular weight: they are chrome, not actions.
+- Drawer of `.ak-app` under 992px: a backdrop dims the page (a click on it closes the drawer), page
+  scroll is locked, focus moves into the drawer on open, widening the window past 992px closes it.
+- Storybook: Examples / Screens use the brand cell and a labelled top-bar button.
+
 ## 0.10.0 — 2026-12-03
 
 The «rows» navigation for the kit's own `.ak-nav`, so a sidebar menu can leave the legacy `.nav-list`:

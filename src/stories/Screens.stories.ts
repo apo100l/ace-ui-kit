@@ -9,7 +9,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          'Whole admin screens assembled from kit components — the target look for the smart-ek partials (stage 5). Shell: `.ak-app` > `.ak-topbar` + `.ak-sidebar` (`.ak-nav`, groups on `<details>`, `aria-current="page"`) + `.ak-main` (`.ak-breadcrumbs`, `.ak-page-header`). Under 992px the sidebar becomes a drawer behind `[data-ak-sidebar-toggle]`.'
+          'Whole admin screens assembled from kit components — the target look for the smart-ek partials (stage 5). Shell: `.ak-app` > `.ak-topbar` (`.ak-topbar__start` — the brand cell as wide as the sidebar, darker in `ace`; `.ak-topbar__label` — a caption over the value in a top-bar button) + `.ak-sidebar` (`.ak-nav`, groups on `<details>`, `aria-current="page"`) + `.ak-main` (`.ak-breadcrumbs`, `.ak-page-header`). Under 992px the sidebar becomes a drawer behind `[data-ak-sidebar-toggle]`: focus moves into it, a backdrop dims the page, Escape / a click outside / widening the window closes it.'
       }
     }
   }
@@ -46,12 +46,14 @@ const nav = (current: string) => {
 const shell = (current: string, main: string) =>
   h(`<div class="ak-app">
     <header class="ak-topbar">
-      <button class="ak-btn ak-btn--ghost ak-btn--icon ak-topbar__menu" data-ak-sidebar-toggle aria-label="Меню" aria-expanded="false">${ic('menu')}</button>
-      <a class="ak-topbar__brand" href="#"><span class="ak-topbar__mark" aria-hidden="true">S</span> Smart-EK</a>
+      <div class="ak-topbar__start">
+        <button class="ak-btn ak-btn--ghost ak-btn--icon ak-topbar__menu" data-ak-sidebar-toggle aria-label="Меню" aria-expanded="false">${ic('menu')}</button>
+        <a class="ak-topbar__brand" href="#"><span class="ak-topbar__mark" aria-hidden="true">S</span> Smart-EK</a>
+      </div>
       <span class="ak-topbar__scope">Панель управления</span>
       <div class="ak-topbar__end">
         <button type="button" class="ak-btn ak-btn--ghost ak-btn--sm ak-btn--icon" data-ak-mode-toggle aria-label="Тёмная тема" data-ak-label-dark="Тёмная тема" data-ak-label-light="Светлая тема" data-ak-tooltip>${ic('moon').replace('class="ak-icon"', 'class="ak-icon" data-ak-mode-icon="light"')}${ic('sun').replace('class="ak-icon"', 'class="ak-icon" data-ak-mode-icon="dark"')}</button>
-        <a class="ak-btn ak-btn--ghost ak-btn--sm" href="#">${ic('external-link')} <span class="ak-btn__label">Открыть сайт</span></a>
+        <a class="ak-btn ak-btn--ghost" href="#"><span class="ak-topbar__label"><span class="ak-topbar__caption">Ресурс</span> smart-ek.ru</span></a>
         <button class="ak-btn ak-btn--ghost ak-btn--sm" popovertarget="user-menu" aria-haspopup="menu">${ic('user')} <span class="ak-btn__label">Администратор</span> ${ic('chevron-down', 'ak-icon--sm')}</button>
         <div class="ak-menu ak-menu--end" id="user-menu" popover role="menu">
           <a class="ak-menu__item" role="menuitem" href="#">${ic('user')} Мой профиль</a>

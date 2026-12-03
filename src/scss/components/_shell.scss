@@ -5,9 +5,13 @@
 //
 // <div class="ak-app">
 //   <header class="ak-topbar">
-//     <button class="ak-btn ak-btn--ghost ak-btn--icon ak-topbar__menu" data-ak-sidebar-toggle aria-label="Меню">…</button>
-//     <a class="ak-topbar__brand" href="/admin/"><span class="ak-topbar__mark">S</span> Smart-EK</a>
-//     <div class="ak-topbar__end">…</div>
+//     <div class="ak-topbar__start">  (optional: the brand cell, as wide as the sidebar on wide screens)
+//       <button class="ak-btn ak-btn--ghost ak-btn--icon ak-topbar__menu" data-ak-sidebar-toggle aria-label="Меню">…</button>
+//       <a class="ak-topbar__brand" href="/admin/"><span class="ak-topbar__mark">S</span> Smart-EK</a>
+//     </div>
+//     <div class="ak-topbar__end">
+//       <a class="ak-btn ak-btn--ghost" href="/"><span class="ak-topbar__label"><span class="ak-topbar__caption">Ресурс</span> smart-ek.ru</span></a>
+//     </div>
 //   </header>
 //   <nav class="ak-sidebar" aria-label="Разделы">
 //     <ul class="ak-nav">
@@ -54,13 +58,52 @@
   background: var(--ak-topbar-bg);
   color: var(--ak-topbar-fg);
 
+  // top-bar items are chrome, not actions: regular weight, like the brand's neighbours
   .ak-btn--ghost {
     --_fg: var(--ak-topbar-fg);
     --_bg-hover: var(--ak-topbar-hover);
+    font-weight: var(--ak-font-weight-regular);
   }
 }
 .ak-topbar__menu {
   display: none;
+}
+// the brand cell: menu button + brand. As wide as the sidebar on wide screens, on --ak-topbar-brand-bg
+// (a darker cell in `ace`, transparent in the other palettes)
+.ak-topbar__start {
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--ak-space-2);
+  margin-left: calc(-1 * var(--ak-space-4));
+  padding: 0 var(--ak-space-4);
+  background: var(--ak-topbar-brand-bg);
+
+  @include bp.up(md) {
+    width: var(--ak-sidebar-width);
+  }
+  @include bp.down(md) {
+    padding: 0 var(--ak-space-2);
+  }
+}
+// two lines in a top-bar button: a caption over the value («Ресурс» / smart-ek.ru); the caption
+// gives way on narrow screens
+.ak-topbar__label {
+  display: block;
+  min-width: 0;
+  max-width: 220px;
+  overflow: hidden;
+  font-weight: var(--ak-font-weight-regular);
+  line-height: 1.2;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ak-topbar__caption {
+  display: block;
+  color: var(--ak-topbar-muted);
+  font-size: var(--ak-font-size-xs);
 }
 .ak-topbar__brand {
   display: flex;
@@ -337,6 +380,27 @@
       transform var(--ak-duration-slow) var(--ak-ease-out),
       visibility 0s;
   }
+  // backdrop under the open drawer (a click on it closes the drawer, js/sidebar.ts); page scroll locked
+  .ak-app::after {
+    position: fixed;
+    inset: var(--ak-topbar-height) 0 0;
+    z-index: calc(var(--ak-z-fixed) - 1);
+    background: var(--ak-color-overlay);
+    opacity: 0;
+    pointer-events: none;
+    content: '';
+    transition: opacity var(--ak-duration-slow) ease;
+  }
+  .ak-app[data-sidebar-open]::after {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  :root:has(.ak-app[data-sidebar-open]) {
+    overflow: hidden;
+  }
+  .ak-topbar__label {
+    max-width: 140px;
+  }
   .ak-main {
     padding: var(--ak-space-3) var(--ak-space-4) var(--ak-space-8);
   }
@@ -368,7 +432,8 @@
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
   }
-  .ak-topbar__scope {
+  .ak-topbar__scope,
+  .ak-topbar__caption {
     display: none;
   }
 }
