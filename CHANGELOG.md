@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.12.0 — 2026-12-06
+
+Icons the «Сельская новь» admin needs to drop Font Awesome (sprite: 57 → 69 icons):
+
+- `chevron-right`, `chevron-left` (`fa-angle-right/left`), `arrow-up`, `arrow-down`, `layout-grid`
+  (`fa-th-large`), `code`, `network` (`fa-sitemap`), `folder-open`, `history`, `clock`, `undo-2`
+  (`fa-undo`), `circle-question-mark` (`fa-question-circle`). Each lists the Font Awesome classes it
+  replaces in `icons.json`.
+
 ## 0.11.0 — 2026-12-03
 
 What smart-ek's top bar needs to leave the legacy `.navbar` for the kit's `.ak-app` shell:

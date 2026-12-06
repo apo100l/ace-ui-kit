@@ -316,6 +316,83 @@
       "fa": [
         "fa-sun-o"
       ]
+    },
+    "chevron-right": {
+      "fa": [
+        "fa-angle-right",
+        "fa-chevron-right",
+        "icon-angle-right"
+      ]
+    },
+    "chevron-left": {
+      "fa": [
+        "fa-angle-left",
+        "fa-chevron-left",
+        "icon-angle-left"
+      ]
+    },
+    "arrow-up": {
+      "fa": [
+        "fa-arrow-up",
+        "icon-arrow-up"
+      ]
+    },
+    "arrow-down": {
+      "fa": [
+        "fa-arrow-down",
+        "icon-arrow-down"
+      ]
+    },
+    "layout-grid": {
+      "fa": [
+        "fa-th-large",
+        "fa-th",
+        "icon-th-large"
+      ]
+    },
+    "code": {
+      "fa": [
+        "fa-code",
+        "icon-code"
+      ]
+    },
+    "network": {
+      "fa": [
+        "fa-sitemap",
+        "icon-sitemap"
+      ]
+    },
+    "folder-open": {
+      "fa": [
+        "fa-folder-open",
+        "fa-folder-open-o",
+        "icon-folder-open"
+      ]
+    },
+    "history": {
+      "fa": [
+        "fa-history"
+      ]
+    },
+    "clock": {
+      "fa": [
+        "fa-clock-o",
+        "icon-time"
+      ]
+    },
+    "undo-2": {
+      "fa": [
+        "fa-undo",
+        "fa-rotate-left",
+        "icon-undo"
+      ]
+    },
+    "circle-question-mark": {
+      "fa": [
+        "fa-question-circle",
+        "fa-question-circle-o",
+        "icon-question-sign"
+      ]
     }
   }
 }
