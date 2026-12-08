@@ -7,6 +7,9 @@ behaviours, plus an optional compatibility stylesheet for legacy Ace Admin / Boo
 > [docs/PRINCIPLES.md](docs/PRINCIPLES.md).
 >
 > **Storybook:** https://apo100l.github.io/ace-ui-kit/ (rebuilt on every push to `main`).
+>
+> **Wiki (in Russian):** https://github.com/apo100l/ace-ui-kit/wiki — setup, tokens and themes, components,
+> `data-ak-*` behaviours, icons, migrating from Ace / Bootstrap 3, releases.
 
 ## Install
 
